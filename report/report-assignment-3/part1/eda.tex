@@ -1,0 +1,112 @@
+\section{Exploratory Data Analysis}\label{sec:eda}
+
+The EDA was run with \path{Assignment3/notebook/01_eda_n24news.ipynb}; all numbers below come from its outputs in \path{Assignment3/outputs/eda/}. It follows the multimodal EDA items of the handbook: pair counts, missing-modality rates, text length, and pair quality.
+
+\subsection{Pair Counts and Missing Modalities}
+
+Every record of \path{nytimes.json} was matched with its image file and every image was opened and decoded. Table~\ref{tab:validity} shows that no pair is lost: all 61,235 pairs are valid.
+
+\begin{table}[H]
+\centering
+\caption{Pair counts and missing-modality rates.}\label{tab:validity}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Check} & \textbf{Articles} & \textbf{Rate}\\
+\midrule
+Image--text pairs in \texttt{nytimes.json} & 61,235 & 100\%\\
+Missing image file & 0 & 0\%\\
+Corrupt or unreadable image & 0 & 0\%\\
+Empty headline / empty abstract & 0 / 0 & 0\%\\
+Empty caption (not a model input) & 303 & 0.49\%\\
+Empty body (not a model input) & 15 & 0.02\%\\
+\midrule
+\textbf{Valid pairs kept} & \textbf{61,235} & \textbf{100\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Class Distribution}
+
+The data are capped at 3,001 articles per class: 17 classes reach the cap, while Style (2,681), Automobiles (1,825), Economy (1,761), Your Money (1,263), Global Business (1,182), Education (825), and Well (681) are smaller. The largest-to-smallest ratio is 4.41. Because small classes are also semantically close to large ones, macro-F1 is the primary metric. Figure~\ref{fig:classes} shows the per-split counts; the test set contains between 52 (Well) and 379 (Art \& Design) articles per class.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{class_distribution.pdf}
+\caption{Articles per category in the training and test splits.}\label{fig:classes}
+\end{figure}
+
+\subsection{Text Length}
+
+\begin{table}[H]
+\centering
+\caption{Text-length statistics in words, and mean RoBERTa tokens.}\label{tab:text}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Field} & \textbf{Mean} & \textbf{Median} & \textbf{95th pct.} & \textbf{Max} & \textbf{Mean tokens}\\
+\midrule
+Headline & 8.79 & 9 & 13 & 22 & 12.86\\
+Abstract & 21.28 & 22 & 30 & 61 & 27.36\\
+Headline + abstract & 30.08 & 30 & 40 & 67 & 44.22\\
+Caption & 18.68 & 18 & 35 & 155 & --\\
+Body & 787.95 & 809 & 1,628 & 7,454 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The encoded headline--abstract pair, including special tokens, has a 95th percentile of 58 tokens and a maximum of 87, so a maximum length of 128 tokens never truncates (Figure~\ref{fig:length}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{text_length.pdf}
+\caption{Distribution of words per headline, abstract, and headline + abstract.}\label{fig:length}
+\end{figure}
+
+\subsection{Images}
+
+The median image is $1050\times550$ pixels (aspect ratio 1.91); a second group is 600 pixels wide with an aspect ratio near 1.5 (Figure~\ref{fig:resolution}). 145 images are not RGB (85 grayscale, 42 RGBA, 17 palette, 1 LA) and 159 have a shorter side below 224 pixels. Visual inspection showed a ``NYT $|$ Published YYYY'' badge in the top-right corner of many thumbnails (Figure~\ref{fig:samples}). The badge encodes the year, not the topic, and is removed by the center crop described in Section~\ref{sec:preprocessing}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{image_resolution.pdf}
+\caption{Image width and height (left) and aspect ratio (right) of the 61,235 images.}\label{fig:resolution}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sample_pairs_compact.png}
+\caption{Example pairs from eight categories (category and headline above each image).}\label{fig:samples}
+\end{figure}
+
+\subsection{Pair Quality, Duplicates, and Leakage}
+
+Image and text are aligned by the article record, so no cross-dataset pairing is involved. Duplicates were searched with a 64-bit perceptual hash (Hamming distance $\le 4$) and with normalized headlines; both relations were merged into a graph whose connected components are duplicate groups (Table~\ref{tab:pairs}). Repeated headlines mostly come from recurring columns such as ``Recent Commercial Real Estate Transactions'' (182 articles) and ``What to Cook This Week'' (145).
+
+\begin{table}[H]
+\centering
+\caption{Duplicate and leakage checks on the 61,235 valid pairs.}\label{tab:pairs}
+\begin{tabular}{lc}
+\toprule
+\textbf{Check} & \textbf{Result}\\
+\midrule
+Articles sharing an identical perceptual hash & 1,383\\
+Near-identical image pairs (distance $\le 4$) & 3,617 pairs, 2,002 articles\\
+Articles with a repeated normalized headline & 1,828\\
+Duplicate groups after merging & 935 groups, 3,674 articles (6.0\%)\\
+Largest duplicate group & 406 articles\\
+Groups with conflicting labels & 144 groups, 615 articles\\
+\midrule
+\multicolumn{2}{l}{\emph{Test/dev articles whose duplicate group also appears in training:}}\\
+Random stratified split, test & 366 of 6,124 (5.98\%)\\
+Official split, dev / test & 357 of 6,123 (5.83\%) / 335 of 6,124 (5.47\%)\\
+Our duplicate-aware split, val / test & 0 / 0 (0\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Publication Period}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{publication_period.pdf}
+\caption{Articles per month, from the date in the article URL (60,803 of 61,235 articles have a parsable date).}\label{fig:period}
+\end{figure}

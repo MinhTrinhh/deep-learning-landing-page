@@ -1,0 +1,13 @@
+\section{Preprocessing}\label{sec:preprocessing}
+
+Preprocessing is implemented in \path{Assignment3/code/dataset.py} and applied identically to all splits.
+
+\textbf{Text.} HTML entities are decoded and repeated whitespace is collapsed; no lower-casing, stop-word removal, or stemming is applied, so that topic-bearing words and casing survive. The headline and abstract are tokenized by the \texttt{roberta-base} tokenizer as a sentence pair (\texttt{<s> headline </s></s> abstract </s>}), truncated to 128 tokens (never reached, maximum 87) and padded to the longest sequence of each batch, with an attention mask that excludes padding.
+
+\textbf{Image.} Every image is converted to RGB, resized so that its shorter side is 224 pixels (bicubic), and center-cropped to $224\times224$. A $1050\times550$ thumbnail becomes $428\times224$ after resizing, and the crop removes about 102 pixels on each side, including the year badge in the top-right corner. Pixels are scaled to $[0,1]$ and normalized with the mean and standard deviation of the ViT image processor ($0.5$ per channel).
+
+\textbf{Invalid samples.} None: no pair is missing, corrupt, or empty (Table~\ref{tab:validity}).
+
+\textbf{Augmentation.} None. Because the encoders are frozen and their features are computed once, every image is seen through the same deterministic crop. This is a deviation from the proposal, which planned light augmentation; it is discussed in Section~\ref{sec:limitations}.
+
+\textbf{Tensor shapes.} For a batch of $B$ articles the encoders receive \texttt{input\_ids} and \texttt{attention\_mask} of shape $[B, L]$ with $L\le128$, and \texttt{pixel\_values} of shape $[B, 3, 224, 224]$. After encoding, each article is represented by one 768-dimensional text vector and one 768-dimensional image vector, so a training batch for the classification heads is a pair of tensors of shape $[256, 768]$ plus a label vector of shape $[256]$.

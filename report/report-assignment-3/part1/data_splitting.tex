@@ -1,0 +1,12 @@
+\section{Data Splitting}\label{sec:split}
+
+\begin{itemize}
+    \item \textbf{Split type:} custom, duplicate-aware. The official split (48,988 / 6,123 / 6,124) was not adopted because 5.47\% of its test articles and 5.83\% of its dev articles have a duplicate in its training set (Table~\ref{tab:pairs}).
+    \item \textbf{Split unit:} the duplicate group. Articles sharing a near-identical image or a normalized headline form one group, and each group goes to exactly one split; an article without duplicates is its own group.
+    \item \textbf{Method:} \texttt{StratifiedGroupKFold} (scikit-learn) with 10 folds, shuffling, and seed 42, stratified by category; fold 0 is the test set, fold 1 the validation set, folds 2--9 the training set.
+    \item \textbf{Sizes:} 49,340 training (80.57\%), 5,980 validation (9.77\%), and 5,915 test (9.66\%) pairs. All 24 classes appear in every split, and no duplicate group crosses splits.
+    \item \textbf{Usage:} validation is used for checkpoint selection, early stopping, and the choice of text pooling; the test set is scored once per run with the selected checkpoint.
+    \item \textbf{Subset rules:} none. All valid pairs are used, without capping, resampling, or duplicate removal.
+\end{itemize}
+
+The article IDs, labels, splits, and group IDs are stored in \path{Assignment3/outputs/eda/splits.csv}, and every script reads this file, so all models in the comparison use exactly the same partitions. This file is the single source of truth for the row order of the cached features (Section~\ref{sec:pipeline}).

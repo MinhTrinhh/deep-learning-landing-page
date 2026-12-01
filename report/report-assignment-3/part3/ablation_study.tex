@@ -1,0 +1,31 @@
+\section{Ablation Study}\label{sec:ablation}
+
+\subsection{Completed in M2: Text Pooling}
+
+\textbf{Hypothesis:} for a frozen encoder, mean pooling over tokens is a better sentence representation than the first (CLS) token, because RoBERTa's CLS token is not trained with a sentence-level objective. \textbf{Changed factor:} pooling. \textbf{Fixed:} everything else (encoder, split, head, hyperparameters, seeds).
+
+\begin{table}[H]
+\centering
+\caption{Text pooling ablation (text-only head, mean $\pm$ std over 3 seeds, \%).}\label{tab:pooling}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Pooling} & \textbf{Val macro-F1} & \textbf{Test accuracy} & \textbf{Test macro-F1} & \textbf{Best epochs}\\
+\midrule
+CLS token & 82.41 $\pm$ 0.26 & 83.48 $\pm$ 0.32 & 81.62 $\pm$ 0.24 & 26 / 41 / 28\\
+Mean pooling & \textbf{82.66 $\pm$ 0.32} & \textbf{83.65 $\pm$ 0.24} & \textbf{82.04 $\pm$ 0.31} & 19 / 19 / 22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mean pooling was selected on validation macro-F1 and is also better on test (+0.42 macro-F1), a gap slightly larger than the seed standard deviation and therefore meaningful under our criterion, though small. It also converges in fewer epochs. The hypothesis is supported, and mean pooling is used for the fusion model.
+
+\subsection{Planned for M3}
+
+The following ablations from the proposal each change one factor relative to the main configuration:
+\begin{itemize}
+    \item \textbf{Fusion type:} concatenation vs.\ gated fusion vs.\ cross-attention with gating.
+    \item \textbf{Auxiliary losses:} the improved model with and without auxiliary unimodal heads; this directly tests the modality-imbalance explanation of Section~\ref{sec:discussion}.
+    \item \textbf{Missing modality at test time:} removing the image or the text at inference, with and without modality dropout during training.
+    \item \textbf{Text field and caption:} headline only, abstract only, headline + abstract, body, and headline + abstract + caption.
+    \item \textbf{Split strategy:} duplicate-aware vs.\ official split, to measure score inflation from duplicates and to relate our numbers to the paper.
+\end{itemize}

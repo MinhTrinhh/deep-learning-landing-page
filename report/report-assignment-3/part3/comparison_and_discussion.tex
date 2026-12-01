@@ -1,0 +1,19 @@
+\section{Comparison and Discussion}\label{sec:discussion}
+
+\textbf{E1 -- text vs.\ image (supported).} Text reaches 82.04 macro-F1 and the image 46.26, a gap of 35.8 points, far beyond the seed standard deviations (0.31 and 0.21). This agrees with the paper, where the image alone is also much weaker than any text field. The image model is best on visually distinctive sections (Automobiles 84.7, Sports 76.5, Dance 71.8) and near chance on abstract ones (Well 16.0, Style 18.1, Your Money 22.4). Its score is 6.5 points below the paper's 52.80, which is expected: the paper fine-tunes its image encoder, while ours is frozen and pretrained only for ImageNet object classes, so its features are not adapted to news sections.
+
+\textbf{E2 -- simple fusion vs.\ text (not supported).} The hypothesis that concatenation beats the best unimodal model is rejected: fusion scores 80.79, which is 1.25 points \emph{below} text, about four times the seed standard deviation. Accuracy drops by 1.20 points as well, and fusion is below text in 19 of 24 categories. The agreement table explains the loss: fusion fixes 268 text errors but breaks 340 correct text predictions.
+
+We attribute this to \textbf{modality imbalance} in a plain concatenation head:
+\begin{itemize}
+    \item The image half of the input is weak (46 macro-F1) yet has the same width as the text half, and nothing in the head or the loss tells the model to trust it less.
+    \item The learning curves (Figure~\ref{fig:curves}) show that concat fits the training set faster than text (training loss 0.10 vs.\ 0.27) while its validation loss rises after epoch 7. The image features offer many training-set-specific directions to memorize, so the extra capacity is spent on overfitting rather than on complementary evidence.
+    \item The losses are largest exactly where the image carries the least signal: Your Money ($-6.0$), Well ($-3.9$), Media ($-3.3$), and Music ($-3.0$) all have image F1 below 49.
+\end{itemize}
+These are hypotheses consistent with the evidence, not yet tested causes; Milestone 3 tests them directly (Section~\ref{sec:ablation}).
+
+\textbf{Relation to the paper.} The paper reports a gain of 4.33 F1 when the image is added to the abstract~\cite{wang2022n24news}. Three differences can explain why our frozen concatenation does not reproduce a gain: (i) the paper fine-tunes both encoders; (ii) its baseline already uses auxiliary unimodal losses, which keep each branch discriminative; and (iii) it uses the official split, in which 5.47\% of test articles have a duplicate in training, whereas our split has none. Our text baseline (82.04, headline + abstract) is also higher than the paper's single-field results (headline 70.31, abstract 78.19), so there is less room for the image to help.
+
+\textbf{Trade-offs.} Fusion doubles the head parameters (0.8M vs.\ 0.4M) and requires both an image and a text forward pass per article, yet lowers accuracy. In its current form it is not worth the extra cost.
+
+\textbf{What cannot be concluded yet.} M2 does not show that the image is useless: per seed, fusion recovers 131 articles on which only the image model is right, and fixes 137 on which both unimodal models fail. It shows that plain concatenation of frozen features does not exploit this information on balance. Whether a gated or attention-based model, auxiliary losses, or fine-tuning recover a net gain is the question for Milestone 3.

@@ -1,0 +1,30 @@
+\section{Problem Formulation}
+
+\subsection{Motivation}
+
+News publishers organize articles into sections such as Sports, Health, or Real Estate. Assigning a section is easy for an editor but must be automated for archives, aggregators, and recommendation systems. Online news articles almost always combine a short text (headline and abstract) with a main image, so the task is a natural test bed for multimodal learning: the text usually names the topic, while the image can disambiguate short or attention-oriented headlines. The research question of Assignment 3 is whether, and how much, the image adds to the text, and under which conditions the two modalities support or contradict each other.
+
+\subsection{Task Definition}
+
+The task is \textbf{single-label image--text classification} into 24 news categories. The prediction unit is one news article.
+
+\begin{itemize}
+    \item \textbf{Modality A (text):} the headline and the abstract of the article, encoded as a sentence pair.
+    \item \textbf{Modality B (image):} the main image of the same article, resized and center-cropped to $224\times224$ pixels.
+    \item \textbf{Output:} one of the 24 values of the \texttt{section} field.
+\end{itemize}
+
+Formally, the dataset is $\mathcal{D}=\{(t_i, v_i, y_i)\}_{i=1}^{N}$ with text $t_i$, image $v_i$, and label $y_i\in\{1,\dots,24\}$. A model $f$ outputs class probabilities $\hat{\mathbf{p}}_i = \operatorname{softmax}(f(t_i, v_i))$ and is trained with the cross-entropy loss
+\begin{equation}
+\mathcal{L} = -\frac{1}{|B|}\sum_{i\in B} \log \hat{p}_{i, y_i}
+\end{equation}
+over mini-batches $B$. The unimodal baselines use only $t_i$ or only $v_i$ at both training and inference time.
+
+\subsection{Main Difficulties}
+
+\begin{itemize}
+    \item \textbf{Unequal modalities.} Text is far more informative than the image for most categories; the original paper reports 52.80 F1 for the image alone versus 78.19 for the abstract alone~\cite{wang2022n24news}. A fusion model must not be dragged down by the weaker modality.
+    \item \textbf{Overlapping categories.} Style and Fashion \& Style, Well and Health, and Economy, Your Money, and Global Business cover overlapping topics.
+    \item \textbf{Class imbalance.} Seven of the 24 classes are below the 3,001-article cap, down to 681 articles for Well.
+    \item \textbf{Duplicates and shortcuts.} Recurring columns and reused photos create near-duplicate articles across splits, and many thumbnails carry a ``Published YYYY'' badge that encodes the year rather than the topic (Section~\ref{sec:eda}).
+\end{itemize}

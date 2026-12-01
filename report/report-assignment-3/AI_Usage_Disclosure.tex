@@ -1,0 +1,62 @@
+\section*{AI Usage Disclosure}
+\addcontentsline{toc}{section}{AI Usage Disclosure}
+
+\textbf{Course:} CO3133 — Deep Learning and Its Applications · Semester-261\\
+\textbf{Group:} G-10\\
+\textbf{Assignment:} Assignment 3 — Multimodal Deep Learning (Milestone 3 Final)
+
+This section logs generative AI tool usage for Assignment 3 (the same log is kept in \path{Assignment3/AI_USAGE.md}). All AI-assisted content was reviewed, edited, and verified by the students. Experimental results, performance numbers, and figures come from actual code execution on Google Colab; AI tools did not produce any result value.
+
+\noindent\rule{\linewidth}{0.4pt}
+
+\subsection*{Detailed Log}
+
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\small, frame=single,
+    rulecolor=\color{codegray}, backgroundcolor=\color{backcolour},
+    breaklines=true, breakatwhitespace=false, numbers=none,
+    literate={—}{{—}}1 {–}{{–}}1 {×}{{×}}1 {→}{{→}}1 {’}{{’}}1]
+Tool: Claude (Claude Code, Anthropic)
+Used by: Tran Phuoc Sang
+Time / stage: M1 Proposal (Nov 2026)
+Task: Dataset proposal and EDA
+Prompt summary: Asked for help writing the N24News dataset proposal and an EDA notebook covering pair validity, missing modalities, class distribution, text length, image statistics, and duplicate / leakage checks.
+AI contribution: Drafted the proposal LaTeX and the notebook cells; suggested the duplicate-aware split (near-duplicate articles kept in one split).
+Student verification: Ran the EDA notebook end to end on the real dataset; checked counts against nytimes.json and the N24News paper (Wang et al., 2022); edited the proposal text.
+Affected files/sections: Assignment3/dataproposal/, Assignment3/notebook/01_eda_n24news.ipynb, Assignment3/outputs/eda/, report Part 1.
+Responsible member: Tran Phuoc Sang
+Verification sources: N24News paper and repository README; pandas outputs of the notebook.
+
+Tool: Claude (Claude Code, Anthropic)
+Used by: Tran Phuoc Sang
+Time / stage: M2 Draft (Nov 2026)
+Task: Baseline pipeline (unimodal A, unimodal B, simple fusion), figures, page and report draft
+Prompt summary: Asked for a frozen-feature pipeline (dataset loading, RoBERTa / ViT feature extraction, shared MLP head, training with early stopping on val macro-F1, evaluation, plots) and for the M2 sections of the page and report from the run outputs.
+AI contribution: Drafted code and LaTeX/HTML text; suggested excluding CLIP from the image-only baseline (its vision tower reads rendered text) and the support / conflict analysis.
+Student verification: Ran 02_colab_runner.ipynb on Colab; checked every reported number against outputs/metrics/m2; reviewed the code against the PyTorch and Hugging Face transformers documentation.
+Affected files/sections: Assignment3/code/ (dataset, extract_features, models, train, evaluate, plot_m2), Assignment3/index.html, report Parts 2–3.
+Responsible member: Tran Phuoc Sang
+Verification sources: PyTorch docs, transformers docs (RobertaModel, ViTModel), scikit-learn docs (f1_score).
+
+Tool: Claude Opus 5.5 (Claude Code, Anthropic)
+Used by: Tran Phuoc Sang
+Time / stage: M3 Final (2 Dec 2026)
+Task: Improved multimodal model, ablations, M3 evaluation, final report / page / slides
+Prompt summary: Asked for a status check against the handbook and a plan for M3, then for the improved model and the experiments that can run on the cached features within the deadline.
+AI contribution: Implemented GatedFusion (per-dimension sigmoid gate, auxiliary unimodal heads, modality dropout) in models.py and train.py, the missing-modality evaluation, evaluate_m3.py (late fusion with weight chosen on val, grid, ablation, gate and support/conflict analysis, figures) and notebook 03_colab_m3.ipynb; tested the scripts on synthetic features before the real run; drafted the M3 text of the report, page and slides from the generated tables.
+Student verification: Ran 03_colab_m3.ipynb on Colab on the real features; compared the re-trained baselines with the M2 numbers; checked every M3 number in the report and page against outputs/metrics/m3; reviewed the model code (gate, loss, modality-dropout mask).
+Affected files/sections: Assignment3/code/models.py, train.py, evaluate.py, evaluate_m3.py, config.py, Assignment3/notebook/03_colab_m3.ipynb, Assignment3/outputs/metrics/m3/, Assignment3/index.html, report Parts 2–3, slides.
+Responsible member: Tran Phuoc Sang
+Verification sources: PyTorch docs; Arevalo et al. (2017) gated multimodal units; Wang et al. (2022) N24News; the generated metrics.json files.
+\end{lstlisting}
+
+\noindent\rule{\linewidth}{0.4pt}
+
+\subsection*{Student Responsibility Acknowledgement}
+
+\begin{itemize}
+    \item[$\boxtimes$] All members understand and can explain every part of the submission.
+    \item[$\boxtimes$] No unchecked AI-generated code or text was submitted as-is.
+    \item[$\boxtimes$] AI was not used to fabricate data, experimental results, citations, or references.
+    \item[$\boxtimes$] No experiments were claimed that were not actually run.
+    \item[$\boxtimes$] No private/restricted/credential-bearing data was pasted into AI tools.
+\end{itemize}

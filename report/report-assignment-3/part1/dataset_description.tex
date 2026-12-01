@@ -1,0 +1,14 @@
+\section{Dataset Description}
+
+\begin{itemize}
+    \item \textbf{Name:} N24News~\cite{wang2022n24news} (LREC 2022), New York Times articles published between January 2010 and December 2020.
+    \item \textbf{Source and version:} the archive \texttt{N24News.zip} linked from the official repository (\url{https://github.com/billywzh717/N24News}); metadata file \path{news/nytimes.json} with one record per article and one JPEG per article.
+    \item \textbf{License:} released by the authors for research use; the articles and images remain the property of The New York Times. The data are used only for this course project and are not redistributed in our repository.
+    \item \textbf{Fields:} \texttt{section} (label), \texttt{headline}, \texttt{abstract}, \texttt{article} (body), \texttt{caption}, \texttt{image\_id}, image URL, and article URL.
+    \item \textbf{Labeling process:} the label is the newspaper section under which the article was published. It is assigned by the publisher's site structure, not by manual annotation for this dataset.
+    \item \textbf{Size:} 61,235 image--text pairs, 24 classes. Most images are $1050\times550$ social-sharing thumbnails.
+\end{itemize}
+
+The body and the caption are not used as model input in the main experiment. The body is long (median 809 words) and strong enough to hide the contribution of the image, and the caption describes the image in words, which would leak visual information into the text modality. Both fields are kept for planned ablations (Section~\ref{sec:ablation}).
+
+\textbf{Bias and limitations.} All articles come from one newspaper and are mostly from 2016--2020 (Figure~\ref{fig:period}), so the results describe recent NYT content and may not transfer to other outlets. Section labels reflect editorial organization, so some articles could plausibly belong to several sections; the 144 duplicate groups with conflicting labels (Section~\ref{sec:eda}) are direct evidence of this.

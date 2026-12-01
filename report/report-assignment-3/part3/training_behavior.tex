@@ -1,0 +1,34 @@
+\section{Training Behavior}
+
+Figure~\ref{fig:curves} shows the validation macro-F1 and the train and validation losses per epoch, averaged over the three seeds of each selected configuration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{learning_curves.pdf}
+\caption{Learning curves of the selected text, image, and concat runs (mean of 3 seeds; band = min..max across seeds; dot = best epoch of the mean curve).}\label{fig:curves}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Text.} Validation loss decreases to about 0.50 (epoch 21) and stays flat while training loss keeps falling to about 0.27; validation macro-F1 rises slowly until epochs 19--22. The model fits well with mild overfitting.
+    \item \textbf{Image.} Validation loss reaches its minimum (about 1.75) at epoch 4 and then rises to about 1.85, while training loss falls to about 1.09. The head overfits early, and validation macro-F1 plateaus around 46\%, with best epochs 6, 8, and 15.
+    \item \textbf{Concat.} Training loss drops fastest of all three heads (to about 0.10), but validation loss is lowest at epoch 7 (about 0.56) and then climbs to about 0.65. The two F1 curves are level for the first five epochs; from epoch 8 on, concat stays 0.9--1.6 points below text. The extra 768 image dimensions are used to fit the training set rather than to generalize.
+\end{itemize}
+
+Because the checkpoint is chosen on validation macro-F1, not on validation loss, the selected epochs lie after the loss minimum for the image and concat heads; this is acceptable because macro-F1 is the target metric, but it confirms that both heads are in an overfitting regime.
+
+\begin{table}[H]
+\centering
+\caption{Selected epoch, epochs run, and head training time per seed.}\label{tab:cost}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Run} & \textbf{Best epoch (seeds 0/1/2)} & \textbf{Epochs run} & \textbf{Training time (s)}\\
+\midrule
+Text, mean pooling & 19 / 19 / 22 & 27 / 27 / 30 & 10.5 / 10.6 / 11.7\\
+Text, CLS & 26 / 41 / 28 & 34 / 49 / 36 & 13.5 / 19.0 / 13.9\\
+Image (ViT) & 8 / 6 / 15 & 16 / 14 / 23 & 6.3 / 5.3 / 9.3\\
+Concat fusion & 16 / 10 / 11 & 24 / 18 / 19 & 10.1 / 7.7 / 8.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Implementation issues and fixes.} (i) The archive contains extra JSON files (\path{leftovers.json}, \path{nytimes_origin.json}) with other layouts; loading them broke the first EDA loader and added a junk record, so all code now reads only \path{nytimes.json}. (ii) To prevent features from different extraction runs being mixed, \path{extract_features.py} writes an \path{index.csv} and refuses to add features with a different row order.

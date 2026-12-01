@@ -1,0 +1,33 @@
+\section{Training Setup}
+
+All defaults are defined in \path{Assignment3/code/config.py}, and every run writes its full configuration to \path{metrics.json}.
+
+\begin{table}[H]
+\centering
+\caption{Training configuration shared by all heads (M2 baselines and the M3 gated model).}\label{tab:setup}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Setting} & \textbf{Value}\\
+\midrule
+Feature extraction & frozen encoders, one pass, fp16 autocast on GPU, features stored as float16\\
+Optimizer & AdamW, learning rate $10^{-3}$, weight decay $10^{-2}$\\
+Scheduler & cosine annealing over the maximum number of epochs\\
+Batch size & 256\\
+Epochs & at most 60\\
+Regularization & dropout 0.3 (twice in the head), weight decay\\
+Early stopping & 8 epochs without a gain in validation macro-F1\\
+Checkpoint criterion & best validation macro-F1; test scored once with this checkpoint\\
+Seeds & 0, 1, 2 (head initialization, dropout, batch order); split seed 42\\
+Text variant selection & CLS vs.\ mean pooling, chosen on mean validation macro-F1\\
+M3 gated model & auxiliary weight $\lambda \in \{0, 0.5, 1\}$ $\times$ modality dropout $p \in \{0, 0.15, 0.3\}$, 3 seeds each; configuration chosen on mean validation macro-F1\\
+Late fusion & no training; text weight $\alpha \in \{0, 0.05, \dots, 1\}$ chosen on validation macro-F1 per seed\\
+Mixed precision & feature extraction only (fp16 autocast); heads are trained in fp32\\
+Hardware & Google Colab, \tbd{GPU name, e.g.\ NVIDIA T4}\\
+Software & Python 3, PyTorch \tbd{Colab version}, transformers \tbd{Colab version}; local test with PyTorch 2.14.1 and transformers 5.21.0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Hyperparameter selection.} The head hyperparameters were fixed before the runs and are identical for all baselines, so no per-model tuning could favor one of them. The choices made on validation data are the text pooling (Section~\ref{sec:ablation}), the $(\lambda, p)$ configuration of the gated model, and the late-fusion weight $\alpha$; no choice uses the test split.
+
+\textbf{Training time.} Training one head takes 5--19 seconds (Table~\ref{tab:cost}); the cost of M2 is dominated by the one-off feature extraction (\tbd{extraction minutes per encoder from \path{features/*.json}}).

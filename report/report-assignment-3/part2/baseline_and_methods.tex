@@ -1,0 +1,68 @@
+\section{Baseline and Main Methods}
+
+\subsection{Encoders}
+
+\begin{itemize}
+    \item \textbf{Text encoder: RoBERTa-base}~\cite{liu2019roberta} (\texttt{roberta-base}, 12 layers, hidden size 768, about 125M parameters). Two sentence-pair representations are extracted from the last layer: the first token (\texttt{roberta\_cls}) and the mean of all non-padding tokens (\texttt{roberta\_mean}).
+    \item \textbf{Image encoder: ViT-B/16}~\cite{dosovitskiy2021vit} (\texttt{google/vit-base-patch16-224}, 12 layers, hidden size 768, about 86M parameters), pretrained on ImageNet-21k and fine-tuned on ImageNet-1k. The representation is the CLS token of the final layer-normalized sequence.
+\end{itemize}
+
+\textbf{Why ViT and not CLIP.} The proposal left the choice between ViT-B/16 and the CLIP image encoder~\cite{radford2021clip} open. We fixed ViT for the image baseline. CLIP's vision tower is trained to match captions on about 400M image--text pairs and is known to read text rendered in images, and news images contain much rendered text (book covers, posters, charts, signs). An ``image-only'' CLIP model would therefore carry language information, and the comparison between the unimodal baselines and fusion would no longer isolate the visual modality. The original paper also uses an ImageNet-pretrained ViT for its image branch~\cite{wang2022n24news}.
+
+\subsection{Classification Head}
+
+All three baselines use the same head (\path{models.py}). Each input vector first passes through its own LayerNorm, because RoBERTa and ViT features live on different scales; the normalized vectors are concatenated and fed to
+\[
+\text{Dropout}(0.3) \rightarrow \text{Linear}(d, 512) \rightarrow \text{GELU} \rightarrow \text{Dropout}(0.3) \rightarrow \text{Linear}(512, 24),
+\]
+where $d$ is 768 for the unimodal heads and 1536 for concatenation.
+
+\begin{table}[H]
+\centering
+\caption{The three M2 baselines. Encoder parameters are frozen and not counted.}\label{tab:models}
+\begin{tabular}{lllr}
+\toprule
+\textbf{Model} & \textbf{Input at training and inference} & \textbf{Head input} & \textbf{Trainable params}\\
+\midrule
+Unimodal A (text) & headline + abstract & 768 & 407,576\\
+Unimodal B (image) & image & 768 & 407,576\\
+Simple fusion (concat) & headline + abstract and image & 768 + 768 & 802,328\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Simple fusion.} The concatenation baseline is feature-level fusion of the pooled text and image vectors, trained with a single cross-entropy loss. It differs from the paper's baseline, which concatenates fine-tuned features and adds auxiliary unimodal heads whose losses are summed with the fusion loss~\cite{wang2022n24news}. Our baseline intentionally has no mechanism to balance the modalities, so that the improved model can be compared against plain concatenation.
+
+\textbf{Strengths and limits.} Frozen features make every run cheap (seconds per head) and fully comparable, since the three baselines see identical representations. The limit is that neither encoder adapts to news categories, which mainly hurts the image branch (Section~\ref{sec:discussion}).
+
+\subsection{Improved Model (M3): Gated Fusion with Auxiliary Losses and Modality Dropout}\label{sec:improved}
+
+\textbf{Motivation from M2.} Concatenation loses on balance against text alone because the head lets weak image evidence override correct text predictions (340 harm vs.\ 268 support cases per seed, Section~\ref{sec:discussion}). The improved model therefore targets three causes: (i) the head has no way to weigh the modalities \emph{per article}; (ii) the image branch receives no direct training signal, so its features are used only through the text-dominated joint loss; (iii) the model never sees an article with an uninformative modality, so it cannot learn to ignore one.
+
+\textbf{Architecture} (\texttt{GatedFusion} in \path{models.py}). Given the pooled text vector $x_T$ (RoBERTa, mean pooling) and image vector $x_I$ (ViT CLS), both of dimension 768:
+\begin{align*}
+h_T &= \mathrm{GELU}\!\big(W_T\,\mathrm{Dropout}(\mathrm{LN}(x_T))\big), \qquad h_I = \mathrm{GELU}\!\big(W_I\,\mathrm{Dropout}(\mathrm{LN}(x_I))\big) \in \mathbb{R}^{512},\\
+g &= \sigma\!\big(W_g\,[h_T;\,h_I] + b_g\big) \in (0,1)^{512},\qquad z = g \odot h_T + (1-g)\odot h_I,\\
+\hat{y}_{\text{fused}} &= \mathrm{MLP}(z),\qquad \hat{y}_{T} = A_T h_T,\qquad \hat{y}_{I} = A_I h_I,
+\end{align*}
+where the MLP is Dropout(0.3)--Linear(512, 512)--GELU--Dropout(0.3)--Linear(512, 24) and $A_T, A_I$ are linear auxiliary heads. The gate is a gated multimodal unit~\cite{arevalo2017gmu}: one weight per hidden dimension and per article, so the model can rely on the image for some articles and some features and ignore it for others. The mean of $g$ over dimensions is a per-article ``text weight'' that we analyse in Section~\ref{sec:discussion}.
+
+\textbf{Loss.} With auxiliary weight $\lambda$ (same for both modalities),
+\[
+\mathcal{L} = \mathcal{L}_{\text{CE}}(\hat{y}_{\text{fused}}, y) + \lambda\,\big[\mathcal{L}_{\text{CE}}(\hat{y}_{T}, y) + \mathcal{L}_{\text{CE}}(\hat{y}_{I}, y)\big].
+\]
+The auxiliary terms force each projection $h_T, h_I$ to be discriminative on its own, as in the N24News paper's multitask baseline~\cite{wang2022n24news}. Only $\hat{y}_{\text{fused}}$ is used for prediction and model selection.
+
+\textbf{Modality dropout and missing-modality handling.} During training, each article independently has its text representation zeroed with probability $p$ or, otherwise, its image representation zeroed with probability $p$ (never both); the auxiliary heads always see the real features. At test time a missing modality is handled the same way: its hidden vector is set to zero and the gate decides how to use the remaining one. For the concatenation baseline, which has no such mechanism, a missing modality is replaced by its mean training feature.
+
+\textbf{Hyperparameters.} $\lambda \in \{0, 0.5, 1\}$ and $p \in \{0, 0.15, 0.3\}$ (9 configurations $\times$ 3 seeds); the configuration with the best mean validation macro-F1 is the improved model. All other settings are those of the M2 heads (Table~\ref{tab:setup}). The grid also provides the ablations ``without auxiliary losses'' ($\lambda=0$) and ``without modality dropout'' ($p=0$) at no extra cost.
+
+\textbf{Parameters.} 1,614,920 trainable parameters: two projections (790,528), the gate (524,800), the classifier (274,968) and two auxiliary heads (24,624); twice the concatenation head (802,328) but still less than 1\% of the frozen encoders (about 211M).
+
+\textbf{Late fusion (additional baseline).} To separate ``combining the two modalities'' from ``training a joint head'', we also report decision-level fusion of the two selected unimodal heads without any further training: $\log \hat{p} = \alpha \log p_T + (1-\alpha)\log p_I$, with $\alpha \in \{0, 0.05, \dots, 1\}$ chosen on validation macro-F1 for each seed.
+
+\textbf{Why not token-level cross-attention.} The proposal planned cross-attention between text tokens and image patches. This requires either fine-tuning both encoders or caching token- and patch-level features ($61{,}235 \times (128 + 197) \times 768$ values, about 30\,GB in float16), which was not feasible on the Colab budget of this milestone. We kept the frozen pooled features, so that every difference to the M2 baselines comes from the fusion head alone, and list cross-attention as future work.
+
+\subsection{Implementation and Libraries}
+
+Self-implemented: data loading and alignment, preprocessing, feature caching, the classification heads (MLP head and gated fusion with auxiliary heads and modality dropout), late fusion, the training loop with early stopping, evaluation and agreement analysis, and plotting. Libraries: PyTorch (tensors, modules, AdamW, cosine schedule), Hugging Face \texttt{transformers} (pretrained checkpoints, tokenizer, image processor statistics), scikit-learn (\texttt{StratifiedGroupKFold}, F1, confusion matrix), pandas and NumPy, Pillow, \texttt{imagehash} and NetworkX (duplicate detection in the EDA), and Matplotlib.

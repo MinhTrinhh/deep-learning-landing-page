@@ -1,0 +1,30 @@
+\section{Error Analysis}
+
+Errors were grouped from the test confusion matrices, averaged over seeds (Figure~\ref{fig:confusion}). Frequencies are mean article counts per seed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.49\linewidth]{confusion_text.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{confusion_image.pdf}\\[2mm]
+\includegraphics[width=0.49\linewidth]{confusion_concat.pdf}
+\caption{Row-normalized test confusion matrices of the text, image, and concat models (mean of 3 seeds).}\label{fig:confusion}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Main error groups (mean test errors per seed).}\label{tab:errors}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.6cm}}
+\toprule
+\textbf{Group} & \textbf{Frequency} & \textbf{Hypothesized cause and improvement idea}\\
+\midrule
+Style $\leftrightarrow$ Fashion \& Style & Text: 103.7 of 967 errors (10.7\%); concat: 102.3 of 1,038 & The two sections cover the same topics; the label reflects the desk, not the content. Improvement is limited by label noise; the confusion is reported rather than fixed.\\
+Science $\rightarrow$ Health, Well $\rightarrow$ Health & Text: 19.0 and 13.7 (CLS) & Medical science and wellness overlap. Well has only 52 test articles, so a few errors move its F1 strongly; class-weighted loss is a candidate if minority F1 stays low.\\
+Media $\rightarrow$ Technology & Text: 17.7; concat: 19.7 & Stories about platforms and social media fit both desks.\\
+Movies $\leftrightarrow$ Television $\leftrightarrow$ Theater & Text: 29.0 (Theater/Movies); image: 93.3 (Television/Movies) & Screen and stage stills look alike; reviews use the same vocabulary. Cross-attention between title words and the image may help.\\
+Travel $\rightarrow$ Food & Text: 14.3; image: 43.7 & Travel stories often feature restaurants and dishes.\\
+Image-induced fusion errors & 340.3 harm cases per seed; 293.0 with a wrong image & Weak image evidence overrides correct text. Gating, auxiliary losses, and modality dropout (M3).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The neighboring-section pairs (Style/Fashion \& Style, Well/Health, Economy/Global Business, Economy/Your Money, Your Money/Global Business, Movies/Television, Media/Technology) account for 19.9\% of the text errors but only 9.1\% of the image errors. The image model's errors are spread widely across categories, consistent with features that encode generic scene content rather than news sections. 575.7 articles per seed (9.7\%) are misclassified by all three models.

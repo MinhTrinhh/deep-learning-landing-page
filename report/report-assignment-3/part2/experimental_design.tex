@@ -1,0 +1,29 @@
+\section{Experimental Design}\label{sec:design}
+
+\textbf{Research question.} Does the article image add information to the headline and abstract, does a simple concatenation of the two modalities already exploit it, and if not, can a fusion head that weighs the modalities per article (gating), trains each branch directly (auxiliary losses) and learns to ignore a modality (modality dropout) turn the image into a net gain?
+
+\begin{table}[H]
+\centering
+\caption{Experiments (E1--E3: Milestone 2, E4--E7: Milestone 3).}\label{tab:experiments}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Experiment} & \textbf{Hypothesis} & \textbf{Changed factor} & \textbf{Conclusion criterion}\\
+\midrule
+E1: unimodal baselines & Text alone is much stronger than the image alone, as in the paper. & Modality (text vs.\ image) & Difference in test macro-F1 larger than the seed std.\\
+E2: simple fusion & Concatenation beats the best unimodal model, because the image disambiguates short headlines. & Input: text vs.\ text + image & Fusion macro-F1 minus text macro-F1 larger than the seed std; supported by agreement counts.\\
+E3: text pooling & Mean pooling is a better frozen sentence representation than CLS. & CLS vs.\ mean & Validation macro-F1 (selection), test macro-F1 (report).\\
+E4: improved fusion & Gated fusion with auxiliary losses and modality dropout beats concatenation and closes the gap to (or exceeds) text alone, because it can down-weight a misleading image per article. & Fusion head: concat vs.\ gated (+aux, +modality dropout) & Improved minus concat and improved minus text test macro-F1 larger than the seed std; fewer harm cases than concat.\\
+E5: fusion stage & Joint (intermediate) fusion is better than decision-level fusion of the two unimodal heads. & Late fusion vs.\ gated head & Same criterion on test macro-F1.\\
+E6: ablation of the improved model & Each component contributes: removing the auxiliary losses or the modality dropout lowers macro-F1. & $\lambda \in \{0, 0.5, 1\}$, $p \in \{0, 0.15, 0.3\}$, one factor at a time from the selected configuration & Drop larger than the seed std.\\
+E7: missing modality & A model trained with modality dropout degrades gracefully when one modality is removed at test time, while concatenation collapses. & Test input: both / image removed / text removed & Image-removed score close to the text-only head; text-removed score close to the image-only head.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Fixed factors.} For all experiments: same split (\path{splits.csv}), same labels, same text fields, same image preprocessing, same frozen features, same head architecture and hyperparameters, same seeds, and the same checkpoint rule for every model. All configuration choices of E4 ($\lambda$, $p$) and E5 ($\alpha$) are made on validation macro-F1; the test split is scored once per run. For M3, all baselines were re-trained with the same code in a fresh run folder so that every model in the M3 tables is measured with the same evaluation (including missing-modality scores and inference time).
+
+\textbf{Metrics.} Macro-F1 is primary; accuracy, per-class F1, and row-normalized confusion matrices are secondary. All values are mean $\pm$ standard deviation over three seeds. Following the proposal, a difference counts as meaningful only if it exceeds the standard deviation across seeds.
+
+\textbf{Modality interaction.} For each seed, every test article is classified by which of the text, image, and fusion models are correct. \emph{Support} cases are articles where the text model fails and fusion succeeds; \emph{harm} cases are articles where the text model succeeds and fusion fails; \emph{conflict} cases are articles where text and image disagree in correctness. For the improved model we additionally compare its errors with those of concatenation and report the mean gate weight on text for each group.
+
+\textbf{Compute cost.} We report trainable head parameters, training time per run, inference time on the 5,915 test articles (heads only, cached features), and the one-off feature-extraction time of each frozen encoder.

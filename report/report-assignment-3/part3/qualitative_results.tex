@@ -1,0 +1,62 @@
+\section{Qualitative Results: Support and Conflict Cases}
+
+\subsection{Agreement Between the Three Models}
+
+For each seed, every test article is placed into one cell of the text $\times$ image $\times$ fusion correctness table (\path{modality_agreement.csv}); Figure~\ref{fig:agreement} shows the mean over seeds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{modality_agreement.pdf}
+\caption{Support, harm, and conflict counts on the 5,915 test articles (mean of 3 seeds). In 2,574 articles all three models are correct.}\label{fig:agreement}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Text/image/fusion agreement on the test set (mean of 3 seeds).}\label{tab:agreement}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Case} & \textbf{Articles} & \textbf{Share}\\
+\midrule
+All three correct & 2,573.7 & 43.5\%\\
+Text right, image wrong, fusion right & 2,034.0 & 34.4\%\\
+Text right, image wrong, fusion wrong & 293.0 & 5.0\%\\
+Text right, image right, fusion wrong & 47.3 & 0.8\%\\
+Image right, text wrong, fusion right & 130.7 & 2.2\%\\
+Image right, text wrong, fusion wrong & 123.3 & 2.1\%\\
+Both unimodal wrong, fusion right & 137.3 & 2.3\%\\
+All three wrong & 575.7 & 9.7\%\\
+\midrule
+\textbf{Support} (text wrong, fusion right) & \textbf{268.0} & \textbf{4.5\%}\\
+\textbf{Harm} (text right, fusion wrong) & \textbf{340.3} & \textbf{5.8\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations stand out. First, when text and image conflict, fusion resolves the conflict in favor of the correct modality in most cases: it keeps the correct text prediction in 2,034 of 2,327 text-right/image-wrong articles (87.4\%), and it follows the correct image in 130.7 of 254 image-right/text-wrong articles (51.4\%). Second, the 47 articles where both unimodal models are right but fusion is wrong show that concatenation can also create errors that neither modality makes alone.
+
+\subsection{Examples}
+
+Table~\ref{tab:cases} lists support and harm examples from \path{fusion_cases.csv} (best fusion seed). In seed 0, the fusion prediction equals the wrong image prediction in 126 of the 349 harm cases (36.1\%), and equals the image prediction in 48.1\% of the 285 support cases.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Support and harm examples from the test set (seed 0).}\label{tab:cases}
+\begin{tabular}{p{6.0cm}lllll}
+\toprule
+\textbf{Headline} & \textbf{True} & \textbf{Text} & \textbf{Image} & \textbf{Fusion} & \textbf{Case}\\
+\midrule
+Where Avocado Toast Shares a Menu With Yemeni Favorites & Food & Travel & Food & Food & support\\
+Overwhelmed by Medical Bills, and Finding Help on TikTok & Health & Your Money & Health & Health & support\\
+`Party of Five' and `Little America': Immigrant Stories That Get the Job Done & Television & Movies & Television & Television & support\\
+China Poised to Buy More From U.S., at the Expense of U.S. Allies & Economy & Global Bus. & Science & Economy & support\\
+\midrule
+The Lewis Prize Awards \$1.75 Million for Music Education & Music & Music & Books & Books & harm\\
+Eat Natto, Live Longer? & Well & Well & Science & Health & harm\\
+Oyo Scales Back as SoftBank-Funded Companies Retreat & Technology & Technology & Media & Global Bus. & harm\\
+The Fed Wants to Loosen Rules Around Big Banks and Venture Capital & Economy & Economy & Global Bus. & Global Bus. & harm\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the first three support examples the headline alone points to a plausible neighboring section (a restaurant headline read as Travel, a medical-bill story read as Your Money, a TV review read as Movies), while the image model predicts the correct section and fusion follows it. The fourth support case is fixed even though both unimodal models are wrong, which shows that the head combines evidence rather than simply copying one modality. In the harm examples, the text model is right and the image model predicts a related but wrong section; fusion moves to the image's prediction (Books, Global Business) or to a third neighboring section (Health, Global Business). \tbd{inspect the images of these articles and add one sentence on what they show}
