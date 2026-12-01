@@ -2,7 +2,8 @@
 
 N24News, 24-class news classification from headline + abstract (text) and the article image.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/02_colab_runner.ipynb)
+M2 (baselines): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/02_colab_runner.ipynb)
+M3 (improved model, ablations): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/03_colab_m3.ipynb)
 · [Assignment page](../index.html) · [Dataset proposal](../dataproposal/dataproposal-a3.pdf) · [Checkpoints](../checkpoints/README.md)
 
 | File | Role |
@@ -10,8 +11,9 @@ N24News, 24-class news classification from headline + abstract (text) and the ar
 | `config.py` | All shared settings: split file, encoder checkpoints, max length / image size, feature variants, seeds, head hyperparameters |
 | `dataset.py` | Loads `nytimes.json` in the order of `outputs/eda/splits.csv` (duplicate-aware split); text cleaning; image preprocessing (shorter side 224 → centre crop 224, removes the year badge) |
 | `extract_features.py` | Frozen encoders → cached features: `roberta_cls`, `roberta_mean` (RoBERTa-base, sentence pair, max 128 tokens), `vit` (ViT-B/16, ImageNet) |
-| `models.py` | `MLPHead`: per-modality LayerNorm → concat → MLP. Same head for text-only, image-only and concat fusion |
-| `train.py` | Trains one head on cached features; AdamW + cosine, early stopping on **val macro-F1**; test scored once with the selected checkpoint |
+| `models.py` | `MLPHead`: per-modality LayerNorm → concat → MLP. Same head for text-only, image-only and concat fusion. `GatedFusion` (M3 improved model): per-modality projection → per-dimension sigmoid gate → MLP, plus auxiliary unimodal heads and modality dropout |
+| `train.py` | Trains one head on cached features; AdamW + cosine, early stopping on **val macro-F1**; test scored once with the selected checkpoint. Fusion runs are also scored with the image or the text removed. `--aux-weight`, `--modality-dropout` for the gated model |
+| `evaluate_m3.py` | M3 tables and figures: late fusion (weight chosen on val), main comparison with cost, gated grid, ablation, missing modality, support/conflict vs. text and vs. concat, gate weights, improved checkpoint |
 | `evaluate.py` | mean ± std over seeds, per-class F1, confusion matrices, text/image/fusion agreement (support vs. conflict), copies best checkpoints |
 | `plot_m2.py` | Report / landing-page figures: learning curves, model comparison, per-class F1, modality agreement |
 
@@ -46,6 +48,10 @@ python code/train.py --features FEAT_DIR --out RUNS_DIR --model concat --text-fe
 # 4. tables + figures + checkpoints
 python code/evaluate.py --runs RUNS_DIR --out outputs/metrics/m2 --checkpoints checkpoints --data DATA_DIR
 python code/plot_m2.py --runs RUNS_DIR --results outputs/metrics/m2
+
+# 5. M3: gated fusion grid (aux weight x modality dropout, values in config.py), 3 seeds each
+python code/train.py --features FEAT_DIR --out RUNS_DIR --model gated --text-feat roberta_mean --image-feat vit                      --aux-weight 0.5 --modality-dropout 0.15 --seed 0
+python code/evaluate_m3.py --runs RUNS_DIR --features FEAT_DIR --out outputs/metrics/m3 --checkpoints checkpoints --data DATA_DIR
 ```
 
 Every run stores its full configuration (all hyperparameters, seed, features) in `RUNS_DIR/<run>/seed<k>/metrics.json`,

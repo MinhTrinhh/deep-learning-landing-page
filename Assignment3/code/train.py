@@ -3,10 +3,13 @@
   python code/train.py --features FEAT_DIR --model text   --text-feat roberta_cls --seed 0 --out RUNS_DIR
   python code/train.py --features FEAT_DIR --model image  --image-feat vit        --seed 0 --out RUNS_DIR
   python code/train.py --features FEAT_DIR --model concat --text-feat roberta_cls --image-feat vit --seed 0 --out RUNS_DIR
+  python code/train.py --features FEAT_DIR --model gated  --text-feat roberta_mean --image-feat vit                        --aux-weight 0.5 --modality-dropout 0.15 --seed 0 --out RUNS_DIR      (M3 improved model)
 
 The checkpoint is selected on validation macro-F1 (early stopping); the test
 split is only scored once, with that checkpoint. Everything lands in
 RUNS_DIR/<run name>/seed<k>/: model.pt, metrics.json, history.csv, test_probs.npy.
+Fusion runs are also scored on test with one modality removed (text only / image only):
+the gated model zeroes that modality's hidden vector, concat gets the training-mean feature.
 """
 from __future__ import annotations
 
@@ -23,7 +26,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from torch import nn
 
 import config as C
-from models import MODALITIES, build_model, count_parameters
+from models import MODALITIES, GatedFusion, build_model, count_parameters
 
 
 def parse_args() -> argparse.Namespace:
@@ -41,6 +44,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--weight-decay", type=float, default=C.WEIGHT_DECAY)
     p.add_argument("--hidden", type=int, default=C.HIDDEN)
     p.add_argument("--dropout", type=float, default=C.DROPOUT)
+    p.add_argument("--aux-weight", type=float, default=0.0, help="gated only: weight of the two auxiliary unimodal CE losses")
+    p.add_argument("--modality-dropout", type=float, default=0.0, help="gated only: prob. of dropping text (and, separately, image)")
     return p.parse_args()
 
 
@@ -53,7 +58,10 @@ def set_seed(seed: int) -> None:
 
 def run_name(args) -> str:
     parts = {"text": args.text_feat, "image": args.image_feat}
-    return "_".join([args.model] + [parts[m] for m in MODALITIES[args.model]])
+    head = [args.model]
+    if args.model == "gated":
+        head.append(f"aux{args.aux_weight:g}_md{args.modality_dropout:g}")
+    return "_".join(head + [parts[m] for m in MODALITIES[args.model]])
 
 
 def load_features(args, device):
@@ -70,13 +78,27 @@ def load_features(args, device):
 
 
 @torch.no_grad()
-def predict(model, feats, idx, batch_size=4096) -> torch.Tensor:
+def predict(model, feats, idx, batch_size=4096, drop=None, fill=None, return_gate=False):
+    """Logits on rows `idx`. `drop` = "text" / "image" removes that modality (see module docstring)."""
     model.eval()
-    chunks = []
+    names = list(feats)
+    chunks, gates = [], []
     for start in range(0, len(idx), batch_size):
         rows = idx[start:start + batch_size]
-        chunks.append(model(*[feats[m][rows] for m in feats]).float())
-    return torch.cat(chunks)
+        inputs = [feats[m][rows] for m in names]
+        if isinstance(model, GatedFusion):
+            keep = torch.ones(len(rows), 2, device=rows.device)
+            if drop:
+                keep[:, names.index(drop)] = 0
+            logits, _, g = model.forward_all(*inputs, keep=keep)
+            gates.append(g.mean(1).float())
+        else:
+            if drop:
+                inputs[names.index(drop)] = fill[drop].expand(len(rows), -1)
+            logits = model(*inputs)
+        chunks.append(logits.float())
+    logits = torch.cat(chunks)
+    return (logits, torch.cat(gates) if gates else None) if return_gate else logits
 
 
 def scores(y_true, y_pred, num_classes) -> dict:
@@ -105,7 +127,7 @@ def main() -> None:
 
     dims = {m: f.shape[1] for m, f in feats.items()}
     
-    model = build_model(args.model, dims, num_classes, args.hidden, args.dropout).to(device)
+    model = build_model(args.model, dims, num_classes, args.hidden, args.dropout, args.modality_dropout).to(device)
     
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
@@ -129,7 +151,14 @@ def main() -> None:
         total, seen = 0.0, 0
         for b in range(0, len(order), args.batch_size):
             rows = order[b:b + args.batch_size]
-            loss = criterion(model(*[feats[m][rows] for m in feats]), labels[rows])
+            inputs = [feats[m][rows] for m in feats]
+            if isinstance(model, GatedFusion):
+                logits, aux, _ = model.forward_all(*inputs)
+                loss = criterion(logits, labels[rows])
+                if args.aux_weight > 0:
+                    loss = loss + args.aux_weight * sum(criterion(a, labels[rows]) for a in aux)
+            else:
+                loss = criterion(model(*inputs), labels[rows])
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -156,19 +185,32 @@ def main() -> None:
 
     model.load_state_dict(best_state)
     val_pred = predict(model, feats, val_t).argmax(1).cpu().numpy()
-    test_logits = predict(model, feats, test_t)
+    infer_start = time.time()
+    test_logits, test_gate = predict(model, feats, test_t, return_gate=True)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    infer_seconds = time.time() - infer_start
     test_pred = test_logits.argmax(1).cpu().numpy()
     test_probs = torch.softmax(test_logits, 1).cpu().numpy()
+
+    missing = {}
+    if len(feats) == 2:  # fusion: score on test with one modality removed
+        fill = {m: f[train_t].mean(0, keepdim=True) for m, f in feats.items()}
+        for drop, keep_name in (("image", "text_only"), ("text", "image_only")):
+            pred = predict(model, feats, test_t, drop=drop, fill=fill).argmax(1).cpu().numpy()
+            missing[keep_name] = scores(y_test, pred, num_classes)
 
     metrics = {
         "run": name, "model": args.model, "seed": args.seed,
         "text_feat": args.text_feat if "text" in MODALITIES[args.model] else None,
         "image_feat": args.image_feat if "image" in MODALITIES[args.model] else None,
         "best_epoch": best_epoch, "epochs_run": len(history),
-        "train_seconds": round(train_seconds, 2), "parameters": count_parameters(model),
+        "train_seconds": round(train_seconds, 2), "test_inference_seconds": round(infer_seconds, 4),
+        "parameters": count_parameters(model),
         "n_train": int(len(train_idx)), "n_val": int(len(val_idx)), "n_test": int(len(test_idx)),
         "val": scores(y_val, val_pred, num_classes),
         "test": scores(y_test, test_pred, num_classes),
+        "test_missing_modality": missing,
         "test_per_class_f1": dict(zip(classes, f1_score(
             y_test, test_pred, average=None, labels=range(num_classes), zero_division=0).round(4).tolist())),
         "test_confusion_matrix": confusion_matrix(y_test, test_pred, labels=range(num_classes)).tolist(),
@@ -178,15 +220,20 @@ def main() -> None:
     torch.save({"state_dict": best_state, "model": args.model, "input_dims": model.input_dims,
                 "num_classes": num_classes, "hidden": args.hidden, "dropout": args.dropout,
                 "classes": classes, "text_feat": metrics["text_feat"], "image_feat": metrics["image_feat"],
-                "seed": args.seed, "best_epoch": best_epoch, "val_macro_f1": metrics["val"]["macro_f1"]},
+                "seed": args.seed, "best_epoch": best_epoch, "val_macro_f1": metrics["val"]["macro_f1"],
+                "aux_weight": args.aux_weight, "modality_dropout": args.modality_dropout},
                run_dir / "model.pt")
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
     pd.DataFrame(history).to_csv(run_dir / "history.csv", index=False)
     np.save(run_dir / "test_probs.npy", test_probs.astype(np.float16))
     np.save(run_dir / "test_image_ids.npy", index["image_id"].to_numpy()[test_idx].astype(str))
+    if test_gate is not None:  # mean text weight of the gate per test article
+        np.save(run_dir / "test_gate.npy", test_gate.cpu().numpy().astype(np.float16))
 
     print(f"best epoch {best_epoch} | val macro-F1 {metrics['val']['macro_f1']:.4f} "
           f"| TEST acc {metrics['test']['accuracy']:.4f} macro-F1 {metrics['test']['macro_f1']:.4f} -> {run_dir}")
+    for k, v in missing.items():
+        print(f"  missing modality, {k}: acc {v['accuracy']:.4f} macro-F1 {v['macro_f1']:.4f}")
 
 
 if __name__ == "__main__":

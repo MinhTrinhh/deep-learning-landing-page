@@ -25,3 +25,7 @@ LR = 1e-3
 WEIGHT_DECAY = 1e-2
 HIDDEN = 512
 DROPOUT = 0.3
+
+# M3 improved model (gated fusion): grid searched on val macro-F1, 3 seeds each
+AUX_WEIGHTS = [0.0, 0.5, 1.0]        # weight of the two auxiliary unimodal CE losses
+MODALITY_DROPOUTS = [0.0, 0.15, 0.3]  # prob. of dropping text, and separately image, per training sample

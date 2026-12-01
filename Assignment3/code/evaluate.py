@@ -133,7 +133,7 @@ def modality_agreement(by_kind, labels_by_id):
 
 def main():
     args = parse_args()
-    runs = load_runs(args.runs)
+    runs = [m for m in load_runs(args.runs) if m["model"] in KINDS]  # M3 gated runs: see evaluate_m3.py
     summary = summarize(runs)
     selected = summary.groupby("model")["run"].first().to_dict()  # summary is sorted by val macro-F1
     by_kind = {k: [m for m in runs if m["run"] == selected.get(k)] for k in KINDS}
