@@ -74,6 +74,6 @@ The root README only covers shared repository setup. For dataset preparation, su
 
 - [Assignment 1 README.md](Assignment1/README.md)
 
-- Assignment 2, 3 will be added later
+- [Assignment 3 codebase README.md](Assignment3/code/README.md) (multimodal N24News: install, data, features, train, evaluate) · [AI_USAGE.md](Assignment3/AI_USAGE.md)
 <!-- - [Assignment 2 README.md](Assignment2/README.md)
 - [Assignment 3 README.md](Assignment3/README.md) -->

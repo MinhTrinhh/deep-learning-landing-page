@@ -199,7 +199,9 @@
           </div>
           <div class="card-footer">
             <a href="../Assignment3/index.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> View Page</a>
-            <a href="../Assignment3/dataproposal/dataproposal-a3.pdf" target="_blank" class="card-badge badge-pending"><i class="fa-solid fa-file-pdf"></i> Dataset Proposal</a>
+            <a href="../Assignment3/dataproposal/dataproposal-a3.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-pdf"></i> Proposal</a>
+            <a href="../Assignment3/report/G-10_A3_Report.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-pdf"></i> Report</a>
+            <a href="../Assignment3/report/G-10_A3_Slides.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>
           </div>
         </div>
       </div>
@@ -243,15 +245,15 @@
             <a href="../Assignment2/AI_USAGE.md" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-lines"></i> AI_USAGE.md</a>
           </div>
         </div>
-        <div class="card" style="text-align: center; opacity: 0.55;">
+        <div class="card" style="text-align: center;">
           <div class="card-header">
             <h3 class="card-title" style="font-size: 1rem;"><i class="fa-solid fa-diagram-project"></i> Assignment 3</h3>
           </div>
           <div class="card-body" style="font-size: 0.875rem; color: var(--text-muted);">
-            Disclosure log — coming after M1 Proposal
+            Assignment 3 AI Usage Disclosure log
           </div>
           <div class="card-footer" style="justify-content: center;">
-            <span class="card-badge badge-pending">Pending</span>
+            <a href="../Assignment3/AI_USAGE.md" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-lines"></i> AI_USAGE.md</a>
           </div>
         </div>
       </div>
@@ -284,6 +286,15 @@
         </summary>
         <div class="ai-log-body" id="ai-md-landing-a2"><i class="fa-solid fa-spinner fa-spin"></i> Loading AI_USAGE.md…</div>
       </details>
+
+      <details class="ai-log">
+        <summary>
+          <i class="fa-solid fa-diagram-project"></i> Assignment 3 — AI Usage Log
+          <a class="ai-log-link" href="../Assignment3/AI_USAGE.md" target="_blank" onclick="event.stopPropagation()">(raw file)</a>
+          <i class="fa-solid fa-chevron-down ai-log-chevron"></i>
+        </summary>
+        <div class="ai-log-body" id="ai-md-landing-a3"><i class="fa-solid fa-spinner fa-spin"></i> Loading AI_USAGE.md…</div>
+      </details>
     </section>
 
   </main>
@@ -302,7 +313,8 @@
   <script>
     // Fetch and render each AssignmentN/AI_USAGE.md into its collapsible panel
     [['ai-md-landing-a1', '../Assignment1/AI_USAGE.md'],
-     ['ai-md-landing-a2', '../Assignment2/AI_USAGE.md']].forEach(([id, src]) => {
+     ['ai-md-landing-a2', '../Assignment2/AI_USAGE.md'],
+     ['ai-md-landing-a3', '../Assignment3/AI_USAGE.md']].forEach(([id, src]) => {
       const el = document.getElementById(id);
       fetch(src)
         .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })

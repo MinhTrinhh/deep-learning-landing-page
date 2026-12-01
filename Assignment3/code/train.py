@@ -3,7 +3,8 @@
   python code/train.py --features FEAT_DIR --model text   --text-feat roberta_cls --seed 0 --out RUNS_DIR
   python code/train.py --features FEAT_DIR --model image  --image-feat vit        --seed 0 --out RUNS_DIR
   python code/train.py --features FEAT_DIR --model concat --text-feat roberta_cls --image-feat vit --seed 0 --out RUNS_DIR
-  python code/train.py --features FEAT_DIR --model gated  --text-feat roberta_mean --image-feat vit                        --aux-weight 0.5 --modality-dropout 0.15 --seed 0 --out RUNS_DIR      (M3 improved model)
+  python code/train.py --features FEAT_DIR --model gated  --text-feat roberta_mean --image-feat vit --aux-weight 0.5 --modality-dropout 0.15 --seed 0 --out RUNS_DIR
+      (M3 improved model)
 
 The checkpoint is selected on validation macro-F1 (early stopping); the test
 split is only scored once, with that checkpoint. Everything lands in

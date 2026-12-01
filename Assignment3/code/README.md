@@ -50,7 +50,7 @@ python code/evaluate.py --runs RUNS_DIR --out outputs/metrics/m2 --checkpoints c
 python code/plot_m2.py --runs RUNS_DIR --results outputs/metrics/m2
 
 # 5. M3: gated fusion grid (aux weight x modality dropout, values in config.py), 3 seeds each
-python code/train.py --features FEAT_DIR --out RUNS_DIR --model gated --text-feat roberta_mean --image-feat vit                      --aux-weight 0.5 --modality-dropout 0.15 --seed 0
+python code/train.py --features FEAT_DIR --out RUNS_DIR --model gated --text-feat roberta_mean --image-feat vit --aux-weight 0.5 --modality-dropout 0.15 --seed 0
 python code/evaluate_m3.py --runs RUNS_DIR --features FEAT_DIR --out outputs/metrics/m3 --checkpoints checkpoints --data DATA_DIR
 ```
 

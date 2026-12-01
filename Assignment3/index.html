@@ -41,16 +41,17 @@
       <div class="hero-meta">
         <div class="meta-item"><i class="fa-solid fa-user-tie"></i> Instructor: Lê Thành Sách</div>
         <div class="meta-item"><i class="fa-solid fa-code-merge"></i> Task Option: Image–Text Classification (N24News)</div>
-        <div class="meta-item"><span class="card-badge badge-pending">Dataset Proposal: Submitted · Pending Approval</span></div>
+        <div class="meta-item"><span class="card-badge badge-approved">Dataset Proposal: Approved</span></div>
       </div>
 
       <div class="card-footer" style="justify-content: center; margin-top: 1.5rem;">
         <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/code" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> Source Code</a>
-        <a href="https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/02_colab_runner.ipynb" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-play"></i> Open in Colab</a>
+        <a href="https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/03_colab_m3.ipynb" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-play"></i> Open in Colab (M3)</a>
         <a href="./dataproposal/dataproposal-a3.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-pdf"></i> Dataset Proposal PDF</a>
         <a href="#video-section" class="btn btn-primary btn-sm"><i class="fa-solid fa-video"></i> YouTube Video</a>
-        <a href="./Presentation/" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-pdf"></i> Report & Slides</a>
-        <a href="./checkpoints/" class="btn btn-secondary btn-sm"><i class="fa-solid fa-box-archive"></i> Checkpoints</a>
+        <a href="./report/G-10_A3_Report.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-pdf"></i> Report PDF</a>
+        <a href="./report/G-10_A3_Slides.pdf" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-person-chalkboard"></i> Slides PDF</a>
+        <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/checkpoints" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-box-archive"></i> Checkpoints</a>
       </div>
     </div>
   </header>
@@ -97,7 +98,7 @@
                 </tr>
                 <tr>
                   <td><strong>Approval status</strong></td>
-                  <td><span class="card-badge badge-pending">Pending Approval</span></td>
+                  <td><span class="card-badge badge-approved">Approved</span></td>
                 </tr>
                 <tr>
                   <td><strong>EDA notebook</strong></td>
@@ -214,20 +215,45 @@
             <pre>Raw Paired Data → Preprocessing → DataLoader → Modality Encoders → Fusion Stage → Loss → Optimization → Prediction → Evaluation</pre>
           </div>
 
-          <h3 style="margin-top: 1.5rem; color: var(--secondary-light); font-size: 1.15rem;">Fusion Stage & Operation Options</h3>
+          <h3 style="margin-top: 1.5rem; color: var(--secondary-light); font-size: 1.15rem;">Encoders, Representation & Alignment</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Component</th><th>Text (modality A)</th><th>Image (modality B)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Input</strong></td><td>headline + abstract as a sentence pair, max 128 tokens</td><td>article image, shorter side → 224, centre crop 224 (drops the year badge)</td></tr>
+                <tr><td><strong>Encoder (frozen)</strong></td><td>RoBERTa-base (125M)</td><td>ViT-B/16, ImageNet-21k → 1k (86M); CLIP excluded because it reads rendered text</td></tr>
+                <tr><td><strong>Representation</strong></td><td>mean of non-padding last-layer tokens, 768-d (CLS tried, lost on val)</td><td>CLS token of the last layer, 768-d</td></tr>
+                <tr><td><strong>Alignment</strong></td><td colspan="2">both features are rows of the same article (<code>image_id</code>) in the order of <code>outputs/eda/splits.csv</code>; no pairing across articles</td></tr>
+                <tr><td><strong>Pretraining / fine-tuning</strong></td><td colspan="2">encoders frozen, features cached once; only the fusion heads are trained (seconds per run)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top: 1.5rem; color: var(--secondary-light); font-size: 1.15rem;">Fusion Models Compared</h3>
           <div class="grid-3" style="margin-top: 1rem;">
             <div class="callout callout-info" style="margin: 0;">
-              <div class="callout-title">Early Fusion</div>
-              <p style="font-size: 0.875rem;">Concatenation or joint projection of raw/low-level features prior to main representation encoding.</p>
+              <div class="callout-title">Simple fusion (M2): concatenation</div>
+              <p style="font-size: 0.875rem;">Intermediate (feature-level). LayerNorm per modality → concat (1536) → MLP 512 → 24. Single cross-entropy loss, no way to weigh the modalities. 802,328 parameters.</p>
             </div>
             <div class="callout callout-info" style="margin: 0;">
-              <div class="callout-title">Intermediate Fusion</div>
-              <p style="font-size: 0.875rem;">Cross-attention, bilinear pooling, or element-wise fusion at intermediate feature layers.</p>
+              <div class="callout-title">Late fusion (decision level)</div>
+              <p style="font-size: 0.875rem;">No training: <code>α·log p_text + (1−α)·log p_image</code> of the two unimodal heads, α chosen on validation macro-F1 per seed.</p>
             </div>
             <div class="callout callout-info" style="margin: 0;">
-              <div class="callout-title">Late Fusion</div>
-              <p style="font-size: 0.875rem;">Weighted ensemble or decision-level combination of unimodal output logit vectors.</p>
+              <div class="callout-title">Improved (M3): gated fusion</div>
+              <p style="font-size: 0.875rem;">Per-modality projection to 512 → per-article, per-dimension sigmoid gate <code>z = g⊙h_text + (1−g)⊙h_image</code> → MLP → 24, plus auxiliary unimodal heads and modality dropout. 1,614,920 parameters.</p>
             </div>
+          </div>
+
+          <div class="callout callout-info" style="margin-top: 1.25rem;">
+            <div class="callout-title"><i class="fa-solid fa-calculator"></i> Loss, training and missing-modality handling (improved model)</div>
+            <ul style="padding-left: 1.25rem; margin-top: 0.5rem; font-size: 0.9rem;">
+              <li><strong>Loss:</strong> <code>L = CE(ŷ_fused, y) + λ·[CE(ŷ_text, y) + CE(ŷ_image, y)]</code>; only <code>ŷ_fused</code> is used for prediction.</li>
+              <li><strong>Modality dropout:</strong> for each training article the text hidden vector is zeroed with probability p, otherwise the image one with probability p (never both); auxiliary heads always see the real features.</li>
+              <li><strong>Missing modality at test time:</strong> the missing hidden vector is set to zero and the gate uses the other one; concatenation gets the training-mean feature instead.</li>
+              <li><strong>Selection:</strong> grid λ ∈ {0, 0.5, 1} × p ∈ {0, 0.15, 0.3}, 3 seeds each, chosen on mean validation macro-F1; AdamW 1e-3, cosine schedule, batch 256, early stopping (patience 8) on val macro-F1 — identical to the baselines.</li>
+              <li><strong>Why not token-level cross-attention (proposal):</strong> caching token + patch features would need about 30 GB (61,235 × 325 × 768 in fp16) or full fine-tuning; out of the Colab budget, listed as future work.</li>
+            </ul>
           </div>
 
         </div>
@@ -419,6 +445,17 @@
               <p><strong>YouTube Video Embed Placeholder (Assignment 3)</strong></p>
             </div>
           </div>
+
+          <h3 style="margin-top: 1.5rem; color: var(--secondary-light); font-size: 1.15rem;">Deliverables</h3>
+          <ul style="padding-left: 1.25rem;">
+            <li><a href="./report/G-10_A3_Report.pdf" target="_blank">Assignment 3 report (PDF)</a> · LaTeX source: <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/report/report-assignment-3" target="_blank">report/report-assignment-3</a></li>
+            <li><a href="./report/G-10_A3_Slides.pdf" target="_blank">Presentation slides (PDF)</a></li>
+            <li><a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/code" target="_blank">Source code</a> and <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/code/README.md" target="_blank">reproduction README</a> (install, data, features, train, evaluate)</li>
+            <li>Colab runners: <a href="https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/02_colab_runner.ipynb" target="_blank">02 (features + M2 baselines)</a> · <a href="https://colab.research.google.com/github/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/notebook/03_colab_m3.ipynb" target="_blank">03 (M3 improved model + ablations)</a></li>
+            <li><a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/checkpoints" target="_blank">Checkpoints</a>: <code>unimodal_a_baseline.pt</code>, <code>unimodal_b_baseline.pt</code>, <code>simple_fusion_model.pt</code>, <code>improved_multimodal_model.pt</code> (heads; encoders are the public Hugging Face checkpoints)</li>
+            <li>Result tables: <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/outputs/metrics/m2" target="_blank">outputs/metrics/m2</a> · <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/tree/main/Assignment3/outputs/metrics/m3" target="_blank">outputs/metrics/m3</a></li>
+            <li><a href="./dataproposal/dataproposal-a3.pdf" target="_blank">Dataset proposal (M1)</a> · <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/AI_USAGE.md" target="_blank">AI_USAGE.md</a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -428,7 +465,31 @@
       <div class="card">
         <h2 class="section-title"><i class="fa-solid fa-robot"></i> Assignment 3 AI Disclosure</h2>
         <div class="card-body" style="margin-top: 1rem;">
-          <p>AI usage logs for Assignment 3 according to Section 5 of the handbook.</p>
+          <p>AI usage for Assignment 3 according to Section 5 of the handbook. Full log with all mandatory fields:
+            <a href="https://github.com/MinhTrinhh/deep-learning-landing-page/blob/main/Assignment3/AI_USAGE.md" target="_blank">Assignment3/AI_USAGE.md</a> (also in the report).</p>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Stage</th><th>Tool</th><th>Used by / responsible</th><th>Purpose & AI contribution</th><th>Student verification</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>M1 Proposal</td><td>Claude (Claude Code)</td><td>Trần Phước Sang</td>
+                  <td>Drafted the dataset proposal and the EDA notebook; suggested the duplicate-aware split.</td>
+                  <td>Ran the notebook on the real data; checked counts against nytimes.json and the N24News paper.</td>
+                </tr>
+                <tr>
+                  <td>M2 Draft</td><td>Claude (Claude Code)</td><td>Trần Phước Sang</td>
+                  <td>Drafted the frozen-feature pipeline (features, MLP head, training, evaluation, plots) and the M2 page/report text; suggested excluding CLIP.</td>
+                  <td>Ran 02_colab_runner.ipynb on Colab; checked every number against outputs/metrics/m2; reviewed code against PyTorch / transformers docs.</td>
+                </tr>
+                <tr>
+                  <td>M3 Final</td><td>Claude Opus 5.5 (Claude Code)</td><td>Trần Phước Sang</td>
+                  <td>Implemented the gated fusion model (aux losses, modality dropout), missing-modality evaluation, evaluate_m3.py and the M3 notebook; drafted M3 report/page/slide text from the generated tables.</td>
+                  <td>Ran 03_colab_m3.ipynb on Colab; compared re-trained baselines with M2; checked every M3 number against outputs/metrics/m3; reviewed the model code.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">No result value was produced by an AI tool: all numbers and figures come from the scripts in <code>Assignment3/code/</code> run on the real data.</p>
         </div>
       </div>
     </div>
