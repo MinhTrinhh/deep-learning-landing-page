@@ -1,0 +1,38 @@
+{
+  "roberta_cls": {
+    "feature": "roberta_cls",
+    "checkpoint": "roberta-base",
+    "shape": [
+      61235,
+      768
+    ],
+    "rows": 61235,
+    "seconds": 76.2,
+    "device": "Tesla T4",
+    "max_length": 128
+  },
+  "roberta_mean": {
+    "feature": "roberta_mean",
+    "checkpoint": "roberta-base",
+    "shape": [
+      61235,
+      768
+    ],
+    "rows": 61235,
+    "seconds": 76.2,
+    "device": "Tesla T4",
+    "max_length": 128
+  },
+  "vit": {
+    "feature": "vit",
+    "checkpoint": "google/vit-base-patch16-224",
+    "shape": [
+      61235,
+      768
+    ],
+    "rows": 61235,
+    "seconds": 521.9,
+    "device": "Tesla T4",
+    "image_size": 224
+  }
+}

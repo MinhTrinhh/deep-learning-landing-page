@@ -1,0 +1,5 @@
+seed,"improved right, concat wrong","concat right, improved wrong","harm of concat (text right, concat wrong)","harm of improved (text right, improved wrong)"
+0,313,219,349,275
+1,257,217,324,279
+2,283,206,348,283
+mean,284.3,214,340.3,279

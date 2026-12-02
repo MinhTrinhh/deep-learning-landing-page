@@ -1,0 +1,5 @@
+seed,n_test,all correct,"support: text wrong, fusion right","harm: text right, fusion wrong","conflict: text right, image wrong -> fusion right","conflict: text right, image wrong -> fusion wrong","conflict: image right, text wrong -> fusion right","conflict: image right, text wrong -> fusion wrong","both unimodal wrong, fusion right",all wrong
+0,5915,2608,305,275,2049,253,151,100,154,578
+1,5915,2609,256,279,2066,249,134,118,122,587
+2,5915,2568,270,283,2107,257,151,108,119,579
+mean,5915,2595,277,279,2074,253,145.3,108.7,131.7,581.3

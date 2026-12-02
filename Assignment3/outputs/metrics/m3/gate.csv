@@ -1,0 +1,32 @@
+group,n,mean_text_weight
+all test articles,5915,0.7638
+"text right, image wrong",2302,0.7662
+"image right, text wrong",251,0.7539
+both right,2630,0.7655
+both wrong,732,0.7533
+support (improved fixes text),305,0.7533
+harm (improved breaks text),275,0.7547
+class: Art & Design,379,0.7646
+class: Automobiles,175,0.7501
+class: Books,270,0.7873
+class: Dance,256,0.7227
+class: Economy,177,0.7852
+class: Education,69,0.7748
+class: Fashion & Style,298,0.7423
+class: Food,255,0.7455
+class: Global Business,112,0.7742
+class: Health,282,0.77
+class: Media,279,0.7794
+class: Movies,301,0.7727
+class: Music,266,0.7693
+class: Opinion,325,0.7769
+class: Real Estate,298,0.7373
+class: Science,290,0.7891
+class: Sports,282,0.7839
+class: Style,260,0.7405
+class: Technology,295,0.7665
+class: Television,280,0.7707
+class: Theater,294,0.7537
+class: Travel,313,0.7599
+class: Well,52,0.7553
+class: Your Money,107,0.7642

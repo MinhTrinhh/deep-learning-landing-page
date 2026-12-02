@@ -1,0 +1,9 @@
+{
+  "gpu": "Tesla T4",
+  "gpu_memory_gb": 15.6,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "sklearn": "1.6.1",
+  "python": "3.13.16",
+  "cpus": 2
+}

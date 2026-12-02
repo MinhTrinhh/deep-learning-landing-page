@@ -1,0 +1,798 @@
+image_id,headline,case,true,text_pred,image_pred,concat_pred,improved_pred,gate_text_weight
+28c851de-abbc-5384-8949-76db43eb6946,"He Mocks Saudi Arabia on YouTube. Yes, He Fears for His Safety.",support (improved fixes text),Media,Technology,Television,Technology,Media,0.759
+9cbc675c-2c82-5187-98fd-a3083f91d7d5,Voices of Anxiety as Australia Burns,support (improved fixes text),Opinion,Books,Opinion,Opinion,Opinion,0.771
+03c7a3c9-2659-5267-9f44-920cd04f1f28,'Ugly Betty' Executive Producer Silvio Horta Dies at 45,harm (improved breaks text),Television,Television,Movies,Television,Media,0.743
+250612be-b1d6-51dc-9949-b9171d21eef3,"Adela Holzer, Whose Fall From Grace Was Theatrical, Is Dead",differs from concat only,Theater,Theater,Books,Television,Theater,0.811
+cf6f093d-228a-5bdc-9002-ede3e97b8d75,A Show Reminds Young Audiences: We All Got Here From Somewhere,harm (improved breaks text),Theater,Theater,Music,Theater,Movies,0.725
+3d83b717-4e14-5eb2-9f81-a2298dd7ac60,"Ed Filipowski, 58, Pioneer of Fashion Public Relations, Dies",support (improved fixes text),Fashion & Style,Style,Books,Fashion & Style,Fashion & Style,0.791
+55de08c5-2b40-57ae-8f44-9332ad7af4cc,Oyo Scales Back as SoftBank-Funded Companies Retreat,harm (improved breaks text),Technology,Technology,Global Business,Technology,Global Business,0.72
+7ffea79d-3c4b-5953-9203-e7dce55bc330,Tech Bro Uniform Meets Margaret Thatcher. Disruption Ensues.,harm (improved breaks text),Style,Style,Television,Fashion & Style,Fashion & Style,0.65
+48bfee11-f046-5475-a8d3-679544447fcf,Why Elizabeth Warren Feels 'Very Uneasy' Online,differs from concat only,Opinion,Opinion,Economy,Style,Opinion,0.781
+cbd89f00-46e4-5db0-8878-e8741f3183e6,The Lewis Prize Awards $1.75 Million for Music Education,differs from concat only,Music,Music,Books,Books,Music,0.807
+acda5887-607d-533f-b2f6-08edc31cdeaa,When Pina Bausch Made Tanz Into Tanztheater,differs from concat only,Dance,Dance,Dance,Music,Dance,0.765
+769e6a03-98b6-58fa-b91c-0e32e445f37d,"Overwhelmed by Medical Bills, and Finding Help on TikTok",support (improved fixes text),Health,Your Money,Health,Health,Health,0.792
+37b71076-d8db-5370-9ae3-cac6ebce88b0,Where to Go to Watch the Paint Dry,support (improved fixes text),Travel,Art & Design,Television,Art & Design,Travel,0.726
+61e87a8f-7542-5f3a-8c44-08bc24f6207b,It's 'Salome.' But With Puppets.,harm (improved breaks text),Music,Music,Theater,Music,Theater,0.695
+042d4549-d0c3-5ed0-9578-0af3d806389b,Review: Shrinking Lives at a Big Box Store in 'Paris',differs from concat only,Theater,Movies,Food,Theater,Movies,0.792
+98cc7bb5-d2ca-524f-b43e-29e6c151c24d,'The Turning' Review: Taking a Dusty Book Off the Shelf,harm (improved breaks text),Movies,Movies,Television,Movies,Theater,0.747
+d28d1e5d-1463-5436-b7ea-df7e97889e7a,"Carol Serling, Rod's Wife and Tender of 'Twilight Zone' Flame, Dies at 90",differs from concat only,Television,Movies,Movies,Television,Movies,0.786
+d5a37af1-861b-58ee-9ea1-d18bdd9c132a,"Eat Natto, Live Longer?",differs from concat only,Well,Well,Science,Health,Well,0.74
+21002378-416d-5d22-bc3a-61a71cf4bb9f,Discovering My Hips in Hula Dancing,support (improved fixes text),Well,Dance,Fashion & Style,Well,Well,0.739
+557249c4-27de-5728-84c5-5afcb2b8cf46,"Jack Burns, a Comic Force on Camera and Off, Is Dead at 86",harm (improved breaks text),Television,Television,Opinion,Theater,Movies,0.741
+a448e5c8-53a4-5a13-a376-5182dfbc4da0,I Went to a Brexit Celebration Party,differs from concat only,Opinion,Opinion,Opinion,Fashion & Style,Opinion,0.707
+2f6f61da-7953-5907-b342-b7491c7e7964,What's the Word From Iowa? A Local Reporter Has the Inside Scoop,differs from concat only,Opinion,Fashion & Style,Technology,Opinion,Media,0.85
+e103b283-29d5-5d9d-a1d8-844b5900e9a3,I Used to Be a Taylor Swift Fan. 'Miss Americana' Reminded Me Why.,harm (improved breaks text),Movies,Movies,Movies,Movies,Television,0.685
+1c28631d-fda0-5418-98a2-60231de89491,"Lucy Jarvis, Who Took TV Viewers Far and Wide, Dies at 102",harm (improved breaks text),Television,Television,Books,Television,Movies,0.802
+b9da96f2-2859-55fd-85c6-ff22df627b7d,Mitt Romney's 'Spartacus' Moment and Kirk Douglas's Death,harm (improved breaks text),Opinion,Opinion,Movies,Television,Television,0.807
+58ae43ac-4098-5db2-ba19-39538025f380,Billy Porter's Stylist Flips Fashion on Its Head,differs from concat only,Style,Style,Fashion & Style,Fashion & Style,Style,0.788
+a0097b4e-8d55-5c12-aa5b-4efb52528b31,Class War at the Oscars,harm (improved breaks text),Opinion,Opinion,Movies,Movies,Movies,0.782
+e920011e-84e7-598a-bc68-b2777aeab058,"When All the World's at War, Only Theater Feels Real",support (improved fixes text),Books,Theater,Books,Books,Books,0.799
+0b906942-4cc3-5e78-a4e7-f3ae9255cd2f,Out of Prison but Still Not Free,harm (improved breaks text),Books,Books,Movies,Television,Television,0.745
+81334a86-c609-54d4-be57-75ef7b4b9765,Songs? Nah. 10k.Caash Is Making Whatever Comes Next.,differs from concat only,Music,Music,Music,Style,Music,0.719
+4e73825b-c3f7-5a8e-bdac-84f5487200e7,'TJ Loves Sally 4 Ever' Review: It's No Valentine,support (improved fixes text),Theater,Movies,Theater,Theater,Theater,0.753
+b6f3dc85-bd1b-54cc-8f5b-af9178a1a38e,"Behind the Wheel, Behind the Eight Ball",differs from concat only,Sports,Automobiles,Sports,Sports,Automobiles,0.72
+1e583f58-c9a0-569a-8ac2-e2d3607ae216,France Gets Its Weinstein Moment,harm (improved breaks text),Opinion,Opinion,Television,Style,Style,0.83
+bcbcade8-3af4-5004-8aae-326695da372a,"As China Fights the Coronavirus, Some Say It Has Gone Too Far",harm (improved breaks text),Economy,Economy,Automobiles,Global Business,Global Business,0.795
+cec2d882-49c9-58f6-869c-c26da95c9047,"From Bonn to Vienna, in Search of Beethoven, the Man",differs from concat only,Travel,Music,Travel,Travel,Music,0.765
+47e6ac81-c668-5c99-80e4-0aa705fe0eaa,What Does the Iranian Election Tell Us?,differs from concat only,Opinion,Global Business,Technology,Opinion,Global Business,0.755
+3f807026-13c2-5395-81d2-66b63cb74e79,'I Am Not Okay With This' Review: You'd Like Her When She's Angry,harm (improved breaks text),Television,Television,Movies,Television,Movies,0.738
+dbcbefa0-feaa-50a9-bfeb-2178f4187146,Why South Carolina Was So Personal for Joe Biden,support (improved fixes text),Opinion,Television,Opinion,Opinion,Opinion,0.795
+8dc1f34f-86c8-565a-b96e-6e313b354a1c,Forget Super Tuesday. It's the Day After That Matters.,support (improved fixes text),Opinion,Style,Opinion,Opinion,Opinion,0.764
+8985bbd6-b893-5d8e-9297-4dc1eb4962ab,"My Father at 100, as Seen From the Age He Died",harm (improved breaks text),Opinion,Opinion,Movies,Opinion,Well,0.818
+f706d452-52cb-5547-aec5-2b39d390d455,Your Building Can Make You Sick or Keep You Well,support (improved fixes text),Opinion,Health,Travel,Health,Opinion,0.736
+4ed37148-e726-5545-bf2f-8c84ad1a3a71,Inside China's All-Out War on the Coronavirus,differs from concat only,Health,Health,Economy,Science,Health,0.782
+b48e0106-e876-58eb-a262-2aa58f95e0dc,'The Plot Against America' Imagines the Rise of an Intolerant Demagogue,differs from concat only,Television,Television,Opinion,Books,Television,0.712
+c02fe2aa-e04e-5669-888e-64e7e5ef817f,Review: An Opera Erases and Rewrites the American Myth,differs from concat only,Music,Music,Dance,Theater,Music,0.693
+0367312c-638f-5bda-86cd-65097af7ff87,She's Been a Nurse for 10 Years. Panic Has Finally Arrived.,differs from concat only,Opinion,Opinion,Movies,Health,Opinion,0.765
+6ffba52a-6281-5d3e-82c7-453ee6b21279,Democrats' Best News,support (improved fixes text),Opinion,Style,Opinion,Opinion,Opinion,0.782
+6d4e10ee-db43-5a33-942c-3cae64f7e328,Where to Celebrate Sondheim in New York,differs from concat only,Theater,Music,Music,Theater,Music,0.723
+7503f0ff-809e-5803-8a8a-090fa710e5f6,At the Brooklyn Navy Yard It's Full Steam Ahead,harm (improved breaks text),Style,Style,Food,Real Estate,Real Estate,0.697
+5e78391e-6c96-5d88-89a3-d8edda7c163b,"Young, Confident and Flying, Virus Be Damned",support (improved fixes text),Travel,Style,Travel,Travel,Travel,0.789
+8a60211b-fa33-5410-8bdd-bb71b91166ac,How to Protect Older People From the Coronavirus,harm (improved breaks text),Health,Health,Health,Health,Well,0.761
+c30f4f4a-2672-5511-b264-22dd6532d2b3,Is It OK to Take a Walk?,harm (improved breaks text),Style,Style,Technology,Well,Well,0.735
+485322e4-a692-5a00-b6b3-014f82ca7900,Met Museum Prepares for $100 Million Loss and Closure Till July,harm (improved breaks text),Art & Design,Art & Design,Media,Art & Design,Music,0.786
+27b871f2-3923-5635-9680-451542f57023,How Will Pop Music Respond to the Coronavirus?,differs from concat only,Music,Music,Opinion,Art & Design,Music,0.798
+d7ebe71f-8421-5564-9d9e-86d411302b3c,I Refuse to Run a Coronavirus Home School,harm (improved breaks text),Opinion,Opinion,Education,Opinion,Well,0.708
+f1ee3a47-50c3-576e-b414-6d2f0ba4ab4a,This 'Imagine' Cover Is No Heaven,harm (improved breaks text),Music,Music,Theater,Theater,Theater,0.7
+7fc8c267-05ac-54e5-96b6-d103ef07fc24,Christian Siriano and Dov Charney Are Making Masks and Medical Supplies Now,support (improved fixes text),Style,Fashion & Style,Theater,Fashion & Style,Style,0.713
+46e85bf2-65de-533e-b21d-2a172d20be15,"As Coronavirus Surveillance Escalates, Personal Privacy Plummets",harm (improved breaks text),Technology,Technology,Health,Technology,Health,0.781
+80747151-246c-5f7f-a4d3-d32bcf168c10,No Single Player Can Win This Board Game. It's Called Pandemic.,harm (improved breaks text),Opinion,Opinion,Science,Technology,Science,0.764
+b22f2772-caaa-5cc3-bebb-845330d46480,Apollo Theater's Amateur Night Auditions Go Digital,support (improved fixes text),Theater,Music,Theater,Media,Theater,0.767
+af5897ab-1e6d-5167-968c-40a169020e25,Coronavirus Protective Masks to Be Made From M.L.B. Uniform Material,support (improved fixes text),Sports,Health,Fashion & Style,Well,Sports,0.684
+db268688-0802-517c-a83a-36ddf587368c,"In This Emergency, Mom Knows Best",support (improved fixes text),Opinion,Food,Opinion,Opinion,Opinion,0.79
+8b730f99-3084-5c90-975f-6eaedee7449b,"You Show Me Your Décor, I'll Show You Mine",differs from concat only,Style,Style,Style,Art & Design,Style,0.762
+86e3143e-17e7-5f60-a0b4-88447045979e,'Tiger King': What to Read if You're Obsessed With the Netflix Series,support (improved fixes text),Television,Books,Television,Books,Television,0.811
+41ed26d3-0278-5dd8-9e3d-c845d4839d8f,Cuomo Is a Media Hero in the Pandemic. De Blasio Is a Scapegoat.,support (improved fixes text),Media,Opinion,Television,Media,Media,0.768
+0968b125-2565-5a73-8b91-1f2c9fe83de8,Dance This Mess Around: When Georgia Recreated Rock 'n' Roll,harm (improved breaks text),Books,Books,Music,Music,Music,0.749
+82d8cc8c-a6fe-51b0-9fad-c3beeb9277af,"As Tekashi69 Is Released, Inmates Fearing Coronavirus Ask, 'Why Not Me?'",differs from concat only,Music,Music,Economy,Television,Music,0.832
+d7ab1d7a-5a23-597b-8c6d-c631feb63737,Plan B: a Front Porch Wedding,support (improved fixes text),Fashion & Style,Real Estate,Your Money,Fashion & Style,Fashion & Style,0.784
+baf81386-0d93-542d-9283-d2e13411103d,Two Veteran C.E.O.s Risk $1.8 Billion on a Streaming App. In a Pandemic.,support (improved fixes text),Media,Technology,Media,Media,Media,0.782
+db1dbf8c-65b6-511a-ab12-4abb554cfc08,The 10 Funniest Movies on Netflix,differs from concat only,Movies,Movies,Television,Television,Movies,0.815
+29d429b8-ef8f-57a8-90ea-28adf29ce19d,Now's a Good Time to Give Silents a Try. Start With These Comedies.,support (improved fixes text),Movies,Television,Dance,Movies,Movies,0.757
+309dba0f-3b99-599d-9d78-910ea92a1dff,SoftBank's Troubles Deepen With Warning of $16.7 Billion Writedown,harm (improved breaks text),Technology,Technology,Global Business,Technology,Global Business,0.789
+0c1d4cfd-fa83-59cc-b715-eef909817569,The Struggle of Weight Loss Is Real. Companionship Helps.,harm (improved breaks text),Books,Books,Opinion,Books,Style,0.742
+2ac9f7a4-effc-5c09-bf10-efbc1ea030e3,What Are the Songs That Are Helping You Survive?,support (improved fixes text),Opinion,Style,Music,Style,Opinion,0.78
+936dce23-f9ef-5df1-8452-0031550f95fc,I Used to Run 20 Miles at a Time. Now I'm Tracing a GPS Snail.,harm (improved breaks text),Opinion,Opinion,Books,Style,Well,0.773
+30e7b0da-4c8d-5ee9-b2dd-64259342cb9e,An Olympic Runner's New Training Partner,support (improved fixes text),Well,Sports,Science,Sports,Well,0.815
+30f16e04-1549-5161-9d76-602d0abd5782,"Gaming Sales Are Up, but Production Is Down",harm (improved breaks text),Technology,Technology,Art & Design,Economy,Media,0.783
+e896a3b0-c40b-5bb3-9b7f-b53decd47f72,A Pandemic Bonus: Catch These TV Shows While They're Still Free,differs from concat only,Television,Media,Movies,Television,Media,0.795
+f8a2f01f-a620-5140-aa8e-d0c6414ab79a,Gap Year Ideas for College Students,support (improved fixes text),Well,Education,Well,Well,Well,0.749
+f757192c-c4ba-5438-9ed4-d071da296c6e,'Robert the Bruce' Review: The Return of the King,support (improved fixes text),Movies,Theater,Movies,Movies,Movies,0.796
+b50c55b0-0252-5ecb-8de5-fe6c74b3ac4f,"Henry Geller, Who Helped Rid TV of Cigarette Ads, Dies at 96",differs from concat only,Media,Media,Books,Science,Media,0.825
+da0d5d80-cb1e-5b91-9292-ee5e2d463f4b,How to Livestream Your Wedding,harm (improved breaks text),Fashion & Style,Fashion & Style,Fashion & Style,Fashion & Style,Technology,0.75
+25cdcd87-f08c-53c0-828f-2e01f774d54e,Aching for My Grandchildren in Isolation,support (improved fixes text),Well,Opinion,Movies,Well,Well,0.737
+bc2a477c-67b7-5719-a4d8-4b43e86cc63b,"Alaska School District Votes Out 'Catch-22,' 'Gatsby' and Other Classics",support (improved fixes text),Books,Education,Books,Science,Books,0.746
+1882ba9e-dc97-598e-95de-06049b69533a,Where Are the Photos of People Dying of Covid?,harm (improved breaks text),Opinion,Opinion,Food,Health,Health,0.801
+33e79880-5287-5320-845a-2ae6b5f6fce2,How Not to Be a 'Tiger King',differs from concat only,Opinion,Opinion,Television,Style,Opinion,0.783
+86493fea-a529-5327-b4e7-c125add01206,Nancy Pelosi's Brilliant Career,harm (improved breaks text),Books,Books,Economy,Books,Style,0.742
+dc473b95-6928-5463-bf0c-94a5318189bc,The 1918 Pandemic's Impact on Music? Surprisingly Little,support (improved fixes text),Music,Opinion,Music,Opinion,Music,0.747
+993e76ae-106b-58bc-b74f-211510b467be,"With 'Four More Shots Please!,' India Gets Its Own 'Sex and the City'",differs from concat only,Television,Television,Fashion & Style,Movies,Television,0.697
+549dbd20-df22-592d-a854-160593dc7521,10-4: How to Reopen the Economy by Exploiting the Coronavirus's Weak Spot,differs from concat only,Opinion,Health,Food,Opinion,Health,0.788
+278d2d6b-dbb8-5346-b155-ef15bac23d42,'I Have Given Up': Parenting in Quarantine,harm (improved breaks text),Opinion,Opinion,Real Estate,Opinion,Well,0.749
+ff8d3387-28d9-5dae-a8c1-5fe5ad529d18,How the Pandemic Hit Bollywood,support (improved fixes text),Opinion,Movies,Theater,Opinion,Opinion,0.79
+76d8d374-8fd7-5f8c-aae3-db873b78c854,My Cancer Doesn't Care About the Coronavirus,harm (improved breaks text),Opinion,Opinion,Health,Opinion,Well,0.736
+ba6b709e-0002-5af0-9831-44436593b82f,"Ken Osmond, the Troublemaker Eddie Haskell on 'Beaver', Dies at 76",harm (improved breaks text),Television,Television,Books,Television,Fashion & Style,0.771
+4d65af7a-7218-5277-be59-cf3c7909cc19,What Went Wrong With My Vegetables and Flowers?,differs from concat only,Real Estate,Real Estate,Science,Science,Real Estate,0.794
+95edc5ad-5189-527e-a6e1-c725460decb1,"Interracial Romance, With Black Women as the Stars",differs from concat only,Television,Style,Fashion & Style,Television,Style,0.754
+877f4e06-3cd1-55d6-ac74-a345aab4085d,Plant-Based 'Meats' Catch On in the Pandemic,harm (improved breaks text),Food,Food,Food,Health,Health,0.722
+ce512ef4-0533-5912-b04d-79f8ec5721ee,This Exhibition Was Brought to You by Guns and Big Oil,differs from concat only,Opinion,Art & Design,Fashion & Style,Opinion,Art & Design,0.747
+32991bde-1a31-549a-b467-047b26c5c076,"Anthony Bailey, Biographer With Restless Literary Spirit, Dies at 87",support (improved fixes text),Books,Media,Food,Art & Design,Books,0.777
+6d344db5-d9a3-541c-945a-fcb2af66c1db,"Larry Kramer, Prophet and Pussycat",harm (improved breaks text),Theater,Theater,Dance,Books,Books,0.765
+02eb4d9c-845f-50d6-ae8b-714877d4055c,"With Most Weddings Still on Hold, Italian Designers Struggle",differs from concat only,Fashion & Style,Fashion & Style,Fashion & Style,Global Business,Fashion & Style,0.795
+e11b2889-ef40-5e40-9563-f82e10b81e10,Feminist Rap Group in Iceland Looks Abroad After Making a Stir at Home,harm (improved breaks text),Music,Music,Theater,Music,Style,0.772
+e80423f6-b60a-5644-a12c-9f9319e3e811,"In 'Exciting Times,' Echoes of Sally Rooney, but With a Queer Twist",support (improved fixes text),Books,Theater,Books,Books,Books,0.772
+92d64247-8648-5286-bbb9-1534ebc92ddb,A Scented Diary of a Lockdown,support (improved fixes text),Style,Food,Style,Food,Style,0.768
+edd7f197-e6f8-5923-9b01-ebea99db3696,The Looting: The Victims and the Vandals,harm (improved breaks text),Opinion,Opinion,Fashion & Style,Art & Design,Art & Design,0.753
+3b801d05-332f-5bd6-8e36-35ec40ce1b6a,What's on TV Friday: 'Yourself and Yours' and 'Circumstantial Pleasures',harm (improved breaks text),Television,Television,Movies,Television,Movies,0.776
+90f9b6f0-a03f-5e9a-86f3-1589de6089de,"And in the Next Zoom Room, a Rat Doing a Striptease",support (improved fixes text),Theater,Dance,Media,Theater,Theater,0.689
+d3e17159-bf36-5bbd-ab45-d6a45fa3fa76,CrossFit Gym C.E.O. Greg Glassman Steps Down in Chaos,differs from concat only,Style,Sports,Style,Style,Media,0.779
+061057a6-752c-52d3-ad85-61afcbb93832,Lessons on Marriage and Life from the Wolf-Dogs,harm (improved breaks text),Fashion & Style,Fashion & Style,Well,Well,Well,0.783
+328b068b-373a-5fd2-a435-545fb7c64a8f,Lawmakers Push to Invest Billions in Semiconductor Industry to Counter China,support (improved fixes text),Economy,Technology,Health,Economy,Economy,0.753
+035d0316-9d4b-5aa6-bf44-b4ee91e72d2e,Newsrooms Are in Revolt. The Bosses Are in Their Country Houses.,harm (improved breaks text),Media,Media,Sports,Opinion,Opinion,0.787
+c180b3fa-56e1-571d-a1c8-3cd46ccab8ee,"After A.L.S. Diagnosis, Rebecca Luker Is 'Proud I Can Still Sing'",differs from concat only,Theater,Theater,Theater,Music,Theater,0.747
+640e0f17-1cc9-560d-bbdd-208e37f96b1d,Watch This: 'America to Me',harm (improved breaks text),Television,Television,Movies,Television,Movies,0.731
+0ef820e8-f05b-5d16-8c01-8804366a1201,"Bike Spills, Trampoline Falls and Sips of Sanitizer: How Kids Are Getting Hurt at Home",support (improved fixes text),Well,Health,Well,Health,Well,0.783
+c21bd28f-6902-5e25-91ef-7f31fba8b8d0,"Trump, (Tie) Undone",harm (improved breaks text),Style,Style,Opinion,Opinion,Fashion & Style,0.719
+9715983b-2390-528e-8023-64f8f3278b0d,Why Obsessive K-Pop Fans Are Turning Toward Political Activism,harm (improved breaks text),Music,Music,Style,Media,Style,0.771
+b1f14085-6bf4-5f86-8740-aece61aae80f,Another Tweet From Trump Gets a Label From Twitter,differs from concat only,Technology,Technology,Opinion,Opinion,Technology,0.798
+8bff7245-f936-5ad1-b898-987d34c89f24,Founder of Virginia's Signature Theater Steps Down,differs from concat only,Theater,Theater,Media,Music,Theater,0.754
+45f5d2ad-3c0a-5fab-bf9c-bbd85c04440c,Last Testament of Maurice the Rooster,differs from concat only,Opinion,Opinion,Science,Food,Opinion,0.752
+8cf9c29a-0615-5306-99f6-d3d31c311aa7,Obamacare Faces Unprecedented Test as Economy Sinks,support (improved fixes text),Health,Economy,Art & Design,Economy,Health,0.814
+41ce27d7-ff71-54a9-8395-ab21ad71eae2,"Her Olympic Dream on Hold, Teen Gymnast Faces Other Trials",differs from concat only,Sports,Sports,Style,Well,Sports,0.779
+a051d01a-dc8e-593a-98fb-675e4a4c3d94,'San Antonio Strong',support (improved fixes text),Opinion,Food,Technology,Opinion,Opinion,0.787
+20318f28-dc2c-5310-8ac2-35672fa14a18,Academia Lives — on TikTok,support (improved fixes text),Style,Education,Fashion & Style,Style,Style,0.722
+0673af84-ae0f-5238-ab08-7b1498ce187c,"Hugh Downs, Perennial Small-Screen Fixture, Is Dead at 99",harm (improved breaks text),Television,Television,Media,Media,Media,0.777
+dcb14cd4-9469-5eda-b4bc-d2fe98630761,"Mass Transit, and Cities, Could Grind to a Halt Without Federal Aid",support (improved fixes text),Opinion,Economy,Travel,Economy,Opinion,0.784
+8a136943-e7ee-506c-b023-8e87e386799c,A Survivor of Sexual Assault Speaks Out,support (improved fixes text),Books,Style,Books,Education,Books,0.779
+fc77108a-0e31-50b2-8bf8-f64d4bc91ddd,"'Hamilton,' 'The Simpsons' and the Problem With Colorblind Casting",harm (improved breaks text),Television,Television,Theater,Movies,Theater,0.754
+790016a8-ae64-5fd6-b9e0-da6c86ad7173,"Sex, Sisters and Dr. Donald",support (improved fixes text),Opinion,Style,Art & Design,Opinion,Opinion,0.781
+c352161a-52d8-5bdd-989d-342af278233a,'We Are Little Zombies' Review: Rocking Away the Pain,differs from concat only,Movies,Movies,Fashion & Style,Theater,Movies,0.792
+d69f7473-6ff2-55b5-a69d-a59d5f7dae84,James Murdoch Set to Acquire Large Stake in Art Basel Fairs,differs from concat only,Art & Design,Art & Design,Dance,Media,Art & Design,0.726
+60fd115d-1a9f-58e9-99c3-355c8caf4c83,"Newark Artists, Thriving Amid Crisis and Catharsis",differs from concat only,Art & Design,Art & Design,Food,Opinion,Art & Design,0.751
+ef9f393e-5cda-5e45-9c93-9e9340052952,How Are You Telling Children the Story of the Pandemic?,differs from concat only,Well,Well,Opinion,Opinion,Well,0.772
+cac21369-d9cc-5958-9c24-4f9e870c41d8,Telluride Film Festival Cancels 2020 Edition Due to the Pandemic,differs from concat only,Movies,Movies,Art & Design,Sports,Movies,0.753
+18de9afa-2a20-5248-9181-13cadd3e1823,"'Pray for Your Poor Uncle,' a Predatory Priest Told His Victims",support (improved fixes text),Opinion,Television,Art & Design,Opinion,Opinion,0.828
+80354fc5-a60e-5d3f-9dbd-dc7f0b902caf,"When the Bake Sale Goes Global, Millions Are Raised to Fight Injustice",differs from concat only,Food,Food,Music,Style,Food,0.768
+776aad47-c4e6-587e-b7f2-2d4d8653493b,Johnny Depp and Amber Heard's Courtroom Face-Off: An Explainer,differs from concat only,Movies,Movies,Fashion & Style,Television,Movies,0.762
+4c2f1208-60be-566b-8e8c-059ca31eae57,Mel Gibson Was Hospitalized for Coronavirus,differs from concat only,Movies,Movies,Media,Media,Movies,0.754
+61041e20-9ab0-5850-8bfd-2fe202378c48,The Heavy Toll of Priest Sex Abuse,support (improved fixes text),Opinion,Well,Art & Design,Opinion,Opinion,0.76
+87359109-2780-51de-a26f-14215189b7d5,Netflix Dropped Chris D'Elia Show After Sexual Misconduct Allegations,differs from concat only,Television,Television,Theater,Movies,Television,0.753
+1a75ec75-b8a3-50ad-adeb-49ef04a3a2eb,"Regis Philbin, TV's Enduring Everyman, Dies at 88",harm (improved breaks text),Television,Television,Health,Media,Media,0.784
+facb76bb-fd51-5b20-9ffc-37c37ccf5830,Don't Ban TikTok. Make an Example of It.,support (improved fixes text),Technology,Opinion,Travel,Technology,Technology,0.747
+44d82a62-302f-57eb-b203-c3a508898bd3,The Go-Go's Made History 38 Years Ago. There's Still More to Their Story.,differs from concat only,Music,Music,Television,Television,Music,0.795
+8b245896-f14a-5f8e-9ddb-35110679829c,How the Ultimate Live-in Boyfriend Evolved His Way Around Rejection,differs from concat only,Science,Science,Science,Health,Science,0.807
+0a5fe96d-5ad2-5ed3-a926-96805d6a9f45,Do You Want to Be a Vaccine Volunteer?,harm (improved breaks text),Health,Health,Health,Health,Well,0.787
+c00af40b-73a7-5023-81a4-80be828dd4b7,Want to Be a Doctor? Take Your Chances in a Closed Room With Strangers,support (improved fixes text),Health,Education,Opinion,Opinion,Health,0.768
+6ee3fce8-d571-53ee-a50b-1113e5da10e0,How Are You Doing?,harm (improved breaks text),Food,Food,Food,Food,Style,0.757
+898aca0f-0b92-543f-9f92-7d2cf441d118,California Had a Curse. Kamala Harris Just Broke It.,differs from concat only,Opinion,Opinion,Opinion,Sports,Opinion,0.807
+29ca29db-a243-5ed8-a6cf-82ebee7d997e,Shhh! We're Heading Off on Vacation,harm (improved breaks text),Travel,Travel,Food,Style,Style,0.77
+5e6b763a-4e1b-5f18-9b0c-9f205c4c2541,Trying to Make It Big Online? Getting Signed Isn't Everything,support (improved fixes text),Style,Your Money,Fashion & Style,Your Money,Style,0.706
+b9c4d0a8-30f9-57b5-8bad-94f7b80c43d8,Flu Season Could Make Coronavirus Testing Delays Even Worse,harm (improved breaks text),Health,Health,Health,Health,Opinion,0.756
+ab482042-c207-582a-903b-48d7c1846165,New York Philharmonic Restarts the Music With a Pickup Truck,differs from concat only,Music,Music,Technology,Dance,Music,0.753
+2a0934b4-4421-5e27-a76f-2e03ed531eda,BOA Steakhouse Is Where Influencers Go to See and Be Seen,harm (improved breaks text),Style,Style,Food,Food,Food,0.713
+61a9d791-1819-5f9d-adb5-c7c8fc642211,"7 Takeaways From 'Melania and Me,' by the First Lady's Former Friend",harm (improved breaks text),Books,Books,Television,Books,Style,0.769
+a0ca3f63-f57c-5c5d-8ee2-c4c23615e523,"2 TikTok Stars Who Threw Big Parties Face Charges, Prosecutors Say",support (improved fixes text),Style,Music,Fashion & Style,Style,Style,0.774
+88fa96e4-ed92-5349-9daf-b5f7d07ec1c5,"When the Story Line Is This Easy, You Just Know",support (improved fixes text),Fashion & Style,Books,Fashion & Style,Fashion & Style,Fashion & Style,0.765
+c6b086e0-9891-5715-a0e7-f7ec3e85ce37,Voters Seem to Think Biden Is the 'Law and Order' Candidate,support (improved fixes text),Opinion,Television,Opinion,Opinion,Opinion,0.799
+7578edd3-39ae-5bea-a7ea-41f7a2a3be53,Franchise Workers Win Victory Over U.S. Effort to Curb Lawsuits,differs from concat only,Economy,Economy,Automobiles,Technology,Economy,0.777
+9d7dd6cd-2df7-5aee-ba8a-49718f57c49d,Watch These 15 Movies Before They Leave Netflix This Month,differs from concat only,Movies,Movies,Music,Television,Movies,0.825
+71ad2f1d-cbac-53f8-b49e-823da7a8b0dd,Kevin Spacey Accused of Sex Offenses Against Teenagers in New Lawsuit,differs from concat only,Movies,Media,Movies,Movies,Media,0.774
+eb321ee1-59f2-5b24-b2ad-d5c992d57718,How to Save Restaurants,support (improved fixes text),Opinion,Food,Opinion,Opinion,Opinion,0.774
+1858e962-8427-5e85-88b3-9998bca70119,"Ronald Harwood, Oscar-Winning Screenwriter, Is Dead at 85",differs from concat only,Movies,Movies,Your Money,Books,Movies,0.798
+0ab38ed6-432d-5a1f-8cd7-3856870ee211,How to Turn Your Home Into the Best Classroom It Can Be,harm (improved breaks text),Real Estate,Real Estate,Technology,Technology,Well,0.735
+43acf8e0-5ef8-538e-8fd9-8d2095e550a7,A Job That Isn't Hard to Get in a Pandemic: Swindlers' Unwitting Helper,support (improved fixes text),Technology,Your Money,Books,Technology,Technology,0.802
+69be7e6c-710c-589e-b45b-bd09efd2a1fa,The Hosts of 'Back Issue' Want to Throw It Back,support (improved fixes text),Style,Theater,Music,Theater,Style,0.681
+51c9d42f-a885-5101-abf5-5f51634e6c9f,Saying Goodbye to Century 21,harm (improved breaks text),Style,Style,Real Estate,Style,Fashion & Style,0.727
+48a64bd2-2f7c-561f-bcd0-4dde0e91e781,Obamacare Returns as Galvanizing Issue After Ginsburg Death and Barrett Nomination,support (improved fixes text),Health,Economy,Opinion,Health,Health,0.822
+9f88d892-dc37-5d2a-8b6d-a8646f82f66d,"'The Boys in the Band' Review: How Far Have We Come, Really?",support (improved fixes text),Movies,Theater,Movies,Movies,Movies,0.789
+8ed047-d500-5d9e-b7b9-352cc210d1bc,"'This Is An Amazing Moment,' Says N.Y.C. Mayor on Schools Reopening",differs from concat only,Education,Education,Opinion,Sports,Education,0.821
+3604caef-d50f-5bb5-bd0d-89ff264d5141,'Everything Crossed Over': Michael Clark's Cheeky World of Dance,support (improved fixes text),Dance,Art & Design,Dance,Dance,Dance,0.714
+370907ff-4090-5095-99ea-f2f752a33868,Some Insurers End Pandemic Waivers of Fees and Deductibles for Telehealth,differs from concat only,Health,Health,Your Money,Your Money,Health,0.786
+7c9aa4c4-cc5d-57e8-af8a-7943ffa10c4f,2020 Nobel Prize Winners: Full List,support (improved fixes text),Science,Books,Art & Design,Science,Science,0.781
+b596449a-9044-50f1-8de2-178bfed563ad,"Stars Bring a Broadway Tune Back to Times Square, Unexpectedly",support (improved fixes text),Theater,Music,Opinion,Theater,Theater,0.737
+fbc8d7cd-b58a-5a1d-9750-2c2e1bbbe3f4,Trump's Covid Treatments Were Tested in Cells Derived From Fetal Tissue,harm (improved breaks text),Health,Health,Science,Health,Science,0.755
+340af316-5abc-52e0-b531-a9030284607f,A Life of James Beard Stocked With Tasty Morsels,support (improved fixes text),Books,Food,Music,Books,Books,0.785
+87fedc63-67f1-58b6-8924-dfb746c424a8,"Socially Distant, Except for the Dogs, Sheep and Chickens",harm (improved breaks text),Theater,Theater,Fashion & Style,Theater,Style,0.748
+2a2c9ad1-6c49-5e3e-b698-ca386ac8af0e,We Watched It All: Fashion Week in Quarantine,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.771
+d119b882-a17a-5194-a112-d8cd2be01e02,'White Riot' Review: When Punk's Stars Banded Against Racism,differs from concat only,Movies,Movies,Music,Books,Movies,0.8
+1541d27c-75b8-54ee-a1b8-670717476d87,"'David Byrne's American Utopia' Review: Opening a Wide, Wonderful World",harm (improved breaks text),Movies,Movies,Theater,Theater,Theater,0.74
+b7ffb45c-c105-525c-9541-09ef2071c888,Why a Perfect Spiral Football Pass Doesn't Break the Laws of Physics,harm (improved breaks text),Science,Science,Sports,Sports,Sports,0.813
+f219f67f-32aa-5109-bf90-a9b1588ab546,A Mysterious Autograph Hound's Book Is Up for Auction,support (improved fixes text),Art & Design,Books,Science,Books,Art & Design,0.798
+6fc780b9-e532-5865-b9c4-3f0a565aec2e,The Encroachment of the Unsayable,support (improved fixes text),Opinion,Books,Opinion,Opinion,Opinion,0.777
+2cecbf6f-13c8-57da-8401-6a7a4870ffbe,"To Reduce Racial Inequality, Raise the Minimum Wage",support (improved fixes text),Opinion,Economy,Opinion,Economy,Opinion,0.793
+4eaad753-6f2a-5a35-93db-4cebc983434b,Ant Group Set to Raise $34 Billion in World's Biggest I.P.O.,harm (improved breaks text),Technology,Technology,Global Business,Global Business,Global Business,0.79
+22c8863b-beaf-55f7-9a97-b9cf1dffcc2a,Another Double Amputee's Fight for the Olympics Is Dealt a Major Setback,harm (improved breaks text),Sports,Sports,Sports,Sports,Well,0.763
+7fa3ef49-305c-5fe8-bc0b-d6eebe319ee3,What Happened to Those Couples Who Quarantined Together?,harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.8
+fa723c42-aaa2-5561-9656-2c4488ca9fbd,Vintage Alfa Romeos to Be Auctioned at Sotheby's,harm (improved breaks text),Art & Design,Art & Design,Automobiles,Automobiles,Automobiles,0.716
+1fa3ef32-256a-58b1-8705-1556b559dbb0,Trump's Thoroughly Modern Masculinity,harm (improved breaks text),Opinion,Opinion,Art & Design,Style,Art & Design,0.761
+fde876a9-1c83-5348-a1b0-331773bc5aa6,The Swagger of Denis Shapovalov,support (improved fixes text),Sports,Well,Sports,Sports,Sports,0.729
+9e4a3c65-2754-5346-9664-545e467acba0,Trump Is a Poor Model of Masculinity,differs from concat only,Opinion,Opinion,Art & Design,Style,Opinion,0.765
+7e4c89b8-7bc1-5097-928d-0c4393b8c8a7,When a Dance Collective Was Like a Rock Band,support (improved fixes text),Dance,Music,Dance,Dance,Dance,0.752
+970e772e-cece-5a3c-b86e-e0e5385840e1,A Postmodern Period Piece From a Cinema Titan,support (improved fixes text),Movies,Theater,Movies,Theater,Movies,0.721
+c371f24f-7ef5-5dd8-9720-0826306b840a,One America News spreads debunked elections claims.,differs from concat only,Technology,Technology,Opinion,Media,Technology,0.657
+4555bad6-5635-5805-a487-d363f962afbb,Au Revoir but Not Adieu,differs from concat only,Opinion,Opinion,Travel,Fashion & Style,Opinion,0.732
+7076608f-0ab6-5b6a-86ad-22ca51e11fc8,Academy Museum Gives Debbie Reynolds Her Due as a Costume Conservator,harm (improved breaks text),Movies,Movies,Fashion & Style,Art & Design,Art & Design,0.719
+dde8f7fe-9b1a-51cd-bc52-e973ae49362d,"Roger Cohen, We'll Miss You",differs from concat only,Opinion,Opinion,Travel,Media,Opinion,0.783
+ce4797e9-f151-55d9-9911-691912039378,"'Release the Kraken,' a catchphrase for unfounded conspiracy theory, trends on Twitter.",differs from concat only,Technology,Technology,Media,Television,Technology,0.636
+d97d58b3-fd17-521e-a76a-08469fa10bcd,2 Companies Say Their Vaccines Are 95% Effective. What Does That Mean?,differs from concat only,Health,Health,Health,Opinion,Health,0.778
+6b065521-9552-550f-8369-72b828fb0301,Choose a Gift That Changes Lives,differs from concat only,Opinion,Education,Health,Opinion,Education,0.785
+4629cd41-7dad-5952-85b1-93eb2746ce0d,Hidden in Plain Sight: The Ghosts of Segregation,differs from concat only,Travel,Travel,Food,Opinion,Travel,0.789
+6e3745b5-1fa8-5cd0-a596-a70ce05edd3a,Momona Tamada's Week: 'Satisfying' Baking Videos and Peace Through Podcasts,harm (improved breaks text),Television,Television,Style,Style,Style,0.743
+f4e115d8-b8e7-5bf3-8693-7f981fc5f1d2,Mourning at the Places Where 'El Dios' Walked,harm (improved breaks text),Sports,Sports,Art & Design,Travel,Travel,0.812
+c4365f40-78db-58da-800d-485f28929701,TikTok 'Ratatouille' Musical to Be Presented as Benefit Performance,harm (improved breaks text),Theater,Theater,Science,Theater,Movies,0.758
+320807c6-c344-5fe7-aa89-4185d393b945,"'The Prom' Review: Showbiz Sanctimony, and All That Zazz",support (improved fixes text),Movies,Theater,Television,Movies,Movies,0.774
+91098e20-8e7d-51c0-b229-9cde2cc76f27,Two reasons the Texas election case is faulty: flawed legal theory and statistical fallacy.,harm (improved breaks text),Technology,Technology,Opinion,Opinion,Economy,0.815
+9116df30-9f2f-5ae1-9f94-7119fdd628b6,Everyone Gather Round the Squirrel Table. (Chipmunks Too!),harm (improved breaks text),Style,Style,Science,Real Estate,Science,0.779
+65ff44bb-ddc0-5d76-8ba3-84a23a0bc230,"At the U.S. Women's Open, a Love Story",harm (improved breaks text),Sports,Sports,Fashion & Style,Fashion & Style,Fashion & Style,0.796
+69734b5a-af54-5e2f-8c74-afb0be8dc841,'Heat' and the TV Movie That Paved Its Way to Becoming a Classic,differs from concat only,Movies,Movies,Food,Television,Movies,0.75
+8f17645a-c6dc-5ccb-8997-92bcd0098e24,Use It or Lose It: Tenant Aid Effort Nears a Federal Cutoff,differs from concat only,Economy,Economy,Books,Your Money,Economy,0.855
+c29dffe2-90d4-5208-b07d-78f38c09f542,'Break It All' Celebrates the Oppositional Energy of Latin Rock,support (improved fixes text),Music,Television,Music,Music,Music,0.772
+80eb9839-96d0-5518-b1b7-8b51128e9f37,Kaley Cuoco Thanks You for Flying With 'The Flight Attendant',harm (improved breaks text),Television,Television,Opinion,Television,Media,0.761
+2bba9f9a-f01e-5eec-8baf-93d02f30a22e,Tips for Hanging Outdoor Holiday Lights,harm (improved breaks text),Real Estate,Real Estate,Travel,Real Estate,Style,0.756
+7690a349-ca86-51c2-b936-cd6487376095,A Chicken Dish That Makes It Feel Like Christmas,support (improved fixes text),Food,Travel,Food,Food,Food,0.783
+f5cf2927-d894-5831-ae36-dc776b20befa,David Attenborough Still Has Hope for Our Future,differs from concat only,Television,Television,Movies,Movies,Television,0.758
+ac77e3f9-ce5f-5d44-af0b-691322afbec7,Ring Out 2020 With Shots You'll Actually Enjoy,support (improved fixes text),Food,Style,Food,Food,Food,0.776
+69d9a2ab-bf2a-5243-bfc5-e26ed9de347b,"Jazz Onscreen, Depicted by Black Filmmakers at Last",differs from concat only,Movies,Movies,Music,Music,Movies,0.726
+75410ac1-48ac-57ef-9c73-a6cf9323c0a3,"Stimulus Money Should Have Gone to the Jobless, Economists Say",support (improved fixes text),Economy,Your Money,Opinion,Economy,Economy,0.804
+e56e6927-5085-5960-a5e0-9693d5eeaba7,Celebrating the 200th Anniversary of Queen Victoria,harm (improved breaks text),Travel,Travel,Books,Music,Music,0.792
+4164e153-b690-58f9-b712-1278574bb3bf,Donors of Rare Blood Type Sought to Save a Miami Toddler,differs from concat only,Health,Health,Well,Well,Health,0.772
+95243d4f-6203-5bef-8572-2fdcd26dba31,Cataclysmic Suffering Sprawls Through the Prototype Festival,support (improved fixes text),Music,Theater,Dance,Music,Music,0.747
+3fabc99a-2100-5f17-bba7-74f10406811d,More Start-Ups Have an Unfamiliar Message for Venture Capitalists: Get Lost,support (improved fixes text),Technology,Your Money,Theater,Technology,Technology,0.794
+bb32e248-caa7-578a-8de8-4f67bbe5a543,Oscars Rewind: The Most Political Ceremony in Academy History,differs from concat only,Movies,Movies,Music,Music,Movies,0.767
+bbee2821-39ee-5287-9f98-90837d18609a,"In San Diego, a Quandary Over the (L.A.) Chargers",support (improved fixes text),Sports,Travel,Sports,Sports,Sports,0.771
+e6784573-62fc-5331-8a42-3dbce47a4d58,North Korea's Less-Known Military Threat: Biological Weapons,harm (improved breaks text),Science,Science,Television,Science,Health,0.762
+411cbba4-1e00-52c7-bc72-df4a7c3aed84,He's 16 Going On Stardom: Meet Broadway's Next 'Evan Hansen',support (improved fixes text),Theater,Style,Style,Style,Theater,0.724
+218b8018-f2c6-5d72-a9e8-9ad0c6184f7b,The Easy (and Free) Way to Make a Budget Spreadsheet,support (improved fixes text),Technology,Your Money,Technology,Technology,Technology,0.712
+a70e5c8c-2e0f-59dd-94c7-437525c00da5,Behind the Guitar Heroes,harm (improved breaks text),Books,Books,Music,Music,Music,0.725
+948ca6c4-5d2e-5f68-bace-d328545b5b60,'I Hate Kids' Review: A Father-Son Comedy With Few Charms,differs from concat only,Movies,Movies,Television,Television,Movies,0.769
+a7620ba6-4754-57df-8046-b726c571062d,F.T.C. Is Said to Be Considering Large Facebook Fines,differs from concat only,Technology,Technology,Technology,Health,Technology,0.831
+6ce7fc57-62f6-59af-9538-e8c9c190e352,It's O.K. if a Deal Falls Through. There's Always More Art.,harm (improved breaks text),Art & Design,Art & Design,Fashion & Style,Real Estate,Real Estate,0.73
+23bc3c39-ae21-53db-8610-7963da2503e4,"Museums Have Grown More Diverse, New Study Says",differs from concat only,Art & Design,Art & Design,Books,Science,Art & Design,0.819
+a966f05f-10e0-50a9-8dd7-c4a86f192d3e,"Review: In 'Joan,' a Photographer Tries to Focus Her Past",support (improved fixes text),Theater,Movies,Theater,Theater,Theater,0.759
+291f766a-17d7-5623-ac29-c1d12379e198,"How to Look Like You Live in Paris, or at Least Have Your Hair Claim You Do",harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.769
+68b2be99-9a96-54a5-bb2f-c5dc1e83d1cf,"Huawei and China, Facing U.S. Charges, Have Few Ways to Retaliate",harm (improved breaks text),Technology,Technology,Opinion,Economy,Economy,0.793
+1d6ecc59-6b20-5ac7-99d4-ea140e592fc6,What We Know About Michael Jackson's History of Sexual Abuse Accusations,differs from concat only,Music,Music,Movies,Movies,Music,0.786
+3a633c8a-b502-53be-82dd-e43e89bc1f8f,Jennifer Hudson Will Sing at the Oscars as Academy Relents on 2 Songs,harm (improved breaks text),Movies,Movies,Music,Music,Music,0.782
+c752bd9d-6271-5083-96cf-0c24290ac3d4,"It's a Theater, With Craft Beer and D.J.s Until 6 a.m.",differs from concat only,Theater,Theater,Dance,Dance,Theater,0.716
+e7585b22-fb08-5ba0-bb4a-5bd81548cb5e,Cirque du Soleil Buys Magic Show Company,harm (improved breaks text),Theater,Theater,Music,Dance,Dance,0.697
+e88fef66-aefd-504c-a5b1-9054989a6e2f,"Blackness, Gayness, Representation: Marlon Riggs Unpacks It All in His Films",differs from concat only,Movies,Movies,Art & Design,Art & Design,Movies,0.794
+4d3c38b6-e502-5e2c-ab67-30ee20d0d845,Morgan Library & Museum Announces $12.5 Million Exterior Renovation,harm (improved breaks text),Art & Design,Art & Design,Art & Design,Art & Design,Real Estate,0.749
+20078f7c-cf2e-5d6f-992f-7af1f0e5b731,"One of Two Men Questioned in Jussie Smollett Case Appeared on 'Empire,' Police Say",differs from concat only,Television,Television,Real Estate,Media,Television,0.738
+19244cd0-e010-5149-af96-9cd1c5521ae6,How a Ballet Dancer Brought Balance to U.C.L.A. Gymnastics,support (improved fixes text),Sports,Dance,Television,Sports,Sports,0.782
+f6b2650b-812a-551b-ab20-464268e84876,New York City to Ban Discrimination Based on Hair,differs from concat only,Style,Fashion & Style,Opinion,Style,Fashion & Style,0.796
+b7870f79-7501-57d5-b2bc-515d7c940f84,"Jim Boeheim Struck and Killed a Man With His Car, the Police Say",support (improved fixes text),Sports,Automobiles,Sports,Sports,Sports,0.793
+ad4c628b-a116-59fd-82cd-9c90c853f452,"Made on the Inside, Worn on the Outside",harm (improved breaks text),Fashion & Style,Fashion & Style,Health,Fashion & Style,Global Business,0.729
+54031732-a016-5790-b6f1-1a72f4e42180,"Sammy Davis Jr.'s Knotty Journey, on Film and in Song",support (improved fixes text),Music,Theater,Books,Music,Music,0.736
+c6413c9d-5593-5f00-9812-4ebfa63285e4,Falls Can Kill You. Here's How to Minimize the Risk.,support (improved fixes text),Well,Health,Art & Design,Well,Well,0.757
+9afec975-6c9d-51cc-8ce6-6f0c27bc7911,The Clothing Brand Coogi Is Suing the Nets Over Notorious B.I.G.-Inspired Jerseys,support (improved fixes text),Sports,Style,Sports,Style,Sports,0.738
+e57be81a-644d-5397-bb34-e779c18d33ab,"In Ontario's Ice Caves, Nature Sculpts Beauty from Wind, Waves and Cold",harm (improved breaks text),Travel,Travel,Science,Science,Science,0.831
+d8ee8e01-a50e-577e-980e-b7d165493a4c,Inspiration: Morocco,harm (improved breaks text),Style,Style,Travel,Real Estate,Real Estate,0.753
+0bdcb65b-6830-5f2f-860f-c0ca087bda2f,Review: Ricky Gervais's 'After Life' Is the Tearjerking of a Clown,differs from concat only,Television,Movies,Television,Television,Movies,0.761
+e07186e3-5c0f-5185-b5db-67f2336989a5,"Michael Jackson Songs Are Still Streaming, but Radio Airplay Is Down",differs from concat only,Media,Media,Music,Music,Media,0.734
+c163249e-de9a-52f9-9c9b-be9c8d5d5452,"For the Wealthy, Sports Opened a Back Door to Elite Colleges",harm (improved breaks text),Sports,Sports,Media,Sports,Education,0.787
+f756b8fa-24fb-587d-90ec-8eb834907433,"Afropunk, Huichica and More: 8 Music Festivals to Hit This Year",support (improved fixes text),Travel,Music,Travel,Music,Travel,0.758
+2be1efb5-cab2-57ba-8159-777f6bdc112d,She Dances. He Directs. How They Created a Balletic Battle of the Sexes.,support (improved fixes text),Dance,Theater,Dance,Dance,Dance,0.694
+a1fc9c34-89f3-5af8-8b9d-f710f76a639e,Six Up-and-Coming Collectible Watches for Your Bonus Check,harm (improved breaks text),Style,Style,Fashion & Style,Your Money,Fashion & Style,0.731
+7038eb03-96dc-52e7-ba9b-4f45a0f86fd8,Batman Is Turning 80. Fighting Crime Must Pay.,differs from concat only,Art & Design,Books,Television,Art & Design,Movies,0.739
+a2c9eb91-e6bd-51e3-a7ce-b6099c4e814f,Review: Staging a True Family Nightmare in 'Accidentally Brave',support (improved fixes text),Theater,Movies,Theater,Theater,Theater,0.753
+e9177def-dcda-5662-aee8-74b687306170,The Author Who Tased Himself to Reveal the Failures of High-Tech Policing,differs from concat only,Books,Books,Automobiles,Technology,Books,0.805
+61b2c91b-0e43-5cd2-9d44-993777b81d8c,Rediscovering the Confederate Flag of Truce,harm (improved breaks text),Art & Design,Art & Design,Opinion,Style,Style,0.755
+9a636375-9880-55d1-9667-36d2836a762e,A Parisian Pastry Pop-Up,differs from concat only,Food,Food,Food,Travel,Food,0.746
+19b7ea9c-a01c-5270-92d4-36c63fb97bc3,Spain Gets a Crash Course in a Former Colony's Art,differs from concat only,Art & Design,Art & Design,Music,Dance,Art & Design,0.76
+b8c814b5-74f5-5ade-9cf1-313f7cb50a1c,Can the Birkin Bag Survive the Resale Market?,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Style,Fashion & Style,0.725
+8953ffb2-6289-5e67-b557-57d5e0c635e1,Movies Primed Us for Black Holes. Here are 6 to Watch.,harm (improved breaks text),Movies,Movies,Science,Science,Science,0.757
+43231376-374b-58ab-8cc9-8536f1ff18b9,Chanting Crowds and Camo Chic,support (improved fixes text),Fashion & Style,Style,Opinion,Fashion & Style,Fashion & Style,0.764
+8602ddf7-5615-5f52-9a11-51f4ebfc49c3,"Review: In 'The Appointment,' the Fetus Sings Out",harm (improved breaks text),Theater,Theater,Dance,Theater,Dance,0.747
+aec381d6-c808-53f6-a673-02af8d8b317c,'Carmine Street Guitars' Review: A Portrait of an Ax Meister,harm (improved breaks text),Movies,Movies,Real Estate,Movies,Style,0.716
+0e2bf7e8-a05a-5258-9fa6-2d600f316050,"As Durst Murder Case Goes Forward, HBO's Film Will Also Be on Trial",differs from concat only,Television,Media,Opinion,Television,Media,0.824
+b9050a06-c0fb-52ba-b4ce-b8faa21c4dc2,Lego Is Making Braille Bricks. They May Give Blind Literacy a Needed Lift.,differs from concat only,Health,Well,Technology,Health,Well,0.733
+555633a6-052d-5258-9182-b3f0c4a54863,Saving the Teeth of Patients With Special Needs,support (improved fixes text),Well,Health,Health,Well,Well,0.729
+1be17a4c-6851-5ca5-b926-56b8b8817d4d,How Trans Actors Are Rewriting the Rules of TV Casting,differs from concat only,Television,Movies,Media,Television,Movies,0.731
+a1f29c0e-7e47-5850-a9c1-25bcf10b2e54,Review: Can This Marriage Be Saved (at the Local Pub)?,support (improved fixes text),Television,Theater,Movies,Television,Television,0.742
+44c7301f-9ccd-54f9-b67d-2e492655631c,"Miss America, Miss Teen USA and Miss USA Are All Black Women for the First Time",support (improved fixes text),Style,Sports,Fashion & Style,Style,Style,0.779
+7754b3a9-91bc-5eb3-939b-7af7bf95156f,Real Estate's Latest Bid: Zillow Wants to Buy Your House,differs from concat only,Economy,Real Estate,Technology,Economy,Real Estate,0.744
+301fb00f-449b-5ac3-81cb-647ca11b3c98,"As Mainstays Depart, Charleston Asks Where Its Restaurant Scene Is Headed",differs from concat only,Food,Food,Food,Travel,Food,0.75
+d5a29007-77d9-51d3-99a6-9eff708aeec7,Grieving the Death of a Child in 'Once More We Saw Stars',harm (improved breaks text),Books,Books,Fashion & Style,Books,Fashion & Style,0.777
+4436c737-0cab-59be-8664-27de2f19756d,'Empire' Season 6 Will Be the Show's Last,harm (improved breaks text),Television,Television,Television,Television,Media,0.771
+54d3abb8-39dd-5718-ac2d-8c645e0c8ae1,Trump Administration Balks at Global Pact to Crack Down on Online Extremism,harm (improved breaks text),Technology,Technology,Fashion & Style,Media,Media,0.761
+3b306035-d740-5a6f-b193-f4d4a7030979,"For Jamila Woods, History Is Today's Inspiration and Tomorrow's Blueprint",differs from concat only,Music,Music,Style,Books,Music,0.777
+e591ee22-9f43-5bf2-87a2-36c5bd7306ff,Shari Redstone Was the Surprise Star of the CBS Party at the Plaza,support (improved fixes text),Media,Style,Media,Media,Media,0.759
+33a48654-d76e-5112-bbd3-49be74984cd3,Highlighting Watchmakers 'People Had Never Heard Of',support (improved fixes text),Fashion & Style,Books,Fashion & Style,Fashion & Style,Fashion & Style,0.739
+04be0177-4770-503c-8a02-4604f18e8e03,'The Big Bang Theory' Draws 18 Million for Finale,harm (improved breaks text),Television,Television,Media,Television,Media,0.768
+26c4f541-e430-5602-89dd-83e70e653986,N.E.A. Jazz Masters Include Roscoe Mitchell and Dorthaan Kirk,differs from concat only,Music,Dance,Music,Music,Dance,0.747
+78b82f3d-5c00-55de-b836-9d62162c243b,Fab 5 Freddy's Latest Cultural Coup? 'The Archive of the Future',differs from concat only,Music,Art & Design,Music,Music,Art & Design,0.745
+8960b70c-25d3-5ef6-b02f-be04955a25af,"There's Great Dance on Broadway. Hello, Tony Awards?",harm (improved breaks text),Dance,Dance,Theater,Theater,Theater,0.71
+23b88a03-5515-5b6b-8f3e-5f9cc42297cf,"Art Festival Is Welcome, but Not the Huge Crowds",harm (improved breaks text),Art & Design,Art & Design,Travel,Art & Design,Travel,0.737
+8aadb16c-4fb1-5a0f-9ce3-5c559846fded,Trade Wars Stoke Economic Fear as G-20 Finance Ministers Gather in Japan,harm (improved breaks text),Economy,Economy,Media,Economy,Global Business,0.763
+4b83640a-592e-5fc3-b63a-aea8dfedf4dc,Rebel Girls,differs from concat only,Style,Style,Style,Music,Style,0.775
+48673d73-3e36-5459-a780-8ed91633957c,Billy Porter on the Tonys Red Carpet,differs from concat only,Fashion & Style,Fashion & Style,Music,Theater,Fashion & Style,0.779
+e9eb0986-868b-5e9b-93a3-65060b374174,You Can Talk to Plants. Maybe You Should Listen.,support (improved fixes text),Science,Art & Design,Science,Science,Science,0.773
+6144ba83-b3fe-5350-8709-27f826d894c0,That Sleep Tracker Could Make Your Insomnia Worse,harm (improved breaks text),Health,Health,Technology,Health,Technology,0.709
+ee24f052-87bb-5f53-a7b7-75bdd772bbd8,"To Take Down Big Tech, They First Need to Reinvent the Law",harm (improved breaks text),Technology,Technology,Books,Economy,Economy,0.852
+99b9f750-26c5-5dcd-8f46-3e14fc06d324,Why Are the Movies So Obsessed With Pop Stars?,harm (improved breaks text),Music,Music,Music,Theater,Theater,0.711
+d430cab5-3476-5c6d-bd6d-5fb4b6931fa2,The Jewish Prenuptial Gets an Artsy Update,harm (improved breaks text),Style,Style,Art & Design,Fashion & Style,Fashion & Style,0.715
+581b52bb-6444-5196-9074-2b484598d05b,What's on TV Thursday: 'Anima' and 'Laurence Anyways',harm (improved breaks text),Television,Television,Movies,Movies,Movies,0.817
+29cbfb41-8eb9-5c30-a0d5-7aa4f53e9848,Want Kids to Learn the Joy of Reading? Barbershops and Laundromats Can Help,harm (improved breaks text),Books,Books,Your Money,Books,Well,0.739
+117a5f5c-6696-5156-aa84-9e24113682dd,"How Sonoma's Vineyards Survived a Siege of Fire, Smoke and Ash",differs from concat only,Travel,Food,Travel,Travel,Food,0.779
+b26fe6b5-084d-5e58-a791-9638cd9e3442,Red Box Braids and Faux Locs. Your Hot Girl Summer Starts Here.,differs from concat only,Style,Style,Music,Fashion & Style,Style,0.748
+fadf1009-3b46-59ee-be8d-e3e54447b33c,Julia Louis-Dreyfus on Her Emmy Nomination and the End of 'Veep',differs from concat only,Television,Television,Media,Movies,Television,0.733
+14494e7f-cc27-514a-98d8-c4c13cecba9a,A Museum Show for the Spies of Tomorrow,harm (improved breaks text),Art & Design,Art & Design,Movies,Fashion & Style,Media,0.797
+d18b0cae-7cb9-5b5c-bc51-2b635880ba8a,What's on TV Saturday: Movies About the Moon Landing,differs from concat only,Television,Television,Movies,Movies,Television,0.784
+8d60f5f0-9e5d-5541-b209-84b78ad0a5bf,6 Photographers to Look Out For at the Arles Festival,harm (improved breaks text),Art & Design,Art & Design,Style,Art & Design,Style,0.76
+9092c1f4-9d1d-575b-84c1-a7318150ff38,Were U.S. Diplomats Attacked in Cuba? Brain Study Deepens Mystery,harm (improved breaks text),Science,Science,Technology,Health,Health,0.821
+3158743c-d424-54a6-b9db-df5e4dda3bf0,Petipa: Precursor to Modern Ballet or Hierarchical Elitist?,differs from concat only,Dance,Dance,Dance,Music,Dance,0.764
+ca8690a5-ac5d-5eba-a349-d52df078d2d1,Glimpsing Our Post-Consumption Future at the Cooper Hewitt,harm (improved breaks text),Art & Design,Art & Design,Style,Style,Style,0.712
+d37b5987-ce03-5945-9bb5-6f66eced9f76,"Morton Bahr, 93, Dies; Led Communications Workers Into Digital Age",differs from concat only,Media,Economy,Media,Media,Technology,0.821
+cd42f186-83c3-5fb7-bd00-c4e8fe5a47be,"If You Can Get Killed Doing It, Fashion Wants It",harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.75
+ee43d858-6414-502c-957a-d7dbbdbef92b,Why Is Hollywood So Scared of Climate Change?,support (improved fixes text),Movies,Media,Movies,Movies,Movies,0.772
+825fd5fb-94ac-5c61-8c91-9f09709bda9a,Summer Chills: A Horror Fan's Guide to What to Watch Right Now,differs from concat only,Movies,Movies,Television,Television,Movies,0.804
+73360315-dc96-5221-a5c6-8078da917597,It Was 'Cool Central': Bill T. Jones Leads a Trip Through His Archive,differs from concat only,Dance,Dance,Books,Theater,Dance,0.773
+89c2d9ff-ba00-52f2-be23-82e035b53977,A Chance to Bond on a Perilous Hiking Trail in Iceland,support (improved fixes text),Travel,Fashion & Style,Travel,Travel,Travel,0.799
+20e42458-5e46-56ff-abc7-1450ceee40b9,Alice Walker Defends George Washington Murals,differs from concat only,Art & Design,Opinion,Books,Art & Design,Opinion,0.806
+200b06c2-ee1a-5977-a06c-2b7ef18a6599,"For Dancers, the Not-So-Lazy Days of Summer",differs from concat only,Dance,Dance,Fashion & Style,Fashion & Style,Dance,0.777
+09c63cde-b861-5d12-b5ec-baa0c9c53117,Where a Michelin-Starred Chef Goes in San Francisco,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.775
+d9287318-fdbd-5cdc-8931-8b42d880c4db,Summer's Not Over Yet! 8 Ways to Extend Your Vacation,harm (improved breaks text),Travel,Travel,Well,Travel,Well,0.8
+d57d8db7-a8ce-5413-b10f-b08935f37494,Rick Owens to the Rescue,support (improved fixes text),Style,Music,Music,Media,Style,0.723
+94be17e6-8a6e-54e9-8c6e-1f078f20c4f0,"In Australia, Television 'Content' Designed for Your Phone",harm (improved breaks text),Television,Television,Fashion & Style,Television,Technology,0.721
+d662ce89-da4c-55b7-b111-feec10262bb8,A Canadian Island Where Hip Meets Historic,support (improved fixes text),Travel,Real Estate,Travel,Travel,Travel,0.747
+af6f48d4-35fb-5313-91be-2ec9045dd6ba,"An Interview With Caroline Calloway's Ghostwriter, Natalie Beach",support (improved fixes text),Style,Books,Your Money,Movies,Style,0.699
+fb87d1c1-29ac-5f4f-ac10-7feeb9fc6186,"Guarding the Sanctity of Italian Food, One Meal at a Time",harm (improved breaks text),Food,Food,Travel,Travel,Travel,0.747
+3af49b05-a653-588d-bec3-1129b4de2539,Tinder Created a Show to Give Its Users Something to Hook Up About,harm (improved breaks text),Style,Style,Technology,Media,Technology,0.702
+cc0dba7c-cd52-54e9-8ba7-1dfa62ebd20f,Sleep Therapy for the Masses May Be Coming to You Soon,support (improved fixes text),Technology,Health,Technology,Technology,Technology,0.779
+f461c4ed-2ccb-5cd7-af1c-298814c3c319,Time to Trot Out the Fishnets and Put on a Show,support (improved fixes text),Style,Art & Design,Style,Fashion & Style,Style,0.784
+509057fc-9dca-53e3-a6d6-bc4e9ecade39,"Marina Abramovic Comes Home, and Comes Clean",support (improved fixes text),Art & Design,Travel,Books,Art & Design,Art & Design,0.758
+cf9b1629-1671-56c0-861d-55562ba2ab5e,Who's Irish Now?,support (improved fixes text),Style,Food,Fashion & Style,Style,Style,0.781
+3f9ccc10-5291-550a-a72b-3162e411f232,"Review: In 'The Great Society,' Another Presidential Nightmare",differs from concat only,Theater,Movies,Theater,Theater,Movies,0.806
+f0dbe315-aca8-5612-92f6-554eed67b1ed,Cora Cahan Named President of the Baryshnikov Arts Center,differs from concat only,Dance,Dance,Books,Theater,Dance,0.765
+5d0ae994-b5d0-500c-ae29-955ba43fb74f,Olga Tokarczuk and Peter Handke Awarded Nobel Prizes in Literature,harm (improved breaks text),Books,Books,Art & Design,Art & Design,Art & Design,0.781
+9b38cfa2-ed8d-5a2c-b193-6778e46d521c,The Co-opting of Modest Fashion,support (improved fixes text),Style,Fashion & Style,Fashion & Style,Style,Style,0.75
+af08dc52-b3f3-5f61-a60f-38daa2966738,How Noel Fielding Went From a Hedonist to a Host of 'The Great British Baking Show',harm (improved breaks text),Television,Television,Style,Television,Style,0.675
+1dde4fb0-8e69-5728-8c05-64f8c4f9845b,"Netflix's Top 10 Original Movies and TV Shows, According to Netflix",support (improved fixes text),Media,Technology,Television,Technology,Media,0.76
+e715bf6a-8227-532b-b840-6e9d7aadb1f6,"Dorothea Buck, 102, Dies; Nazi Victim and Voice for Mentally Ill",harm (improved breaks text),Health,Health,Art & Design,Art & Design,Art & Design,0.833
+abe28d14-2db9-5807-bbb5-093a8dad5650,"A Musical Revolt Succeeds: WNYC, in a Reversal, Keeps 'New Sounds'",harm (improved breaks text),Music,Music,Media,Music,Media,0.764
+05bd2be9-1bd2-53f1-9445-98930eee6cd5,How to Leave TV for 'Tootsie'? Get a Role in 'Tootsie' on TV,support (improved fixes text),Theater,Television,Theater,Theater,Theater,0.766
+9744571f-53af-58cc-8609-73a339430368,"Life After Prison, on YouTube",differs from concat only,Style,Style,Style,Real Estate,Style,0.699
+b42c9bbd-fa81-5297-a033-7afd9c45b8ad,Is This the Store for Grown-Up VSCO Girls?,support (improved fixes text),Fashion & Style,Style,Style,Style,Fashion & Style,0.712
+0bae2dde-86d3-571f-aa32-8debfa500cb6,The Met's Next Big Fashion Show Revealed,differs from concat only,Fashion & Style,Art & Design,Music,Fashion & Style,Art & Design,0.727
+bec802c7-43af-5814-832c-0d4b66e917d4,"Claire Foy and Matt Smith Meet Again, Onstage",support (improved fixes text),Theater,Style,Theater,Theater,Theater,0.686
+459b0244-daec-5e0c-a232-4f6bf50cf185,'Crown Vic' Review: A Cop Thriller Abounding in Cliché,differs from concat only,Movies,Movies,Television,Television,Movies,0.793
+b4967954-90a9-54ed-95c4-9a4a771095b1,Star Sommelier Resigns After Accusations of Sexual Assault,support (improved fixes text),Food,Travel,Books,Food,Food,0.775
+739dea30-c1bf-5140-aa3b-b273b1945b56,The Red Coats Are Coming,harm (improved breaks text),Style,Style,Movies,Fashion & Style,Fashion & Style,0.738
+2417b149-4b08-515a-a478-7633df347f2b,How Darren Criss Overcame His Fear of Gym Bros,harm (improved breaks text),Style,Style,Style,Style,Fashion & Style,0.702
+4049d276-32c1-5132-b2b8-81c8df5e24de,"Before 'The Crown,' Revelations About the Actual Crown",differs from concat only,Style,Style,Art & Design,Books,Style,0.707
+ea15a650-0d67-5956-8f06-a5af24154866,Review: Perfume Genius and Kate Wallich in a World of Angst,harm (improved breaks text),Dance,Dance,Dance,Theater,Theater,0.746
+82ded3ae-bf1e-5be0-9c34-5f6b7c48f92e,What Makes a Popular Song Great?,harm (improved breaks text),Books,Books,Music,Music,Music,0.786
+0e743ba0-54af-52e2-b395-d761808ceb03,"In Prime Time, Two Versions of Impeachment for a Divided Nation",harm (improved breaks text),Media,Media,Media,Media,Television,0.756
+a9bee668-75cd-506d-8ae5-89d63f00341d,Justice Dept. to Abolish Movie Distribution Rules Dating to 1949,support (improved fixes text),Media,Movies,Theater,Media,Media,0.799
+5300e96b-49ff-54a8-baa0-807fe548d3b2,A Taste of Vegan Nashville,harm (improved breaks text),Travel,Travel,Food,Food,Food,0.766
+de065267-d876-591a-9789-4b2bfca5f096,"When U.S.C. Plays U.C.L.A., They Play Too",support (improved fixes text),Style,Opinion,Sports,Sports,Style,0.755
+2e415c24-252f-5070-a846-f90c4d37d74f,What's on TV Sunday: The American Music Awards and 'Meet Me in St. Louis',support (improved fixes text),Television,Theater,Media,Theater,Television,0.767
+a4ef3e60-0b85-5e68-9556-e3ff09b84a37,Bernard Arnault Just Bought Tiffany. Who Is He?,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.787
+9c99fcd2-d1a8-5205-8500-aae027ec80da,Netflix's New Single-Screen Space: The Paris Theater,harm (improved breaks text),Movies,Movies,Food,Theater,Media,0.757
+a74612c1-8fde-5a5a-b59c-a7de87820f96,How to Follow Up 'Frozen'? With Melancholy and a Power Ballad,support (improved fixes text),Movies,Theater,Movies,Movies,Movies,0.715
+0858208b-4a92-587e-a365-48863f04673a,Time's Up Blasts Gabrielle Union's Ouster as Reality Show Judge,harm (improved breaks text),Television,Television,Style,Television,Media,0.729
+d43d6ef4-11a7-563d-a848-319fba3b215d,"Gary Regan, Maestro of Mixology and Cocktail Culture, Dies at 68",differs from concat only,Food,Food,Media,Books,Food,0.783
+13a26c96-1fb9-52fe-9f45-dcfc72ba8c8e,How the Investigation Into Richard Jewell Unfolded,differs from concat only,Movies,Movies,Television,Television,Movies,0.75
+b402832d-4b13-5d4e-a605-013f44f24474,"'Harry Connick, Jr.: A Celebration of Cole Porter' Review",harm (improved breaks text),Theater,Theater,Music,Music,Music,0.722
+51feb4e7-895b-52a9-9395-b9c490a00e74,This Space Is for the Baristas,differs from concat only,Food,Food,Real Estate,Real Estate,Food,0.695
+1071d6c7-4b2c-58bb-b115-32a19b24bb71,How the Grinch Stole Our Hearts,harm (improved breaks text),Movies,Movies,Art & Design,Books,Books,0.719
+7d449582-3f8f-56f1-a1fd-5c5f1858b435,Vienna Ballet Academy Removes Leader's Power After Abuse Scandal,differs from concat only,Dance,Dance,Music,Music,Dance,0.78
+723ca20b-d883-5bf5-b66c-5e12dd0f63e2,Prime Anchor: An Amazon Warehouse Town Dreams of a Better Life,harm (improved breaks text),Technology,Technology,Travel,Real Estate,Economy,0.733
+08aa920f-729e-540c-8e0c-2cced3726175,The Empty Gesture of Red Carpet Protest,support (improved fixes text),Style,Fashion & Style,Style,Style,Style,0.777
+73685d2d-1eae-5831-96c9-c321f51d49a9,We Asked Golden Globe Nominees About Sexism. Here's What They Said.,differs from concat only,Movies,Movies,Media,Television,Movies,0.741
+d7b22026-b26b-563f-add5-3a4feb2c9043,Brain Surgery in 3-D: Coming Soon to the Operating Theater,support (improved fixes text),Health,Science,Health,Science,Health,0.746
+b5f05e80-6a46-5fd5-89f8-b1ab1146a43b,"After Globes, Women Declare Success. But What About the Men?",harm (improved breaks text),Movies,Movies,Fashion & Style,Style,Style,0.785
+dd9edb3d-c637-5335-baca-6f7674b412d5,"Review: In 'Saturday Church,' Coming of Age, and Coming Out",differs from concat only,Movies,Theater,Theater,Movies,Theater,0.719
+6a0a27bb-aa74-5c64-b2b7-6cf0b248c6d4,Jeff Bezos Jumps Into 'Dreamer' Fight With Gift for Scholarships,harm (improved breaks text),Technology,Technology,Fashion & Style,Technology,Media,0.792
+317067b5-2fa5-55bf-91fa-d5335040c70f,Catherine Deneuve Apologizes to Victims after Denouncing #MeToo,differs from concat only,Movies,Movies,Fashion & Style,Fashion & Style,Movies,0.756
+9df1aeed-0bab-5f93-a747-65592cb897b6,"Alexa, We're Still Trying to Figure Out What to Do With You",differs from concat only,Technology,Technology,Real Estate,Real Estate,Technology,0.727
+4e444ef8-905d-5e14-b632-93f6ba1087ef,Don't Tell Ken Burns Quilts Are Quaint,differs from concat only,Art & Design,Art & Design,Real Estate,Style,Art & Design,0.705
+6a700967-90d3-5e5e-8a01-ade7186dc096,What Sat on Trump's Nightstand This Year?,harm (improved breaks text),Books,Books,Media,Books,Style,0.789
+86b45321-b59d-5431-adc2-741d79de8a3a,How Chris Cuomo Looks Buff Without Bodybuilding,support (improved fixes text),Style,Media,Dance,Style,Style,0.72
+4bf3f99b-2bd3-5aa5-be91-26e4f5e49427,"Tom Petty Died From Accidental Drug Overdose Involving Opioids, Coroner Says",harm (improved breaks text),Music,Music,Music,Health,Health,0.777
+00ee714b-b260-5cdb-8491-e479520576c6,Inn at Little Washington Celebrates 40 Years,harm (improved breaks text),Food,Food,Travel,Travel,Travel,0.733
+81d3b863-2c27-54b0-b409-902d95da6694,Steven Spielberg and Tony Kushner's 'West Side Story' Is Casting,harm (improved breaks text),Movies,Movies,Media,Movies,Media,0.704
+09032f8d-77e4-5471-bd62-abd768af89dd,My Woody Allen Problem,support (improved fixes text),Movies,Art & Design,Television,Movies,Movies,0.778
+2499be98-93fa-5bd7-9509-f836666616af,"At Serengeti Kitchen, Touches of Memoir Dot the Menu",harm (improved breaks text),Food,Food,Travel,Travel,Travel,0.706
+020e0eb9-2d89-5ae7-b5ba-91edd8818ff9,Trapped in the Garden: Everything You Wanted to Know About Not Winning a Grammy,support (improved fixes text),Theater,Music,Fashion & Style,Music,Theater,0.739
+9a5a991c-be02-5283-8eac-a4588646fa28,"Grant Achatz, Science-Minded Chef, Turns to Cloning",differs from concat only,Food,Food,Food,Travel,Food,0.738
+1fa760dc-3145-502e-886a-58570444e92f,"To Knock Out Knockoffs, Knock Off Knockoffs",support (improved fixes text),Fashion & Style,Style,Style,Style,Fashion & Style,0.76
+6d1a337c-00c4-56a4-b991-c8f231f7ef4e,Cardi B Wins New York Fashion Week,harm (improved breaks text),Fashion & Style,Fashion & Style,Fashion & Style,Fashion & Style,Style,0.764
+e2687753-28e7-58a1-b198-e49d8158e147,AT&T Loses Bid to Obtain White House Call Logs,harm (improved breaks text),Technology,Technology,Real Estate,Technology,Media,0.784
+11e01639-407b-5361-975e-7d398a18ee7b,The 2018 Oscars Musical Performers Include Mary J. Blige and Common,differs from concat only,Movies,Theater,Style,Movies,Music,0.721
+06cb27df-2b6e-5201-9897-b9427ab6bdc5,How Skipping Hotel Housekeeping Can Help the Environment and Your Wallet,harm (improved breaks text),Travel,Travel,Real Estate,Travel,Real Estate,0.752
+f372ed34-f594-5f80-a73e-e7496b742788,"Sneeze Into Your Elbow, Not Your Hand. Please.",harm (improved breaks text),Health,Health,Global Business,Health,Well,0.775
+2a6b0801-bf30-5ef3-b27e-b6e8f9d3f715,Etan Thomas: Now a Different Kind of Player,harm (improved breaks text),Books,Books,Sports,Sports,Sports,0.757
+7ace5e8f-dd78-520c-bb97-ea0dd19c29bf,A College Wrestler Who Is Out and Writes Poetry,harm (improved breaks text),Style,Style,Theater,Style,Fashion & Style,0.756
+33465e3c-85df-5f57-bd79-0469fb92a337,"Review: In 'Goldstone,' an Aboriginal Detective Digs Up Corruption",differs from concat only,Movies,Movies,Movies,Television,Movies,0.796
+fe61a11d-adc4-5d9d-9439-84ce7317e209,A Pioneering Times Square Asian-American Nightclub Closes,support (improved fixes text),Style,Food,Media,Style,Style,0.748
+d904f71d-677b-5e91-9058-4882956d48bd,"Farhad's Week in Tech: Spotify's Tough Road, and Our Pile of Reader Feedback",harm (improved breaks text),Technology,Technology,Music,Media,Media,0.803
+38a4b18b-ae4b-529a-b8e8-819ad3a67eab,"Many Accusations, Few Apologies",support (improved fixes text),Style,Fashion & Style,Movies,Style,Style,0.789
+b8a5db0c-9d0a-59fe-940d-69210704f247,Sweatpants Forever!,differs from concat only,Fashion & Style,Fashion & Style,Dance,Style,Fashion & Style,0.725
+edeb249e-b740-525f-837e-4af6bcba32f2,The Power of Tower Records,support (improved fixes text),Media,Music,Dance,Media,Media,0.754
+a3e2357d-6828-5978-bab1-edbc6f7d6b25,"Ad Agencies' Reckoning on Sexual Harassment Comes on Instagram, Anonymously",differs from concat only,Media,Media,Opinion,Style,Media,0.745
+b148593e-6449-5546-abf4-c1fee0546009,"Review: 'Eight Hours Don't Make a Day,' Another Fassbinder Masterpiece",differs from concat only,Movies,Theater,Movies,Movies,Theater,0.771
+4c552bff-41c9-5775-8546-9e1dd5ee697d,Rihanna Protests Ad on Snapchat That Mocks Domestic Violence,harm (improved breaks text),Style,Style,Fashion & Style,Media,Media,0.762
+8518d306-b872-533f-bb83-224404f7f523,Art Dealer Donates James Joyce Trove to Morgan Library,support (improved fixes text),Books,Art & Design,Books,Art & Design,Books,0.742
+ea157872-1369-5bc9-a1fe-57789dbb605d,Take This App and Call Me in the Morning,support (improved fixes text),Technology,Health,Your Money,Health,Technology,0.744
+dfbec6eb-0768-5350-8ecb-54c282d061f7,How to Turn Your Renovation Into a Vacation,differs from concat only,Real Estate,Your Money,Real Estate,Real Estate,Your Money,0.754
+b3d40332-7d2c-59ff-a369-fcb06fb2123b,An 'It' Bag Faces Its Imitators,harm (improved breaks text),Fashion & Style,Fashion & Style,Style,Style,Style,0.699
+eebde54a-06b0-53ea-b5e2-d44a975e233f,Why Jamaica Is a Movie Star,support (improved fixes text),Travel,Movies,Travel,Travel,Travel,0.785
+b1a4dc30-01da-51e7-a1a6-c90ecb0e5281,Bill Cunningham Left Behind a Secret Memoir,differs from concat only,Style,Style,Science,Fashion & Style,Style,0.795
+63ea2223-6eaf-5b47-a156-30d6e92bac78,Business Before Pleasure. But Both.,differs from concat only,Fashion & Style,Style,Education,Fashion & Style,Style,0.712
+0f0578f9-2c89-5bf1-aa06-8088469b1df0,This Woman Makes a Living Destroying Jeans and Fixing Houses,harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.731
+60cc4d6c-6474-5edf-a210-6af1b209e1be,"Sean Penn, Satirist, Swings at America in a Wild Debut Novel",differs from concat only,Books,Books,Media,Theater,Books,0.779
+dde3d37d-ec6a-5fae-b712-14ce4da4c6c6,Review: 'The Gardener' Cultivates the Wealth of Nature,harm (improved breaks text),Movies,Movies,Travel,Travel,Travel,0.723
+199addb0-de8b-57e2-8c7b-1978e4913c8d,I Spy at New York's Museum of Deception,differs from concat only,Art & Design,Art & Design,Dance,Style,Art & Design,0.71
+fbebd8ca-2b0b-5753-9fce-cbcb395b072c,What Is Former Wonder Woman Lynda Carter Doing These Days?,support (improved fixes text),Style,Music,Television,Style,Style,0.762
+ded41c87-0d4b-50f6-a2ee-877c8eef19e1,The Unorthodox Matchmaker,support (improved fixes text),Style,Real Estate,Movies,Style,Style,0.792
+700e7673-e312-59bb-bf6c-29fce771b0cf,A Tour of Designer Pierre Yovanovitch's French Chateau,harm (improved breaks text),Fashion & Style,Fashion & Style,Travel,Fashion & Style,Real Estate,0.706
+fae058d6-2502-564f-a8e8-c2cbdfa4be75,Puttin' on the Ritz (Auction),differs from concat only,Fashion & Style,Style,Food,Fashion & Style,Style,0.741
+5156ed7f-3cd6-5608-b1c7-b05666e7c2c3,"Everything to See, Read, Feel, and Learn this Weekend",support (improved fixes text),Style,Travel,Style,Travel,Style,0.811
+94603240-d38e-5725-a045-84886b46c776,'Berenice Abbott' Captures a Large and Star-Studded Life,support (improved fixes text),Books,Art & Design,Food,Books,Books,0.756
+fb54a5e2-6a6a-5d65-9cc3-a69593320407,What Sean Hannity Has Been Saying About Michael Cohen,support (improved fixes text),Media,Television,Media,Media,Media,0.764
+9d82353d-ddc9-57c6-be24-5d2dc4d6f666,Cleo Wade Is Everybody's BFF,harm (improved breaks text),Style,Style,Television,Fashion & Style,Fashion & Style,0.731
+0d2b0303-a366-58df-9685-238894fb0037,"Prince's Friends Fiercely Guarded His Privacy, Complicating Overdose Investigation",differs from concat only,Music,Music,Well,Sports,Music,0.83
+f3076ba5-7e20-5db5-be56-164739a5f480,Prince's Family Sues Hospital That Treated His First Opioid Overdose,differs from concat only,Music,Health,Music,Music,Health,0.811
+4ea60980-4440-54bc-80f3-2222c7b8dbe0,Hank Azaria Offers to Stop Voicing Apu on 'The Simpsons' After Criticism,harm (improved breaks text),Television,Television,Media,Television,Media,0.771
+681c7cb7-1320-58a7-8fba-bf36c3de16c4,"Ashley Judd Sues Harvey Weinstein, Saying He Harmed Her Career",support (improved fixes text),Media,Movies,Fashion & Style,Media,Media,0.755
+b9a00518-9e3f-538f-8b09-072841964b0f,The Strategic Mind of Ali Wong,harm (improved breaks text),Television,Television,Movies,Television,Theater,0.714
+21bfcfe2-dc82-5316-beb5-46816262954a,Bedford Cheese Shop Expands in Order to Compete,differs from concat only,Food,Food,Food,Travel,Food,0.725
+86891ebc-9e09-560f-9f8c-194d015a17bc,China Is Banned From Airing Eurovision After Censoring Performance With Gay Theme,support (improved fixes text),Music,Sports,Music,Music,Music,0.812
+c645506c-5897-5224-954a-e4dbe818ae19,Dolls That Nurture Boys' Empathy,differs from concat only,Well,Well,Science,Science,Well,0.769
+b62bf2cc-46a8-5b83-adb3-bb07562e035e,Serena Williams Has a Genius Eyebrow Hack,differs from concat only,Style,Fashion & Style,Books,Style,Fashion & Style,0.749
+4bfe0ee5-7eca-5966-9e4e-161effce5e9c,"Coming Soon to the Bronx, a Long Overdue Book Festival",differs from concat only,Books,Books,Books,Art & Design,Books,0.717
+4a16de15-318a-57ee-9455-0e40aa394282,The Jabberwocky in a Cancer Lab,harm (improved breaks text),Well,Well,Books,Science,Science,0.816
+c5f33434-6ab0-510f-b58e-5cdce68a2d04,"15 Summer Theater Festivals, From Stratford to Williamstown",harm (improved breaks text),Theater,Theater,Dance,Dance,Dance,0.759
+4af14a30-a6ac-5ac2-9929-210dc6dc5f12,"From the First Minute They Knew, and Life Has Been Easier Since",differs from concat only,Fashion & Style,Science,Fashion & Style,Fashion & Style,Health,0.803
+0fbc3077-3c6a-5bfc-93ab-70e0fb6d741f,Meghan Markle: 10 Things to Know About the New Royal,harm (improved breaks text),Style,Style,Fashion & Style,Style,Fashion & Style,0.802
+a11270d4-da0e-5b98-affb-41efe53a4cdc,Surprise Someone With a Bouquet of Macarons,support (improved fixes text),Food,Fashion & Style,Food,Food,Food,0.74
+9eda6d92-8e8c-534a-b1ff-ef426ad26025,A Good Yarn About Those 'Carousel' Costumes,harm (improved breaks text),Theater,Theater,Well,Theater,Fashion & Style,0.708
+33251f4f-47f6-56f1-a38b-d22bc7908099,A Blockchain Building in Bushwick,support (improved fixes text),Real Estate,Technology,Real Estate,Real Estate,Real Estate,0.741
+cfb00928-8d36-5b37-b921-422b604d8fae,These Colorful Aprons Have a Charitable Side,harm (improved breaks text),Food,Food,Food,Food,Style,0.754
+81beefb9-e2c1-53bc-a363-db206cd2990c,From Diapers to Dance Floor,support (improved fixes text),Well,Dance,Music,Style,Well,0.725
+6ba24339-fbaf-5850-b34d-02c2ddf46a53,How Cognitive Behavior Therapy May Help Suicidal People,support (improved fixes text),Well,Health,Technology,Health,Well,0.741
+4e8d4f40-485d-5cc4-b8c8-296c0adbd7ac,"Mobile Apps Are Musts for Most Brands, as Long as Users Like Them",support (improved fixes text),Media,Technology,Media,Your Money,Media,0.805
+77abdf1f-2c6c-53bb-9c4c-d6435bfad8da,"Nearly Eradicated in Humans, the Guinea Worm Finds New Victims: Dogs",support (improved fixes text),Health,Science,Science,Health,Health,0.812
+83388fb5-c28e-506e-bdb3-27f92d73c572,In Praise of Wearing a Dress Again and Again,differs from concat only,Style,Style,Fashion & Style,Fashion & Style,Style,0.721
+e379c869-4f3b-53a0-ac04-82ebdfa85356,Instagram Goes Long. Will You Follow?,differs from concat only,Style,Style,Movies,Fashion & Style,Style,0.694
+084a49a6-deb6-5d9a-a922-950cd2cceafc,"How Long Can We Live? The Limit Hasn't Been Reached, Study Finds",differs from concat only,Science,Health,Travel,Science,Health,0.772
+7614f6c4-88e4-5ab5-a31d-90c845568b7b,Review: Joyously Rediscovering 'Songs for a New World',differs from concat only,Theater,Theater,Theater,Music,Theater,0.749
+80889368-32a0-53f8-a3e4-0383779ae2af,"It Just Wasn't Meant to Be, Batman",differs from concat only,Fashion & Style,Style,Media,Fashion & Style,Style,0.794
+7dc7e333-e83f-5b44-bb0d-f3a84bf9d9fe,Obamacare Is Proving Hard to Kill,differs from concat only,Health,Health,Technology,Economy,Health,0.781
+9116b30a-b876-5abc-962f-9c143ea45a64,How Sneakers Intersect With Recent American History,harm (improved breaks text),Books,Books,Dance,Books,Dance,0.715
+4a66598c-a169-59f1-a497-c59027a5fcff,The Gritty Club at the Heart of 'This Ain't No Disco',differs from concat only,Theater,Music,Music,Theater,Music,0.761
+180dcafd-f6b8-57bd-a424-3fd2e7ae3da3,Public Theater Is to Stage 'The Gospel at Colonus' in September,harm (improved breaks text),Theater,Theater,Music,Theater,Music,0.74
+822dc8b2-6361-542e-a090-4d0171bffc77,Madrid Chefs Rethink the City's Classic Cuisine,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.742
+d48e8734-04c4-5696-8202-23e3c6345542,"As Qualcomm Deal Is Scrapped, China Denies Trade Link",harm (improved breaks text),Technology,Technology,Global Business,Technology,Global Business,0.792
+dfc14a03-227f-539a-9510-a60e675981ab,Battle Over Immigration Rattles Community Colleges,differs from concat only,Education,Education,Technology,Technology,Education,0.771
+b41ce334-85a3-5abd-8471-609299480731,Photoville to Include Images of Immigration and Gentrification,harm (improved breaks text),Art & Design,Art & Design,Education,Fashion & Style,Fashion & Style,0.711
+ceabe071-36f2-5428-97c7-3b5cff29ab7e,The N.Y.C. Parks Commissioner on 'the Experience of Place',differs from concat only,Travel,Travel,Real Estate,Art & Design,Travel,0.753
+ab92bb42-7b01-5217-acc1-fc96150e27d4,Review: 'R.R.R.E.D' Is a Bad Hair Day,support (improved fixes text),Theater,Movies,Theater,Theater,Theater,0.764
+449bf592-d915-584a-ad5f-4ec5d568888c,"If You Could Add One Book to the High School Curriculum, What Would It Be?",support (improved fixes text),Books,Health,Books,Books,Books,0.754
+ecbbe3a8-cf3a-508a-b021-6e379491d724,"'The Big Bang Theory,' a Durable Hit for CBS, Will End in 2019",support (improved fixes text),Media,Television,Media,Television,Media,0.766
+580b95b2-f13e-5bce-b296-bd0bd1125ff9,An Artful Makeover for Two Bushwick Blocks,support (improved fixes text),Real Estate,Art & Design,Real Estate,Real Estate,Real Estate,0.72
+0a5bb695-9d73-5a32-95e0-4333f0c59562,"A Champion, a Critic, a Therapist: Dyana Williams Is Hip-Hop's Artist Whisperer",harm (improved breaks text),Music,Music,Food,Music,Style,0.735
+f8599072-40d5-50dc-80f8-5568e397d1ce,"Review: In 'Private Peaceful,' a Night of Memories and a Death at Dawn",differs from concat only,Theater,Theater,Movies,Movies,Theater,0.72
+07a5d729-56e4-573d-8727-920dc1553eb3,"After Two Hit Operas, a Composer Takes on the Bleak Prairie",differs from concat only,Music,Theater,Movies,Music,Theater,0.77
+269b5852-a36f-5d8b-89eb-cdd30735deb7,Amazon's Antitrust Antagonist Has a Breakthrough Idea,support (improved fixes text),Technology,Books,Books,Technology,Technology,0.789
+f99e03df-d793-5591-baa0-01be00ff0898,Victims of Sexual Violence Often Stay in Touch With Their Abusers. Here's Why.,differs from concat only,Style,Style,Fashion & Style,Theater,Style,0.764
+3d90e9c6-3686-5dab-bc83-4a6c9cc578d6,Berkeley Rep Chooses New York Stage and Film Leader as Artistic Director,harm (improved breaks text),Theater,Theater,Books,Theater,Music,0.815
+4f2c2de6-36f4-54f6-a9f7-de6a528ee002,A Travel Magazine With a Focus on Feminism,harm (improved breaks text),Travel,Travel,Books,Books,Books,0.751
+a2390088-a945-5678-8df2-31987e703792,Nathan Lane and Andrea Martin Will Star in New Taylor Mac Play,harm (improved breaks text),Theater,Theater,Media,Theater,Books,0.79
+5428af6d-6401-577b-96db-8882f3a6b265,"Mary Meeker, 'Queen of the Internet,' Is Leaving Kleiner Perkins to Start a New Fund",differs from concat only,Technology,Technology,Media,Media,Technology,0.817
+1eabaf24-8cc3-5a0a-ab76-a9f306f44ffb,"In Comedy Couple's Country House, the Art Competes With the Views",harm (improved breaks text),Art & Design,Art & Design,Real Estate,Art & Design,Real Estate,0.711
+4212e581-c008-5a50-9b89-315ec806bd7e,Cecily Brown's Paintings Are at the (Other) Met,harm (improved breaks text),Art & Design,Art & Design,Art & Design,Art & Design,Music,0.732
+de2053f3-69c8-5b12-b117-29d0bcc1ed6a,Suge Knight Gets 28 Years in Prison in Hit-and-Run Plea Deal,harm (improved breaks text),Music,Music,Economy,Movies,Media,0.765
+13100425-9cb7-575c-a4dd-c0caede5ff75,Safe Mode in Milan,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.739
+949e2a09-085e-5aa9-bedb-f52f1b8e3fe0,The Robin Williams Auction: On the Wall and Off the Wall,harm (improved breaks text),Art & Design,Art & Design,Dance,Art & Design,Fashion & Style,0.693
+577bfce0-14f9-5eec-bd4b-0da9f31840c4,Review: Great Pretenders Pocket Laughs in 'The Nap',differs from concat only,Theater,Movies,Style,Theater,Movies,0.779
+1034c680-6251-5b47-a999-17f0e877d260,"Housing Market Slows, as Rising Prices Outpace Wages",differs from concat only,Economy,Economy,Art & Design,Real Estate,Economy,0.717
+bdcd69eb-8791-5d17-ae41-8b2e2a2f2ad1,"At the Joyce, a Rearranged Theater Brings Mystery and Orthodoxy",support (improved fixes text),Dance,Theater,Dance,Dance,Dance,0.72
+95430cd4-b00f-565a-a911-0ff5f69e0fd1,An Overnight Success Story That Took Decades,differs from concat only,Food,Food,Travel,Travel,Food,0.734
+67c292fe-4ea1-5ad9-b591-f1094f3f678f,West Virginia's Small-Town Revival,support (improved fixes text),Travel,Real Estate,Travel,Travel,Travel,0.722
+724cadec-0863-5bdb-af02-b059adf927fe,Met Costume Institute Embraces 'Camp' for 2019 Blockbuster Show,harm (improved breaks text),Art & Design,Art & Design,Fashion & Style,Art & Design,Style,0.734
+b271b82c-89d9-5a77-b48d-5e0e1abbf58a,"Tom Stoppard, Always Tackling 'The Hard Problem'",harm (improved breaks text),Theater,Theater,Books,Television,Television,0.791
+32c00325-b8d9-568a-87e5-2780dcb4ae08,Married a Thousand Times (He's the Rabbi),differs from concat only,Fashion & Style,Fashion & Style,Fashion & Style,Style,Fashion & Style,0.765
+69367b65-3626-5a01-a6b6-7f39ed64e42d,The Computer Chauffeur Is Creeping Closer,differs from concat only,Automobiles,Technology,Technology,Automobiles,Technology,0.712
+995b9660-c8a6-5f5f-b66c-bafd646c3d86,"Jean-Luc Godard Is, Quietly, a Probing Musical Mind",differs from concat only,Music,Movies,Travel,Music,Movies,0.792
+d3291233-fbf3-582a-ac28-8873f92b831f,Craving Some Americana? The Saturday Evening Post Archive Is Online,differs from concat only,Art & Design,Media,Books,Art & Design,Media,0.77
+c8811662-1d83-5a2d-98a9-40c46f9f7ad2,Alexandra Pelosi Plunges Into Trump Country,differs from concat only,Style,Style,Technology,Books,Style,0.763
+ab1ed165-d20a-5642-8da1-a01be78a8733,Can There Really Be Two Moms?,support (improved fixes text),Well,Style,Education,Well,Well,0.779
+f7d2d7cf-6f78-55a2-99ef-64db6ddd0f71,A Broadway Actor Has a Heart-to-Heart About Life and Laundry,support (improved fixes text),Real Estate,Style,Real Estate,Real Estate,Real Estate,0.691
+92863f89-d231-5733-a581-6a95713b86a0,"Russia Locked Him Up. But He's Directing an Opera 1,400 Miles Away.",harm (improved breaks text),Music,Music,Technology,Theater,Theater,0.757
+b94f5e60-89da-5df6-a76f-826bf24fe0fa,"Spanking Is Ineffective and Harmful to Children, Pediatricians' Group Says",harm (improved breaks text),Health,Health,Well,Health,Well,0.78
+e2eaac0d-6bc5-565c-9f19-a3f979dc60ec,"Loaded With Data and Whiz-Bang Effects, Maps Are the Real Stars of Election-Night TV",differs from concat only,Media,Television,Media,Media,Television,0.761
+31080a97-0cc0-5a75-a023-b940b757b3d4,"Review: In 'Relations,' 3 Choreographers Improvise Like Family",support (improved fixes text),Dance,Theater,Dance,Dance,Dance,0.729
+8a90646c-f92a-5184-a129-38340fe7d1ad,How 'A Chorus Line' Veterans Pass It on to a New Generation,harm (improved breaks text),Theater,Theater,Dance,Dance,Dance,0.726
+2b92b2b7-a9c6-5bee-8dce-cd99b65c2a2b,Peeling Back the Paint to Discover Bruegel's Secrets,support (improved fixes text),Art & Design,Science,Art & Design,Science,Art & Design,0.74
+1423424e-a33a-5711-9639-de3ce0c4f25c,Jay-Z Criticizes Lack of Black Arbitrators in a Battle Over a Logo,harm (improved breaks text),Music,Music,Music,Music,Media,0.799
+06f9d0f5-a924-5560-a740-988ba764792f,Princeton Singers Abandon a 'Little Mermaid' Song Over Kissing Concerns,differs from concat only,Music,Music,Fashion & Style,Theater,Music,0.741
+f20d0b1f-8736-5ce8-b451-7e76dd651cbd,"If You Love 'The Marvelous Mrs. Maisel,' You'll Love These Books",harm (improved breaks text),Books,Books,Theater,Television,Television,0.8
+1a423b4c-0672-5c79-8a84-53b5e97db433,The 17 Most-Read Food Stories of 2018,differs from concat only,Food,Food,Television,Style,Food,0.73
+9a36777d-d558-574b-8a4a-69c1e0a811a9,"The Most Important Kitchen Tools This Holiday (or Any Season, Really)",support (improved fixes text),Technology,Food,Food,Technology,Technology,0.77
+dc0ae5d9-1825-5249-bc0e-d3cb2369ccd2,Taylor Swift Said to Use Facial Recognition to Identify Stalkers,support (improved fixes text),Music,Technology,Music,Media,Music,0.725
+9a624d13-def6-5829-96a4-90a7c0499cca,Is David Lee Roth the Estée Lauder of Tattoos?,support (improved fixes text),Style,Fashion & Style,Movies,Fashion & Style,Style,0.747
+ad1157b0-01db-5d3d-93cd-37925c9a8cb1,"Doughnut Shops, Dive Bars and Diners",support (improved fixes text),Books,Food,Books,Travel,Books,0.77
+8ad0f4f9-8939-56f1-b519-37c5e1b42003,Pop in the Era of Distraction,support (improved fixes text),Music,Media,Music,Music,Music,0.773
+194fdb50-2a0b-574b-b9ac-a42f83c38e56,Ruby Tandoh Just Wants You to Eat What You Love,differs from concat only,Food,Food,Books,Books,Food,0.736
+ce8f1696-216d-5989-b67c-b72e91a313b6,Overrated? Loser? Not if It's Trump Who Calls You Out,harm (improved breaks text),Style,Style,Theater,Books,Media,0.78
+5e086156-7caa-5055-94d5-cf08ccc52dda,A New Dicing Food Processor From Cuisinart,harm (improved breaks text),Food,Food,Food,Food,Technology,0.707
+1c58cdbb-7ee2-56d6-ab7f-c54785017272,These Young Adult Novels Come With Back Stories: The Authors' Own,support (improved fixes text),Fashion & Style,Books,Real Estate,Television,Fashion & Style,0.703
+f0a0fe16-2488-5b7b-b22b-15126cde6c93,"François-Henri Pinault, Kering Chief, on Why Green Is the New Black",differs from concat only,Fashion & Style,Global Business,Media,Fashion & Style,Global Business,0.726
+87bc8b4a-9d5c-5e25-bb05-b0dc62ae5535,"Her Newsletter Helps Women Look, Eat and Love 'Like a Parisian'",support (improved fixes text),Fashion & Style,Style,Food,Food,Fashion & Style,0.746
+1367cd64-2b3a-5aa5-a9f1-468188d766d7,"Wanted: Factory Workers, Degree Required",harm (improved breaks text),Education,Education,Economy,Economy,Economy,0.732
+5f32b89f-81fc-58d3-845b-6e241036e797,The Latest in Luggage: The Bold and the Beautiful,harm (improved breaks text),Travel,Travel,Fashion & Style,Real Estate,Real Estate,0.763
+4935db1f-13b6-55f7-8282-2de3a8ecf578,Bernard Redmont Dies at 98; Told World of North Vietnam's Call for Peace,differs from concat only,Media,Media,Books,Books,Media,0.824
+9619385a-4e48-5275-82a7-aca1ac7c3299,Fashion's Latest Obsession: Chips Off the Celebrity Block,differs from concat only,Fashion & Style,Fashion & Style,Books,Style,Fashion & Style,0.744
+fc280a58-a287-5420-9956-e3cf8dc0a401,Everything You Ever Wanted to Know About Manufacturing Wine,differs from concat only,Food,Food,Science,Science,Food,0.73
+9e9b118b-48b8-5541-b918-371ad29a27b5,Santiago Calatrava to Design His First London Complex,harm (improved breaks text),Art & Design,Art & Design,Real Estate,Real Estate,Real Estate,0.736
+5b997b0a-fd9a-5a2d-9b25-32bced5222aa,"Linda Wells, Former Allure Editor, Lands at Revlon",differs from concat only,Fashion & Style,Fashion & Style,Fashion & Style,Media,Fashion & Style,0.784
+a8a381e2-0f2a-5d92-9102-06fbf2a6decc,"Lena Dunham and Judd Apatow on 'Girls,' 'Geeks' and Trolls",support (improved fixes text),Fashion & Style,Television,Fashion & Style,Fashion & Style,Fashion & Style,0.754
+2f00d6d7-242c-5b2c-a861-3883f8b9d304,"After Knee Replacement Surgery, Skiing the Colorado Rockies",support (improved fixes text),Travel,Well,Travel,Sports,Travel,0.745
+a83c72f7-019d-58cb-960f-9334a423af82,A Gramercy Condo With a Three-Dimensional Glass Facade,support (improved fixes text),Real Estate,Art & Design,Real Estate,Real Estate,Real Estate,0.71
+491f93d3-39a9-5c29-928b-451d11b969f0,The Minimalist Bliss of Acne Studios,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.66
+479c0608-e260-52a8-9956-1d202fa22e1f,Will the Real Democracy Lovers Please Stand Up?,support (improved fixes text),Media,Opinion,Media,Opinion,Media,0.765
+17e6e2f5-c6be-55b6-ba72-3985a90a968f,Pressed Into Caregiving Sooner Than Expected,harm (improved breaks text),Health,Health,Health,Your Money,Well,0.769
+82d79871-582d-5808-afe9-ed629c9d5a56,"Revisiting 1917, a Year That Reverberates for Jews Around the World",differs from concat only,Art & Design,Books,Art & Design,Art & Design,Books,0.816
+8ffc0fe6-d1a2-58be-a7fa-177af9730248,Review: 'Joan of Arc' and the Monotony of Sainthood,harm (improved breaks text),Theater,Theater,Music,Theater,Music,0.717
+70bbcad3-b2c8-539b-9525-421e184a266a,Is Huda Kattan the Most Influential Beauty Blogger in the World?,differs from concat only,Fashion & Style,Fashion & Style,Fashion & Style,Style,Fashion & Style,0.745
+7c73d588-499a-50f7-b434-aa4dea01ac30,"Well, Hello, Dollys!",harm (improved breaks text),Theater,Theater,Fashion & Style,Theater,Style,0.731
+869c1af3-107d-5530-8c1e-74f2a4a964d8,Equal Pay for Men and Women? Iceland Wants Employers to Prove It,support (improved fixes text),Economy,Global Business,Economy,Economy,Economy,0.791
+d516944a-7cbf-5400-a8a9-100a20a4a2c8,Elena Ferrante Series Coming to HBO,support (improved fixes text),Media,Television,Books,Television,Media,0.723
+011eda55-9c01-51f5-8bd7-b7392b1e92c4,Artists Capture Your Wedding on Site and on Canvas,support (improved fixes text),Fashion & Style,Art & Design,Real Estate,Art & Design,Fashion & Style,0.715
+fc68ba2a-1e89-5c70-9736-42013f272215,"My Son, My Daughter: A Mother's Evolution",differs from concat only,Style,Fashion & Style,Well,Style,Well,0.778
+9f21776f-d001-5c07-a784-28b166506c39,Kansas House Narrowly Upholds Governor's Veto of Medicaid Expansion,harm (improved breaks text),Health,Health,Economy,Health,Education,0.793
+18cad8f8-931b-5ab8-a6c4-97057da998a7,"Women, Fashion Has You Covered",differs from concat only,Fashion & Style,Style,Fashion & Style,Fashion & Style,Style,0.715
+4d4a1ac7-a21f-5007-b48f-d5ea76335bbf,Well-Made Coffee Migrates to Midtown Manhattan,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.737
+c5705633-52dc-5878-839c-cf52c927e8a5,Behind the Problem of Student Homelessness,support (improved fixes text),Education,Real Estate,Travel,Real Estate,Education,0.75
+07c7148a-3264-5ab9-a3da-63811368992d,Tips for Selling Something Online,support (improved fixes text),Real Estate,Technology,Real Estate,Real Estate,Real Estate,0.763
+a05fb603-bfd6-5459-8492-7a8169e3f09c,"Museums, Mansions, Yacht Clubs: Finding a Grand Spot for a Party",differs from concat only,Your Money,Your Money,Fashion & Style,Fashion & Style,Your Money,0.75
+802c611c-24b1-5b1f-80ed-fab66c059aaf,Short Answers to Hard Questions About HPV,harm (improved breaks text),Health,Health,Well,Well,Well,0.773
+3a0c9087-c78d-55f1-b5fa-0032947e1ddf,Review: Zayd Dohrn Plumbs Muslim-American Rifts in 'The Profane',support (improved fixes text),Theater,Movies,Theater,Theater,Theater,0.771
+f06744fb-e618-5c60-b30c-8e7fca3de4df,"Volcanic Minerals, Not Worms, Caused Disease Outbreak in Uganda",differs from concat only,Health,Health,Science,Science,Health,0.81
+f17471e5-34f1-5ce9-a938-b31dfb24254d,Jeff Koons's New Line,harm (improved breaks text),Fashion & Style,Fashion & Style,Art & Design,Art & Design,Art & Design,0.729
+1e7505b5-8240-504e-a03b-f14f2972d717,Why 'Sorry' Is Still the Hardest Word,differs from concat only,Media,Opinion,Media,Media,Opinion,0.802
+2e5f6aaa-751b-53f4-b51c-76825b2eb545,A Gym Where Comic-Con Is the Reigning Spirit,support (improved fixes text),Style,Art & Design,Theater,Style,Style,0.616
+09552d67-9923-5106-93f6-a725b62b21db,"In the Bahamas, a Long-Awaited Opening for Baha Mar Resort",differs from concat only,Travel,Travel,Travel,Real Estate,Travel,0.745
+55e19165-517d-5b0a-a046-cf00c73fba64,'Genius' Unravels the Mysteries of Einstein's Universe,harm (improved breaks text),Science,Science,Books,Science,Television,0.749
+9902882c-2544-58ee-badd-e8de28099eac,No Longer a Dream: Silicon Valley Takes On the Flying Car,harm (improved breaks text),Technology,Technology,Science,Science,Science,0.769
+f8f647a0-56be-5184-ab8c-29e6de51518b,"As Rains Ease in the West, Cactuses Shine Brighter Than Ever",harm (improved breaks text),Science,Science,Travel,Travel,Travel,0.803
+819c7901-da89-5c67-851c-23b9673ffc1f,The Sunny Escapism of the Photographer Gray Malin,differs from concat only,Fashion & Style,Fashion & Style,Your Money,Style,Fashion & Style,0.706
+6e6a9c4e-97a9-59ab-ac2e-6a2b4fada940,Review: 'The Dreyfus Affair' and the Sound of Anxiety,harm (improved breaks text),Theater,Theater,Theater,Theater,Music,0.73
+d3906f4e-8265-54fd-9e4c-4946ddb0e8b4,"On New Planes, American Airlines Will Add Seats and Reduce Space",support (improved fixes text),Travel,Global Business,Travel,Travel,Travel,0.763
+2adb6234-c7cb-5d9b-868d-4f1a0c53a73b,"Willing to Cook for Strangers, but Guests Are Harder to Find",differs from concat only,Technology,Food,Food,Technology,Well,0.727
+d170b8f9-d9c7-55ec-87db-822c9c4f1a6f,"Misty Copeland, a Ballerina With Real Acting Chops",differs from concat only,Dance,Dance,Style,Theater,Dance,0.738
+c86fc84f-51ab-54c8-9564-f726aed799be,Mother's Day Is Right Around the Corner,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Style,Fashion & Style,0.749
+eba50691-7ec0-5a6a-8e1f-7afde54249e4,"In the Theater, an Unexpected Match for a Reluctant Bride",support (improved fixes text),Fashion & Style,Theater,Fashion & Style,Theater,Fashion & Style,0.729
+48a4f911-ebac-5d94-b780-acfd61d89ed0,"Allan H. Meltzer, Conservative Economist, Dies at 89",differs from concat only,Economy,Economy,Opinion,Opinion,Economy,0.823
+8fff91bd-4e68-59f0-b44c-6193cff60b3d,"Brenda Milner, Eminent Brain Scientist, Is 'Still Nosy' at 98",differs from concat only,Science,Science,Books,Health,Science,0.812
+09e58359-a90d-57ec-9fef-f6966c39f284,"Pinball and Other Games at Fishbowl, a New Midtown Lounge",harm (improved breaks text),Fashion & Style,Fashion & Style,Style,Style,Style,0.707
+c92076f6-7507-5248-8a88-df9f31664d93,Amber Tamblyn Rallies Her Troops to the Red Carpet,harm (improved breaks text),Style,Style,Fashion & Style,Style,Fashion & Style,0.714
+c934c51c-aca7-5928-b748-b0c22cc779d1,Is China Outsmarting America in A.I.?,support (improved fixes text),Technology,Opinion,Technology,Technology,Technology,0.725
+e06dc318-d783-543b-a1a9-bc29797ceb34,Five Places to Go in Downtown Albuquerque,differs from concat only,Travel,Travel,Real Estate,Real Estate,Travel,0.75
+132d5a-f5ce-5c9c-b653-ae37f4197632,Inside a Renovated Midcentury Masterpiece,differs from concat only,Style,Real Estate,Real Estate,Style,Real Estate,0.692
+fcb68917-9613-56e1-85f4-77868b225db8,Ideas Sparked by the Ebbs and Flows of Twitter Conversations,differs from concat only,Technology,Art & Design,Style,Technology,Art & Design,0.696
+faa7fcb6-c306-50a9-affa-3b88318e6cab,"In Comey's Testimony, Some See Parallels to Sexual Harassment Victims",support (improved fixes text),Media,Television,Economy,Media,Media,0.807
+7b7de530-bbff-55ae-a8fc-d2ec22e87221,Review: A Shaggy Fish Story With a Bounty of Questing Heroines,support (improved fixes text),Theater,Books,Theater,Books,Theater,0.746
+a450e830-22d1-5ae6-b0a2-233c5f6ad92f,A British Home Empire Aims to Colonize America,differs from concat only,Fashion & Style,Fashion & Style,Television,Style,Fashion & Style,0.73
+0b29b38d-0d38-5697-9ac9-d34ee9232de4,Karaoke Coast to Coast,support (improved fixes text),Travel,Music,Travel,Music,Travel,0.704
+097ebbad-78c9-506f-b2fd-3fd59093e75c,What Your Shopping Future Has in Store,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.731
+3930e040-2e8c-514d-8a8c-2f5a24aeda4b,How to Survive Airport Security,differs from concat only,Travel,Travel,Economy,Well,Travel,0.76
+d5a7baaf-39ad-55d4-a638-464612348850,Daily Report: Automation's Effect on Developing Tech Economies,harm (improved breaks text),Technology,Technology,Music,Economy,Economy,0.704
+fbfda508-f6c7-5c59-9154-9e5c04bed4e7,"Oscars Voting Pool Expands, With Female and Minority Membership Expected to Rise",harm (improved breaks text),Media,Media,Movies,Movies,Movies,0.79
+f3c02cb6-e0c4-58b6-ac01-6c41d573a61e,New Condo Complaints Heat Up,differs from concat only,Real Estate,Real Estate,Your Money,Your Money,Real Estate,0.772
+17afb971-5cf4-5efb-8364-0986bb8ad2d7,5 Must-See Shows if You're in New York This Month,differs from concat only,Theater,Theater,Theater,Music,Theater,0.781
+89178ffa-ab65-5a9f-b411-efc745c87686,Hopeful Upstarts Kick Off Men's Fashion Week in New York,support (improved fixes text),Fashion & Style,Style,Style,Fashion & Style,Fashion & Style,0.775
+18803f8e-2dfd-5797-97e7-79d1dd10716e,A Baker's Crusade: Rescuing the Famed French Boulangerie,differs from concat only,Food,Food,Food,Travel,Food,0.769
+c36eaf39-2a65-5966-983f-110efb33f321,What Robert De Niro and Nobu Matsuhisa Love About Hotels,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.726
+390a25a7-71fd-5ff0-86cc-d02207f21e21,The Risk of Exertional Heatstroke to Young Athletes,harm (improved breaks text),Well,Well,Sports,Sports,Sports,0.763
+36670290-9cbd-53f6-8a3e-8963ea7dfb65,Daily Report: A Venture Capitalist and His Famous Father,differs from concat only,Technology,Technology,Your Money,Your Money,Technology,0.794
+c122604e-7b18-5e4c-899d-dadf10e37601,A Doctor Gives Gwyneth Paltrow's Goop an Examination,support (improved fixes text),Style,Fashion & Style,Health,Style,Style,0.756
+3a6054fe-49fd-5fd2-ab1a-e9e082db7a12,View From the River Café: 40 Years of Feasts and Firsts,harm (improved breaks text),Food,Food,Real Estate,Food,Travel,0.732
+13b6334e-038f-5922-912c-110c18feb753,A San Francisco Restaurant Serving Hawaiian Cuisine (Hold the Pineapple),differs from concat only,Travel,Food,Food,Travel,Food,0.748
+ae2d24eb-60ae-5d35-accd-ae029c12e6f9,Caregiving Is Hard Enough. Isolation Can Make It Unbearable.,harm (improved breaks text),Health,Health,Health,Health,Your Money,0.817
+4c5a980d-431e-5e26-894f-ee0f05016b4c,Of Mice and Men Like Mick Jagger: A Literary Scion Tells All,support (improved fixes text),Style,Books,Television,Books,Style,0.714
+15273ecc-0582-5be1-9f60-9d8d3311282d,"In 'Step,' Finding a Language for Hopes, Fears and Dreams",support (improved fixes text),Dance,Books,Education,Books,Dance,0.766
+40007320-8fa4-55b6-a1f9-aa136a86b5fb,"Diversity Initiatives Are 'Way Overdue,' Academy President Says",differs from concat only,Media,Media,Your Money,Movies,Media,0.799
+0e11e9ec-b837-5d14-b249-58af8cf926f8,Working to Close the Breast-Feeding Gap,harm (improved breaks text),Well,Well,Health,Health,Health,0.767
+e6fd071a-5e88-57f0-9a78-5b55967f4dd0,The Solar Eclipse: Highlights From Its Path Across the United States,differs from concat only,Science,Science,Opinion,Sports,Science,0.769
+b8e771e3-56b3-57c8-b73f-1c7ce7b84c26,Worried About Your Eyes After the Eclipse? Here's What You Should Know,differs from concat only,Science,Science,Opinion,Travel,Science,0.764
+92f032d4-a675-5936-9247-f9e7cfd37a00,ESPN Pulls Announcer Robert Lee From Virginia Game Because of His Name,differs from concat only,Media,Sports,Global Business,Media,Sports,0.818
+a0e17f7e-1f92-5668-bb7f-ab5a5510b486,"In Social Media Era, Selfies Are the New Tupperware Party",harm (improved breaks text),Media,Media,Style,Style,Style,0.748
+d742cc4e-6c59-54dc-923a-e15310274033,New Fathers Are Older Than Ever,harm (improved breaks text),Health,Health,Books,Fashion & Style,Style,0.767
+06ae20c0-08d0-5c71-9e98-124c5e0e9627,A Tupac Musical Gets a Second Chance,harm (improved breaks text),Theater,Theater,Dance,Theater,Dance,0.734
+7d9c392c-fcf4-5485-9782-83108f6965ee,Plunging His Pen Into the Dark Heart of 1980s Wall Street,differs from concat only,Theater,Books,Theater,Theater,Books,0.792
+679a82c7-c059-536a-9ab0-802e7b809195,Facebook Tells Advertisers It Can Reach Many Young People. Too Many.,harm (improved breaks text),Media,Media,Dance,Technology,Technology,0.729
+8611d795-b782-5896-99e4-773b1359b30c,Milestone for BMI: More Than $1 Billion in Music Royalties,harm (improved breaks text),Media,Media,Music,Music,Music,0.773
+1d0de86c-b32b-57e2-b189-eb7875660892,"Review: In 'Oh My Sweet Land,' Dinner Is Served. Don't Come Hungry.",harm (improved breaks text),Theater,Theater,Food,Theater,Movies,0.761
+442985eb-3e0e-59f0-bb15-d56dd2d83208,Chasing Fashion's Cutting Edge,support (improved fixes text),Fashion & Style,Art & Design,Health,Fashion & Style,Fashion & Style,0.719
+5b77dbd0-5246-5bd3-a6b1-0c8665b3fde0,"If You Shame Them, Will They Pay?",differs from concat only,Fashion & Style,Fashion & Style,Style,Style,Fashion & Style,0.701
+f0da2cf6-9001-5d19-98b0-5decc6144f39,New Effort to Kill Obamacare Is Called 'the Most Radical',differs from concat only,Health,Economy,Opinion,Health,Economy,0.779
+cf890973-f14f-57c8-8b06-7ab3866b54e6,A Chorus of Mazel Tovs in Uganda,support (improved fixes text),Fashion & Style,Music,Fashion & Style,Fashion & Style,Fashion & Style,0.765
+2be3ec18-3c60-5653-9221-664d25644ee0,Review: 'KPOP' Sings and Dances Its Way Through a Divided Culture,harm (improved breaks text),Theater,Theater,Music,Theater,Music,0.759
+9ff4d6b1-4343-59d6-9ced-09e09938aa13,When Athletes Share Infections,support (improved fixes text),Well,Sports,Sports,Well,Well,0.691
+c58f16ce-844c-5338-82c4-ffe144ed66d9,"Bouchra Ouizguen, Finding the Difference in Sameness",support (improved fixes text),Dance,Art & Design,Opinion,Dance,Dance,0.769
+1c16118c-1e01-555e-863f-f7a5059b8d30,A Child's Death Brings 'Trauma That Doesn't Go Away',harm (improved breaks text),Health,Health,Health,Health,Well,0.805
+27974032-2472-59a5-8dd3-dd4a1c6168a7,"The Latest Act of a Designer Found, Lost and Found Again",differs from concat only,Fashion & Style,Fashion & Style,Books,Art & Design,Fashion & Style,0.766
+213f3d44-8d1f-5436-b76b-6fc1ac5b1bf8,Why Stanford Researchers Tried to Create a 'Gaydar' Machine,harm (improved breaks text),Science,Science,Your Money,Science,Technology,0.74
+5ffab239-8002-5a25-8289-6d89b7bb4894,Richard Thaler Talks About Silly (but Serious) Things,support (improved fixes text),Economy,Your Money,Opinion,Science,Economy,0.77
+231f4bd3-7457-557b-8a11-2d253e964a36,Tired of Twee Edison Bulbs? Bring On the Neon,differs from concat only,Style,Style,Media,Opinion,Style,0.78
+4f1c1adb-fc77-526d-97cd-48526e0c4ce6,Google Serves Fake News Ads in an Unlikely Place: Fact-Checking Sites,differs from concat only,Technology,Technology,Technology,Media,Technology,0.73
+a1816155-a8e0-577b-85f2-c00c86f0bd43,Twitter Plans to Open Ad Data to Users,support (improved fixes text),Technology,Media,Technology,Media,Technology,0.757
+e967c7f6-2978-53ac-913a-013ac5601dd5,Frank Stella's Favorite Cities for Art,harm (improved breaks text),Travel,Travel,Art & Design,Art & Design,Art & Design,0.75
+1fa82fc3-42cf-558a-95ed-e2c0ba992f00,The Roots' Black Thought on Philadelphia Style. And His Beard.,differs from concat only,Fashion & Style,Fashion & Style,Music,Television,Fashion & Style,0.705
+d3b9406b-83c7-50dd-b4d3-b4203bfa4db6,Will Taylor Swift Stream? Music Industry Is Left to Guess,harm (improved breaks text),Media,Media,Music,Media,Music,0.761
+dc3b5b1c-d79c-5af0-9fbd-0cdfeabfff2c,"Louvre Abu Dhabi, a Cultural Cornerstone Where East Meets West",harm (improved breaks text),Art & Design,Art & Design,Fashion & Style,Art & Design,Travel,0.719
+d4e3e269-41ab-50de-831c-9ae292349ecd,Travel Tips From Comedians: Iliza Shlesinger,harm (improved breaks text),Travel,Travel,Fashion & Style,Travel,Books,0.769
+570d2c0c-6b30-5dd5-a534-158a1dc3f76d,Where Are All the Nannies on Instagram?,differs from concat only,Style,Well,Fashion & Style,Style,Well,0.706
+914faf55-31dd-520f-baf8-be7bbd1aaad6,Vintage French Pots and Knives for Sale,support (improved fixes text),Food,Real Estate,Food,Food,Food,0.723
+cd26977b-741a-5fe9-847b-efb6fd7747fc,Americans Are Watching Netflix at Work and in the Bathroom,harm (improved breaks text),Media,Media,Art & Design,Media,Technology,0.7
+15935c5d-c500-53ed-9915-ae7e916637c4,Tax Cuts for Small-Business Owners? It's Complicated,support (improved fixes text),Your Money,Economy,Health,Your Money,Your Money,0.777
+9c62daf0-2284-5b9e-a1e0-a2489c9d1c05,Giving Thanks for Survivors,differs from concat only,Well,Well,Art & Design,Health,Well,0.731
+2d3c1e1f-b5a9-55ac-8153-46cbacdc63d9,Meghan Markle Is Going to Make History,support (improved fixes text),Fashion & Style,Style,Books,Fashion & Style,Fashion & Style,0.763
+79a0d304-496a-5197-af10-86346bfae351,Millennials See Paternity Leave as a Priority,differs from concat only,Well,Your Money,Real Estate,Well,Your Money,0.748
+e28872f1-9328-5681-9988-d9a8a7f87d42,"It Could Happen to You: A Raw, Pointed Revival at Alvin Ailey",support (improved fixes text),Dance,Music,Dance,Dance,Dance,0.744
+397972b6-33e1-53af-9dc4-f4e80ed78f13,Gucci Falls Into Italy's Tax Cross Hairs,differs from concat only,Fashion & Style,Global Business,Media,Fashion & Style,Global Business,0.773
+e452822d-df1b-5f64-9514-3c8b48acb5c9,The CHIP Program Is Beloved. Why Is Its Funding in Danger?,differs from concat only,Health,Health,Health,Economy,Health,0.775
+01aa735d-2656-58c7-bb94-03d4fb9be676,Leisure Travel With an Eye on Giving Back,harm (improved breaks text),Travel,Travel,Science,Travel,Food,0.771
+6bc9555d-a1b0-5184-a527-b5984ef74762,Why Is Fashion Having an Astral Moment?,harm (improved breaks text),Fashion & Style,Fashion & Style,Music,Style,Style,0.746
+e8ef6f33-93a0-5d7a-9579-1caa6570b3ec,As Seen on TV: A Road Trip Tracks the Shows of the South,support (improved fixes text),Travel,Television,Real Estate,Television,Travel,0.743
+544d13ea-7850-53a2-a75b-3ba84962432b,"A Restaurant Where You Can Order a Dish, Literally",support (improved fixes text),Food,Fashion & Style,Food,Food,Food,0.727
+4f4edbca-ad2e-5a7d-85f8-497315a366bb,"President Trump, the Animatronic Version, Comes to Disney World",differs from concat only,Media,Media,Media,Art & Design,Media,0.799
+63abceb9-3dc3-54d7-aadc-fd0d9a661415,Unions Are Gaining a Foothold at Digital Media Companies,harm (improved breaks text),Media,Media,Technology,Technology,Technology,0.773
+843b0e0a-fc07-5a2a-affe-bf782b02fe7f,Makeup That Can Withstand a Workout,differs from concat only,Fashion & Style,Style,Fashion & Style,Fashion & Style,Style,0.713
+8f078249-4fed-5c56-80c1-56a709270487,"Racial Identity, and Its Hostilities, Are on the Rise in American Politics",harm (improved breaks text),Economy,Economy,Sports,Sports,Well,0.794
+db27ec5d-8ac8-5279-9732-401a953592f6,Where Music Lovers Should Go in 2016,harm (improved breaks text),Travel,Travel,Music,Music,Music,0.783
+845bc37c-ebf5-5d9b-8188-11c3c33a6293,Progress in Jimmy Carter's Quest to End Guinea Worm Disease,harm (improved breaks text),Health,Health,Science,Health,Science,0.808
+f18ee755-2ce4-5cde-a36c-35094df92ea7,"At the London Men's Shows, Sprinters and Marathoners Alike",support (improved fixes text),Fashion & Style,Books,Fashion & Style,Fashion & Style,Fashion & Style,0.687
+5a33abcb-5577-51be-be12-367959b6ca5f,Caitlyn Jenner on a TV Road Less Traveled,differs from concat only,Media,Media,Media,Television,Media,0.705
+a0a8b49d-a500-5b81-96ee-689838e6d0fa,Iowa's Heartland Beyond the Campaign Trail,differs from concat only,Travel,Travel,Travel,Opinion,Travel,0.783
+2769973b-7a7f-585d-ad62-f4a60a82dae3,When College Scholarship Programs Falter,support (improved fixes text),Your Money,Education,Your Money,Your Money,Your Money,0.77
+866ae52c-c304-595a-9194-07d09cf5a59f,"In Rio, the Work Goes in Before the Party Goes On",support (improved fixes text),Travel,Dance,Travel,Travel,Travel,0.786
+18e87af4-2168-5ddf-9c9e-fb4f3d3fdae5,Report Exposes Widespread Abuses in Ticketing Industry in New York,support (improved fixes text),Media,Sports,Theater,Media,Media,0.779
+729cc2ce-9f50-57c0-a86e-a552139bb0e0,The View From the Back Row in Paris,support (improved fixes text),Fashion & Style,Art & Design,Style,Fashion & Style,Fashion & Style,0.759
+baa19dfe-f5d5-5649-a90a-000ed3cf7a53,"Layers a Ton, Loves Carolina Herrera",support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.732
+c22eb0e9-cbf0-5e64-b1f5-d57ebfddd067,"The Boy From Brooklyn: David Geffen Comes Home, With Cash to Spare",support (improved fixes text),Fashion & Style,Art & Design,Theater,Theater,Fashion & Style,0.772
+2b7a1929-1985-591e-ba83-23cba32e6f08,Death Valley Is Experiencing a Colorful 'Superbloom',differs from concat only,Science,Opinion,Travel,Science,Opinion,0.796
+6351bfca-5922-50ff-97de-b653e78e7995,An Insurance Penalty From Postpartum Depression,differs from concat only,Your Money,Your Money,Real Estate,Health,Your Money,0.772
+7ab2fef4-97af-5e8d-8590-16015739eecc,Oscars Red Carpet 2016: See the Stylish Celebrities Arrive,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.783
+c19817c9-3b95-5719-b91e-a4dd5ea11530,Megyn Kelly and Donald Trump Avoid Hostilities,support (improved fixes text),Media,Television,Media,Media,Media,0.757
+790dae82-f2b5-5f8c-85ff-b7ff8546a31d,"Jeff Bezos Lifts Veil on His Rocket Company, Blue Origin",harm (improved breaks text),Science,Science,Economy,Science,Technology,0.776
+597da4c3-e5e3-59eb-9458-7f3b2428820e,Politics Invades Hollywood,differs from concat only,Media,Television,Science,Media,Opinion,0.782
+399432d9-d23e-5cd6-9098-5549e8f85ab4,Tribune Publishing Wins Auction for Orange County Register,differs from concat only,Media,Media,Technology,Technology,Media,0.756
+5a390abf-e104-59f2-80b9-af891d5be2cf,"Lewis Hamilton, Flashy on the Track and Off",support (improved fixes text),Fashion & Style,Automobiles,Theater,Fashion & Style,Fashion & Style,0.76
+0b04043d-409e-5140-811e-828e56f189b8,"Toni Grant, Psychotherapist, Dies at 73; Her Couch Was on AM Radio",support (improved fixes text),Media,Television,Books,Television,Media,0.792
+4059f486-2cce-5b48-aae3-a68db4e9f0da,"The Incredible, Escalating Resort Game",support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.702
+72516b5e-10d2-5753-ad65-1c7e6189b975,"30 Years After Chernobyl Disaster, Shelter Nears Completion",harm (improved breaks text),Science,Science,Art & Design,Art & Design,Art & Design,0.792
+8612a90d-3037-5da2-8a40-19fc33c5c6f4,Dyson Wants to Create a Hair Dryer Revolution,differs from concat only,Fashion & Style,Style,Theater,Fashion & Style,Style,0.751
+76c9e762-0225-5dd4-95f1-677f1cbac483,Populist Policies Let Brazil's Tomorrow Slip Away,differs from concat only,Economy,Global Business,Art & Design,Economy,Opinion,0.758
+39b7255c-6d2d-54f1-b376-cbaa31b813a3,"Welcome Back, Chest Hair",support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.725
+e2bf0a68-dce1-5a8e-804c-25aaa105554d,"In the City of the Cheese Steak, Vegans Feel at Home",differs from concat only,Travel,Food,Travel,Travel,Food,0.742
+b7df8ca7-c6ff-5894-9f10-cbbd7d5b1574,Rapid Zika Test Is Introduced by Researchers,differs from concat only,Health,Health,Technology,Science,Health,0.768
+ec532135-d7a7-5f4c-8237-c382ec739456,The Roman Seasons of Tennessee Williams,support (improved fixes text),Travel,Books,Travel,Travel,Travel,0.782
+5286ce7c-e4fb-5c1a-b09a-4f8246034788,"Nanette Rainone, Early Creator of Feminist Radio Shows, Dies at 73",differs from concat only,Media,Media,Movies,Television,Media,0.789
+da5760a9-6d40-5955-b5fa-42ee8ef9432f,Joel McHale Takes On the CFDA Awards: 'Everyone Should Be Ready',support (improved fixes text),Fashion & Style,Television,Movies,Fashion & Style,Fashion & Style,0.785
+b5571e0d-c28e-5af3-aa16-fea420437ea2,Photos: The Arrivals at the 2016 Tony Awards Red Carpet,support (improved fixes text),Fashion & Style,Theater,Fashion & Style,Theater,Fashion & Style,0.762
+bd2ad7e1-b893-5491-9e03-abf8a7dd794d,Birth Control via App Finds Footing Under Political Radar,support (improved fixes text),Health,Technology,Opinion,Health,Health,0.745
+6cf75fe6-87d0-5d5f-a51b-918a6c80804e,Book Review: 'Ordinarily Well: The Case for Antidepressants',support (improved fixes text),Health,Movies,Books,Health,Health,0.768
+45861486-3f52-5e15-964e-f221422297c8,HBO Unexpectedly Cancels Low-Rated 'Vinyl' After One Season,support (improved fixes text),Media,Television,Movies,Television,Media,0.743
+7ba6c4b2-5e90-5120-9ad4-12a4929d1165,"In 'Brexit' and Trump, a Populist Farewell to Laissez-Faire Capitalism",harm (improved breaks text),Economy,Economy,Books,Opinion,Opinion,0.815
+4bbf49eb-6933-52f0-a7db-69a21c586044,The Gang That Brought High Fashion to Hip-Hop,harm (improved breaks text),Fashion & Style,Fashion & Style,Sports,Style,Style,0.689
+8ec98a09-39b0-5527-a396-b5093bee2c76,"Audra McDonald and Zachary Quinto on Public, and Private, Drama",differs from concat only,Fashion & Style,Theater,Food,Fashion & Style,Theater,0.714
+be5a9543-a016-5f79-a31b-ada15a55d6b9,A London Outpost of a Paris Trendsetter,differs from concat only,Travel,Fashion & Style,Food,Travel,Food,0.723
+50a1cdce-8e78-5b46-a60b-2eb7b8d94587,On Tap: New Craft Beer Outposts,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.742
+bcdf4f01-5197-5de6-9232-24201680707a,Marissa Mayer's Media Problem at Yahoo Is Now Verizon's to Solve,harm (improved breaks text),Media,Media,Your Money,Media,Technology,0.784
+d958506b-fc2c-5aec-b64b-c0a64b2ecd5e,Denmark: Where It Is Always Wedding Season,harm (improved breaks text),Travel,Travel,Fashion & Style,Fashion & Style,Fashion & Style,0.75
+da4c054a-4553-5dd5-a613-cdf9f75cbe36,Think Cool Thoughts at Artists & Fleas in Brooklyn,support (improved fixes text),Fashion & Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.707
+2a93f0c6-df99-5e70-b46a-405398e7091f,Yahoo and the Online Universe According to Verizon,harm (improved breaks text),Media,Media,Science,Technology,Technology,0.77
+9776c914-cb0f-5474-80b5-fee9e1dc40da,Dental Floss May Not Improve Your Health. But What Else Can You Do With It?,differs from concat only,Health,Science,Fashion & Style,Health,Science,0.75
+4cc22399-aeff-5083-9fb1-99963fb6df33,How Lowering Crime Could Contribute to Global Warming,support (improved fixes text),Science,Economy,Travel,Science,Science,0.775
+affbacec-0870-59be-bd6d-a1446eafa900,An Alternative Form of Mental Health Care Gains a Foothold,harm (improved breaks text),Health,Health,Real Estate,Health,Your Money,0.744
+f5521777-96bf-54fb-906d-11758c4eb5c2,"Frank Palopoli, Who Aided Fertility With Clomid Drug, Dies at 94",harm (improved breaks text),Science,Science,Media,Health,Health,0.813
+954a7ec6-e795-5e36-bdf5-a8c7431a46e6,"A Better (Smelly) Mosquito Trap, but With Caveats",support (improved fixes text),Health,Science,Health,Health,Health,0.782
+7732be81-1a14-5fc7-bf3f-d83dfac63d0a,Fighting Frizz? Then You Should've Put a Shower Cap on It,harm (improved breaks text),Fashion & Style,Fashion & Style,Style,Fashion & Style,Style,0.762
+3eeef20a-8d50-5622-a60c-3f90ec69ea47,"The Known: Cancer Is Really, Really Old. The Unknown: How Common It Was.",support (improved fixes text),Science,Health,Science,Science,Science,0.802
+745e572f-dc2e-507f-8730-343a0063a92e,Writing a 'Last Letter' When You're Healthy,differs from concat only,Well,Well,Education,Your Money,Well,0.797
+cca16420-3fe8-5535-9c29-356f66a42888,"At Yosemite, a Mystery Bride and Groom Are Identified",harm (improved breaks text),Fashion & Style,Fashion & Style,Travel,Fashion & Style,Travel,0.801
+1b8a8f26-905e-5ba6-aa5d-51a259814ce6,Alicia Keys and the 'Tyranny of Makeup',differs from concat only,Fashion & Style,Style,Music,Fashion & Style,Style,0.734
+f9942c8f-a927-52ff-9754-48cecf6e4c15,Angelina Jolie Turns to Divorce Specialist Laura Wasser,differs from concat only,Fashion & Style,Style,Fashion & Style,Fashion & Style,Style,0.724
+c89b824e-9bb7-5813-901b-305be1d21cc0,A Mother-Daughter Night With Melissa Etheridge,support (improved fixes text),Fashion & Style,Television,Your Money,Fashion & Style,Fashion & Style,0.734
+d3fbd96e-8eca-5418-9998-a763c604f43d,"A New Zika Zone in Miami, but No Reason to Panic, Scientists Say",harm (improved breaks text),Health,Health,Science,Health,Science,0.822
+b4036f44-2de2-5fd7-af2e-72761a784ef4,Can a Spoonful From Pepsi Help the Medicine Go Down?,support (improved fixes text),Well,Health,Education,Well,Well,0.747
+2ae8f1ea-cb08-5940-97a2-1a4c3c4a79db,"W. Dudley Johnson, Heart Bypass Surgery Pioneer, Dies at 86",support (improved fixes text),Health,Science,Opinion,Health,Health,0.768
+697c758c-99bf-5e27-9cfe-4f2b22b93f6e,Life Beyond Bars: One Man's Journey From Prison to College,support (improved fixes text),Education,Fashion & Style,Your Money,Your Money,Education,0.77
+e2a2ac48-a36e-55b5-a84e-c1ea55f4bef5,Turkish Travel Warning Cautions Citizens About Travel to U.S.,differs from concat only,Travel,Travel,Opinion,Health,Travel,0.794
+ee2a15e8-d942-55bc-984b-022f62cce4d1,"Your Phone Carries Chemical Clues About You, but There Are Limits to Using Them",harm (improved breaks text),Science,Science,Technology,Technology,Technology,0.784
+8d25ae53-f81c-56cc-b02d-3ce00b4b8fe5,A Less Frenzied Black Friday as Millennials Opt to Stay In,differs from concat only,Economy,Media,Economy,Economy,Your Money,0.708
+3937f98c-70f4-5261-9d7d-5d45880c92f5,"Iceland Recovers, and Reykjavik Becomes a Hive of Development",harm (improved breaks text),Real Estate,Real Estate,Technology,Travel,Travel,0.662
+69af8c49-88bd-5af9-bf10-fa514eb95b75,Patek Philippe Plans a 400-Watch Exhibition in New York,harm (improved breaks text),Fashion & Style,Fashion & Style,Sports,Fashion & Style,Art & Design,0.725
+1653e03a-eb97-5ca7-8131-acfabf188891,"New Foundation, Backed by a Luxury Titan, Focuses on Craftsmanship",differs from concat only,Fashion & Style,Global Business,Your Money,Fashion & Style,Global Business,0.769
+2a2e3e6b-e7c9-5820-acbe-8ddc35271444,Dating With a Disability,support (improved fixes text),Well,Fashion & Style,Media,Your Money,Well,0.718
+826869f4-7a97-5dca-b42e-a841c3f809eb,Scientists Say the Clock of Aging May Be Reversible,differs from concat only,Science,Health,Health,Science,Health,0.77
+799a60fc-a24c-5829-b69e-623ba6e718b0,Free Cash in Finland. Must Be Jobless.,support (improved fixes text),Economy,Global Business,Travel,Economy,Economy,0.771
+bd094829-0fdf-5069-b81f-d7b31ff0517d,Forget 'Pat the Bunny.' My Child Is Reading Hemingway.,differs from concat only,Media,Books,Real Estate,Media,Real Estate,0.696
+b73d4636-47a7-514b-b195-bcbf93cbe28a,How to Nurse Your Hangover (and Head One Off),harm (improved breaks text),Health,Health,Food,Health,Well,0.719
+dd5dd76b-5631-53cb-8fc8-0a319eeceb99,"After Enterovirus 68 Outbreak, a Paralysis Mystery",harm (improved breaks text),Health,Health,Well,Health,Well,0.772
+a4a59af7-302c-591c-adce-9571b5fe8f81,A Night Out With One of Miami's Night Life Boosters,harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.753
+b9b663c7-a05b-5a53-99b5-a3539c589e4c,"Brioni, and a New Group of Front-Row Fans",support (improved fixes text),Fashion & Style,Style,Movies,Fashion & Style,Fashion & Style,0.699
+e21d9ddd-92a0-5ba6-bd9d-2e492ae5e91b,Finding a Nanny Who Fits With Your Family,harm (improved breaks text),Your Money,Your Money,Fashion & Style,Well,Well,0.743
+38f926df-afb5-537c-a481-e4e6ae7ff6fa,Jerome Jarre: The Making of a Vine Celebrity,support (improved fixes text),Style,Fashion & Style,Movies,Fashion & Style,Style,0.724
+c88144d8-e278-518a-b1fc-2ca527bdd56f,What Travelers Need to Know About Measles,differs from concat only,Travel,Health,Travel,Travel,Well,0.755
+6631e1e4-96f3-514b-841c-a6bdb97e173c,"Brian Williams, Retreading Memories From a Perch Too Public",support (improved fixes text),Media,Television,Media,Media,Media,0.72
+8c227976-09cd-569e-b418-c557de96dfb5,An Incubator for Innovation,harm (improved breaks text),Science,Science,Real Estate,Real Estate,Economy,0.724
+1dd6fda8-50ee-5055-824d-68621f48dc59,World Surf League Takes Web-First Approach to Drawing Viewers,differs from concat only,Media,Media,Travel,Sports,Media,0.799
+e6eb6d03-7230-57be-8051-07698eb1481f,"Plenty of Noise, but Not Much Guidance From Fed or Company Reports",harm (improved breaks text),Your Money,Your Money,Economy,Your Money,Economy,0.79
+e83b8862-2e8f-56fc-8ed8-fc66e3301faf,Pharrell Williams Acknowledges Similarity to Gaye Song in 'Blurred Lines' Case,harm (improved breaks text),Media,Media,Fashion & Style,Music,Music,0.779
+8cc1bd07-c26b-5fa6-b626-c252e3a5aeda,Sony's PlayStation Vue Is Introduced in 3 Cities,support (improved fixes text),Media,Technology,Media,Media,Media,0.724
+a343279c-e339-5da4-96bf-11af8cde5261,When the 13-Year-Old Picks a $14 Million Condo,harm (improved breaks text),Real Estate,Real Estate,Your Money,Real Estate,Your Money,0.752
+f889bc88-5c49-5df0-b3fe-e3fae3dfa02f,"Two Maxims at Odds: Tell a Story, Tell the Truth",differs from concat only,Media,Media,Books,Television,Media,0.732
+d549e03f-23da-5ff0-9f48-0503a23ec56d,The Happiest Hour in Greenwich Village,differs from concat only,Style,Style,Fashion & Style,Fashion & Style,Style,0.719
+d15018ef-662c-5acc-9364-11b50fd9620b,A Town on New York's Hudson River Reinvents Itself,harm (improved breaks text),Travel,Travel,Real Estate,Real Estate,Real Estate,0.716
+e64c4536-9f96-5f94-9b4b-3180938812c4,Sweet and Salty: Majorca's Traditional Cuisine,harm (improved breaks text),Travel,Travel,Travel,Travel,Food,0.766
+03b1a8ba-6a68-5a23-81cc-65377caecc90,"Ancient Viruses, Once Foes, May Now Serve as Friends",harm (improved breaks text),Science,Science,Health,Health,Health,0.767
+8e9f4efa-8225-5e99-918d-b034d8fb5736,Doubts About Study of Gay Canvassers Rattle the Field,harm (improved breaks text),Science,Science,Television,Science,Health,0.838
+4181c713-debe-5687-9574-44185e39927f,Study on Attitudes Toward Same-Sex Marriage Is Retracted by a Scientific Journal,harm (improved breaks text),Science,Science,Television,Science,Health,0.793
+0e519d98-ad70-544f-bf59-9bfce8a8ed00,John Paulson Gives $400 Million to Harvard for Engineering School,harm (improved breaks text),Education,Education,Sports,Art & Design,Your Money,0.782
+e71ac070-70d8-58d2-a94d-38c283800095,Using Dance to Connect With Locals,harm (improved breaks text),Travel,Travel,Fashion & Style,Dance,Well,0.743
+90c2a05c-1370-5822-beed-dca3a15e10c2,TED Reconsiders Policy Barring Kids From Conferences,differs from concat only,Style,Education,Books,Style,Well,0.785
+5a07fd86-4f8f-525b-b56d-1807d68bc3e2,Michelle Obama Urges Chicago Graduates to Transcend a Tragedy,differs from concat only,Education,Fashion & Style,Opinion,Education,Fashion & Style,0.801
+ca2d023b-6efc-5211-bb05-0c239c199c50,"Chris Black, a Digital Tastemaker for Young Men",support (improved fixes text),Style,Fashion & Style,Technology,Style,Style,0.709
+9741a867-b806-5468-8295-19007d0757eb,Pete Seeger's New York Roots,harm (improved breaks text),Travel,Travel,Music,Music,Music,0.754
+7bbd5990-59e4-5145-8439-26af7c7fed7e,Restaurant Report: Prima in Honolulu,harm (improved breaks text),Travel,Travel,Food,Travel,Food,0.736
+dd3e4d1b-dc08-5a92-b2f3-2c87b557507d,A Food Tour of Seinfeld's New York,support (improved fixes text),Travel,Television,Food,Travel,Travel,0.723
+25df805b-1661-5967-842b-7a28e05db7b2,"Review: Mark Morris Conducts at Tanglewood, and Offers a Debut",support (improved fixes text),Dance,Music,Dance,Music,Dance,0.726
+11a65428-a71d-5185-bf8e-7795ceb27884,Dylan Brant: A Young Champion of Young Artists,support (improved fixes text),Style,Art & Design,Fashion & Style,Art & Design,Style,0.702
+214219cb-11f8-5d76-b26f-223d78557bb3,'The Amazing Acro-Cats' Visit New York,harm (improved breaks text),Dance,Dance,Style,Style,Style,0.74
+94a52ec3-fdf7-5534-8330-c7348e8a17e4,Calvin A. Ramsey on How Black Travel Has Changed Since Jim Crow,harm (improved breaks text),Travel,Travel,Books,Books,Books,0.795
+4a8ff87f-24ce-586e-ae06-ad9a90bb72a7,Glorya Kaufman School of Dance Adds a New Dimension to Arts in Los Angeles,differs from concat only,Dance,Dance,Real Estate,Education,Dance,0.779
+250e533a-ccd5-5103-8827-3bae5f59e1e8,Fast Feet Take the Day (or Night),differs from concat only,Style,Dance,Fashion & Style,Style,Dance,0.706
+5900c01b-6362-5748-951c-e4174bf81dfa,"Near the End, It's Best to Be 'Friended'",differs from concat only,Health,Your Money,Books,Health,Your Money,0.795
+b7ede77a-c2b8-5362-a121-eba36f96b91e,"Review: Michael Flatley's New Show Has Unicorns, Rainbows and Some Footwork, Too",differs from concat only,Dance,Dance,Fashion & Style,Theater,Dance,0.742
+8ed319-1524-5048-aaf1-348ba7c7e085,Draghi Explains E.C.B. Actions,differs from concat only,Economy,Global Business,Media,Economy,Global Business,0.729
+41bb0ab2-30a4-5cd5-a743-f1db4d1f9ab4,A Powerful New Way to Edit DNA,harm (improved breaks text),Health,Health,Health,Science,Science,0.763
+d473d25c-9862-59ca-855b-bbce99072ac8,Appeals Court Upholds Current Fees on Debit Card Purchases,differs from concat only,Your Money,Your Money,Technology,Technology,Your Money,0.796
+9970cf2f-2be6-560d-9cb4-a79a4b0b1980,A Tribute to Cannon Ball Baker's Century-Old Motorcycle Record Hits the Road,differs from concat only,Automobiles,Automobiles,Sports,Sports,Automobiles,0.773
+b1e0792c-69ea-5ea7-b676-c74cab40e82e,Colorful Pairings From Many Nations,support (improved fixes text),Dance,Food,Dance,Dance,Dance,0.719
+5a77f2a5-c831-5515-a253-c4b81e30a56f,A Navigation Program Switches to Maps Made by Volunteers,differs from concat only,Automobiles,Technology,Technology,Automobiles,Technology,0.777
+4fe40eb9-87e1-5682-9252-7be0737af3df,Hunter-Reay Takes Indy 500 Win; Johnson's Winless Streak Ends,support (improved fixes text),Automobiles,Sports,Automobiles,Automobiles,Automobiles,0.754
+ae409e9b-4a1e-534c-a76f-b3cdb9667790,Middle-Class Lament: Rent,harm (improved breaks text),Real Estate,Real Estate,Real Estate,Real Estate,Economy,0.775
+626f0f2e-2e53-5ba7-8597-e39fae8867f5,Health Experts See Benefits in Push to Cut Pollution,harm (improved breaks text),Health,Health,Global Business,Economy,Economy,0.763
+020e106d-61db-56f0-a09f-39dd3dbd718e,"Seeing Sons' Violent Potential, but Finding Little Help or Hope",harm (improved breaks text),Health,Health,Your Money,Your Money,Your Money,0.79
+461c1a4d-a275-5fce-bd13-c6754bd6e02f,Seeing Loneliness or Something Like It,support (improved fixes text),Dance,Theater,Travel,Art & Design,Dance,0.714
+f7caa0bd-0d5d-56cd-9802-aee1ca986d16,Learning Young the Gift of Helping Others,harm (improved breaks text),Your Money,Your Money,Real Estate,Your Money,Well,0.717
+2b84b7e3-6685-50d4-9e28-0cd96da6cd2d,A Toeshoe Marks the Spot of Color,support (improved fixes text),Dance,Art & Design,Dance,Dance,Dance,0.692
+705bee34-6ffb-54cf-b7bd-64b337145db5,When Opposites Attract and Repel,support (improved fixes text),Dance,Books,Dance,Dance,Dance,0.73
+750acf10-cd2d-5c91-a7aa-ae6824c2b33f,Space to Be Mindful,differs from concat only,Education,Education,Real Estate,Style,Education,0.687
+039a53f9-3d91-5c0b-b9bf-3fdbc6fa87e4,Australia's Once-Vibrant Auto Industry Crashes in Slow Motion,harm (improved breaks text),Automobiles,Automobiles,Automobiles,Automobiles,Global Business,0.806
+6550070e-56e3-5a04-80a2-ce065019c142,"Down the Block, Deep in the Stacks",support (improved fixes text),Real Estate,Opinion,Real Estate,Real Estate,Real Estate,0.746
+fa310cac-29ec-5041-9da2-21ed522ef6a5,No Quality Problems Found at Battery Maker for 787,harm (improved breaks text),Global Business,Global Business,Food,Automobiles,Science,0.773
+f2752c71-94c6-5646-9301-6e8101797184,When the Couch Has an Attitude,differs from concat only,Real Estate,Style,Global Business,Real Estate,Style,0.729
+336b17e2-1ef1-5561-8940-78606d2942d2,U.S. Signals Support for Japan's Yen Policy,differs from concat only,Global Business,Global Business,Economy,Economy,Global Business,0.722
+31fb325d-08c2-5094-bfb7-07a39cc412ec,"A Reunion, With Apologies for Last Time",support (improved fixes text),Real Estate,Style,Real Estate,Food,Real Estate,0.752
+36f89047-c592-5702-8828-c57536f9e259,An Energy Coup for Japan: 'Flammable Ice',support (improved fixes text),Global Business,Science,Global Business,Science,Global Business,0.794
+3c98d6f0-f827-524a-93a0-5c5255bafc82,A Secret-Agent Premiere for a New Range Rover,differs from concat only,Automobiles,Automobiles,Automobiles,Fashion & Style,Automobiles,0.734
+8d34943e-217a-5033-ad26-b57ec873e06d,Rental Investment May Seem Safer Than It Really Is,support (improved fixes text),Your Money,Real Estate,Your Money,Your Money,Your Money,0.769
+1d0e4fee-7697-5fbd-afdb-04a47b106c77,"Europe's Markets, No Longer in Lock Step",harm (improved breaks text),Your Money,Your Money,Global Business,Global Business,Global Business,0.747
+b8ecee93-3ad6-50ab-9aae-3e66702f5c2a,Beauty on the Comeback Trail,support (improved fixes text),Real Estate,Art & Design,Real Estate,Art & Design,Real Estate,0.718
+94ea5ab2-3001-5f48-a337-ea475ddfc3d5,Washington Projects Invite the Small Local Investor,harm (improved breaks text),Real Estate,Real Estate,Real Estate,Your Money,Your Money,0.767
+7c69c51d-17a8-5840-b109-9203d7a678a0,Sony's Bread and Butter? It's Not Electronics,differs from concat only,Global Business,Global Business,Media,Your Money,Global Business,0.766
+674e73da-7921-5520-acd2-90ffceae7a5e,Accord Aims to Create Trove of Genetic Data,harm (improved breaks text),Health,Health,Food,Science,Science,0.747
+a47bfb9c-8dbd-5a3c-baa9-0358be319acf,"Immigration Cost to Countries Is Overstated, Study Finds",support (improved fixes text),Global Business,Economy,Global Business,Economy,Global Business,0.767
+e1e9b2b4-a640-5ebb-9ee2-a287d969c139,Two Architectural Gems in a Changed Setting,support (improved fixes text),Real Estate,Art & Design,Real Estate,Real Estate,Real Estate,0.681
+815c3a6a-dad7-5c9c-8965-48189e47141b,Buried Garage to Help Pay for New Park in Brooklyn,harm (improved breaks text),Real Estate,Real Estate,Sports,Real Estate,Art & Design,0.734
+266653ff-c36c-5ab4-93c9-5426b2a93fda,"In Need of a New Hip, but Priced Out of the U.S.",support (improved fixes text),Health,Your Money,Travel,Your Money,Health,0.726
+991c8713-365c-521e-ab18-431ab957eb0a,Lofty Bids Emerge for a Piece of New York's Skyline,differs from concat only,Real Estate,Real Estate,Real Estate,Global Business,Real Estate,0.765
+2e09e8ed-8f5e-50b1-9979-5dc4a7750aa3,"John Kennell, Advocate of Infant Bonding, Dies at 91",differs from concat only,Health,Health,Science,Science,Health,0.805
+80038669-0da0-53dc-b5eb-5707c8c51656,Dealing With a Client Who Calls and Calls and ...,harm (improved breaks text),Your Money,Your Money,Food,Your Money,Real Estate,0.729
+3cd5e5f1-05a9-5c4e-82fa-a45b55bb5cee,Rewards for Showing Up,harm (improved breaks text),Education,Education,Health,Well,Well,0.743
+f2c75ac2-2062-5cbc-b107-5bc68aff0b46,Hell's Kitchen: Sizzling,support (improved fixes text),Real Estate,Travel,Real Estate,Real Estate,Real Estate,0.729
+1efafd1b-5c10-58a8-8754-58560cc24544,Austerity Reigns Over Euro Zone as Crisis Deepens,differs from concat only,Global Business,Global Business,Economy,Economy,Global Business,0.718
+e652ba44-a837-5d25-9d2e-c3fd257386b8,"With Olympus Managers Still Entrenched, an Ousted Chief Drops His Sword",support (improved fixes text),Global Business,Media,Global Business,Global Business,Global Business,0.803
+6ef02b48-b509-59ef-afd1-b62f1beea409,All Kinds of Kale,differs from concat only,Health,Food,Food,Health,Food,0.729
+ea036772-0c0c-504d-9a71-0f1c4eeb59f8,"Changed, but Not Defined, by Hemophilia",harm (improved breaks text),Health,Health,Real Estate,Health,Well,0.746
+a648022c-d00b-54ca-a163-90b523102b9c,Europe Gets Ready for Round 2 of Bank Loans,differs from concat only,Global Business,Global Business,Technology,Economy,Global Business,0.79
+6f9f6f5a-bb6b-57c4-ae12-8655ae5d9ce8,"Disability Cases Persist, Advocates Say",harm (improved breaks text),Real Estate,Real Estate,Your Money,Real Estate,Your Money,0.807
+d06e0e11-d645-569f-9e0e-0707a28e160b,U.S. Candidate Is Chosen to Lead the World Bank,support (improved fixes text),Global Business,Economy,Global Business,Economy,Global Business,0.776
+ec54998c-0375-5b5d-af14-5efbf14a7110,Prime Spot,harm (improved breaks text),Style,Style,Fashion & Style,Fashion & Style,Fashion & Style,0.778
+57fa4845-444d-5f0b-866b-ca87d54f5a60,Chinese Power Player Places Risky Bet on Moviegoing,support (improved fixes text),Global Business,Media,Your Money,Media,Global Business,0.747
+42525186-3c1b-5a8b-9b00-321e100c05c7,"In Traffic? Next Time, Use an App",support (improved fixes text),Automobiles,Technology,Automobiles,Automobiles,Automobiles,0.766
+244b3e3e-1309-522f-9fcb-cb48b7cad5f5,Vanished Hangouts of the Sneakered Set,differs from concat only,Real Estate,Real Estate,Books,Opinion,Real Estate,0.722
+1468d911-9c37-51a6-8752-64f7922c7a9b,"Doing the Right Thing, Whatever That Is",harm (improved breaks text),Your Money,Your Money,Real Estate,Your Money,Well,0.785
+9fba9ea4-493c-5d61-9e4b-b4b0532322bc,When a Crisis Comes With a Reset Button,harm (improved breaks text),Automobiles,Automobiles,Global Business,Global Business,Global Business,0.761
+1583a381-5aed-531b-a13f-7979fd0d127a,Heavy Lending Creates a Surge in Chinese Economy,harm (improved breaks text),Global Business,Global Business,Real Estate,Global Business,Economy,0.712
+adc93883-a17f-5b07-82d5-4e0b2edf8d29,"Frustrations With Robocalls, and the Joy of the Ordinary",harm (improved breaks text),Your Money,Your Money,Global Business,Books,Books,0.813
+079a8e5d-53f8-5802-9194-ddf83a1e1e0a,"Brooklyn Teachers Joined at the Hip, and, to Some Pupils, by a Hyphen",differs from concat only,Education,Style,Global Business,Education,Style,0.758
+f8ef8a84-1d35-57ff-92a4-1df9fa3dab12,"A Family's Fellow Traveler, From Tropics to Tundra",support (improved fixes text),Automobiles,Travel,Automobiles,Automobiles,Automobiles,0.759
+7380bce2-3345-5799-a696-2e889e080722,Pink Underwear and Other Lessons for the College-Bound,harm (improved breaks text),Your Money,Your Money,Automobiles,Education,Education,0.762
+778add4d-6364-5032-86e2-ba0c316c18ad,How a Debt Downgrade May Affect Consumers,differs from concat only,Your Money,Your Money,Real Estate,Economy,Your Money,0.773
+72d01a60-f706-58a9-8568-23721111b851,Plug-and-Play Batteries: Trying Out a Quick-Swap Station for E.V.'s,harm (improved breaks text),Automobiles,Automobiles,Automobiles,Automobiles,Technology,0.729
+cb3d81d8-d9e5-59ea-91f8-9ee76b2a035a,Portland Plans for Transit All Powered by Electricity,support (improved fixes text),Automobiles,Real Estate,Automobiles,Automobiles,Automobiles,0.736
+1ae83497-ea79-54fc-89b0-0fac1215222c,"They Walked Away, and They're Glad They Did",support (improved fixes text),Your Money,Style,Your Money,Your Money,Your Money,0.737
+90e6d38a-9bca-5056-a91d-0718ecb60097,Bankers Return to Davos With a Bit Less Swagger,support (improved fixes text),Global Business,Economy,Automobiles,Global Business,Global Business,0.745
+0065022e-1357-5ff4-bfeb-f2081e209556,Fewer People Late Paying Mortgage,support (improved fixes text),Economy,Real Estate,Sports,Economy,Economy,0.795
+aabe3685-88f4-5245-baa1-70c29579dafb,Obama Asks G-20 States to Maintain Stimulus,differs from concat only,Global Business,Global Business,Opinion,Economy,Global Business,0.736
+3c411d28-e8ca-533e-8734-a68e40fa012b,Racing Under a Watchful Eye That's Thousands of Miles Away,differs from concat only,Automobiles,Automobiles,Media,Sports,Automobiles,0.789
+6c09481d-e205-5b74-9fe4-7041f34cd3ce,Emirates to Cut Data Services of BlackBerry,support (improved fixes text),Global Business,Technology,Global Business,Global Business,Global Business,0.729
+83e3109b-b316-540a-a25f-009a49549358,Gas-and-Brake Pedal Gets New Look After Recalls,support (improved fixes text),Global Business,Automobiles,Global Business,Global Business,Global Business,0.75
+897228e5-bca5-5dc9-8c6a-969f43fd1449,Cigarette Giants in Global Fight on Tighter Rules,support (improved fixes text),Global Business,Health,Education,Global Business,Global Business,0.752

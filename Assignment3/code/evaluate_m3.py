@@ -43,7 +43,7 @@ from plot_m2 import GAIN, GRID, INK, LOSS, MUTED, save
 
 ORDER = ["text", "image", "concat", "late", "improved"]
 LABEL = {"text": "Text only (RoBERTa)", "image": "Image only (ViT)", "concat": "Concat fusion (M2)",
-         "late": "Late fusion (prob. average)", "improved": "Gated fusion + aux + mod. dropout"}
+         "late": "Late fusion (prob. average)", "improved": "Improved: gated (best val λ, p)"}
 COLOR = {"text": "#2a78d6", "image": "#eb6834", "concat": "#1baf7a", "late": "#8b6fd1", "improved": "#d4a20b"}
 
 

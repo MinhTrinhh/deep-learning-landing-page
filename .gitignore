@@ -54,6 +54,8 @@ Thumbs.db
 *.synctex.gz
 *.toc
 *.pdf
+!Assignment3/report/*.pdf
+!Assignment3/outputs/metrics/m3/figures/*.pdf
 *.bbl
 *.safetensors
 

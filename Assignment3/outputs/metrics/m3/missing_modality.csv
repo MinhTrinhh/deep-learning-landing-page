@@ -1,0 +1,4 @@
+,test_macro_f1,text_only_macro_f1,image_only_macro_f1,test_macro_f1_std,text_only_macro_f1_std,image_only_macro_f1_std
+Concat (train-mean fill),0.8079,0.737,0.2968,0.0023,0.0034,0.0077
+"Gated λ=0, p=0",0.8129,0.7958,0.3321,0.0025,0.0035,0.0201
+"Gated λ=0, p=0.3",0.8194,0.8114,0.4487,0.0025,0.0062,0.0045
