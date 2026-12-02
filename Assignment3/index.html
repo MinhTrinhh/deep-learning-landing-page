@@ -65,6 +65,7 @@
       <button class="tab-btn" data-tab="tab-architecture"><i class="fa-solid fa-diagram-next"></i> Multimodal Architecture</button>
       <button class="tab-btn" data-tab="tab-results"><i class="fa-solid fa-table-columns"></i> Results & Baseline Comparison</button>
       <button class="tab-btn" data-tab="tab-interaction"><i class="fa-solid fa-shuffle"></i> Modality Support vs. Conflict</button>
+      <button class="tab-btn" data-tab="tab-analysis"><i class="fa-solid fa-flask"></i> Ablation, Errors & Conclusion</button>
       <button class="tab-btn" data-tab="tab-video"><i class="fa-solid fa-play"></i> Video & Deliverables</button>
       <button class="tab-btn" data-tab="tab-ai"><i class="fa-solid fa-robot"></i> AI Disclosure</button>
     </div>
@@ -241,7 +242,7 @@
             </div>
             <div class="callout callout-info" style="margin: 0;">
               <div class="callout-title">Improved (M3): gated fusion</div>
-              <p style="font-size: 0.875rem;">Per-modality projection to 512 → per-article, per-dimension sigmoid gate <code>z = g⊙h_text + (1−g)⊙h_image</code> → MLP → 24, plus auxiliary unimodal heads and modality dropout. 1,614,920 parameters.</p>
+              <p style="font-size: 0.875rem;">Per-modality projection to 512 → per-article, per-dimension sigmoid gate <code>z = g⊙h_text + (1−g)⊙h_image</code> → MLP → 24, plus modality dropout (p = 0.3) and optional auxiliary unimodal heads (weight λ; λ = 0 won on validation). 1,614,920 parameters.</p>
             </div>
           </div>
 
@@ -263,7 +264,7 @@
     <!-- TAB 3: Results & Baseline Comparison -->
     <div class="tab-content" id="tab-results">
       <div class="card">
-        <h2 class="section-title"><i class="fa-solid fa-table-list"></i> Unimodal vs. Multimodal Comparison (A3-M2)</h2>
+        <h2 class="section-title"><i class="fa-solid fa-table-list"></i> Unimodal vs. Multimodal Comparison (A3-M2 &amp; M3)</h2>
         <div class="card-body" style="margin-top: 1rem;">
 
           <p>
@@ -306,31 +307,49 @@
                   <td>802,328</td>
                 </tr>
                 <tr>
-                  <td><strong>4. Improved Multimodal Model</strong></td>
-                  <td>Text + image (cross-attention + gated fusion)</td>
-                  <td>M3</td>
-                  <td>M3</td>
-                  <td>M3</td>
+                  <td><strong>4. Improved Multimodal Model (M3)</strong></td>
+                  <td>Text + image (gated fusion + modality dropout p = 0.3; aux weight λ = 0 selected on val)</td>
+                  <td>81.94 ± 0.25</td>
+                  <td>83.62 ± 0.26</td>
+                  <td>1,614,920</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Late Fusion (M3, extra baseline)</strong></td>
+                  <td>Text + image (α·log p_text + (1−α)·log p_image, α = 0.70–0.75 chosen on val)</td>
+                  <td><strong>83.10 ± 0.31</strong></td>
+                  <td><strong>84.82 ± 0.20</strong></td>
+                  <td>0 (reuses heads 1 + 2)</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p style="font-size: 0.85rem; color: var(--text-muted);">
             Text pooling (CLS 81.62 ± 0.24 vs. mean 82.04 ± 0.31) was chosen on validation macro-F1.
-            Head training takes 5–19 s per run on a T4; the cost is dominated by the one-off feature extraction.
-            Full tables: <a href="./outputs/metrics/m2/results.md" target="_blank">results.md</a> ·
-            <a href="./outputs/metrics/m2/per_class_f1.csv" target="_blank">per_class_f1.csv</a>.
+            For M3 every baseline was re-trained with the same code and seeds; the numbers reproduce M2 exactly.
+            Full tables: <a href="./outputs/metrics/m3/main_results.md" target="_blank">main_results.md</a> ·
+            <a href="./outputs/metrics/m3/results_all.md" target="_blank">results_all.md</a> ·
+            <a href="./outputs/metrics/m3/per_class_f1.csv" target="_blank">per_class_f1.csv</a> ·
+            M2: <a href="./outputs/metrics/m2/results.md" target="_blank">results.md</a>.
           </p>
 
+          <div class="callout callout-info" style="margin-top: 1rem;">
+            <div class="callout-title"><i class="fa-solid fa-lightbulb"></i> Key findings (M3)</div>
+            <ul style="padding-left: 1.25rem; margin-top: 0.5rem; font-size: 0.9rem;">
+              <li><strong>Gated fusion fixes concatenation:</strong> +1.15 macro-F1 over concat (≈ 5 seed std), 18% fewer harm cases (279 vs. 340), better in 20 of 24 sections — but it is only <strong>on par with text</strong> (−0.11, within noise).</li>
+              <li><strong>Late fusion is the best model:</strong> 83.10 macro-F1, +1.06 over text (3.4 seed std), better than text in 23 of 24 sections, with no extra training. The image <em>does</em> add information; jointly trained heads overfit the weak image branch.</li>
+              <li><strong>The gate learns a global weight, not per-article trust:</strong> mean text weight 0.764, almost identical on support (0.753) and harm (0.755) cases — close to the late-fusion α of 0.70–0.75.</li>
+            </ul>
+          </div>
+
           <figure style="margin: 1.25rem 0 0.5rem;">
-            <img src="./outputs/metrics/m2/figures/model_comparison.png"
-                 alt="Horizontal bars of test macro-F1: text 82.04, image 46.26, concat fusion 80.79"
+            <img src="./outputs/metrics/m3/figures/model_comparison.png"
+                 alt="Horizontal bars of test macro-F1: text 82.04, image 46.26, concat 80.79, late fusion 83.10, improved gated 81.94"
                  loading="lazy"
                  style="display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: var(--radius-md);">
           </figure>
 
           <div class="callout callout-warning" style="margin-top: 1.25rem;">
-            <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> Key finding: simple fusion is below text-only</div>
+            <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> M2 finding: simple fusion is below text-only</div>
             <p style="font-size: 0.9rem;">
               Concatenation loses 1.25 macro-F1 points to the text model, about four times the seed standard deviation, so the
               gap is not noise. The image branch is weak (46.3 macro-F1) and the concat head has no mechanism to down-weight it:
@@ -384,7 +403,7 @@
     <!-- TAB 4: Modality Support vs. Conflict -->
     <div class="tab-content" id="tab-interaction">
       <div class="card">
-        <h2 class="section-title"><i class="fa-solid fa-arrows-split-up-and-left"></i> Modality Support vs. Conflict (A3-M2)</h2>
+        <h2 class="section-title"><i class="fa-solid fa-arrows-split-up-and-left"></i> Modality Support vs. Conflict (A3-M2 &amp; M3)</h2>
         <div class="card-body" style="margin-top: 1rem;">
 
           <p>
@@ -425,6 +444,158 @@
             per-seed counts: <a href="./outputs/metrics/m2/modality_agreement.csv" target="_blank">modality_agreement.csv</a>.
           </p>
 
+          <h3 style="margin-top: 1.75rem; color: var(--secondary-light); font-size: 1.15rem;">M3: Improved (gated) model — support vs. conflict</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Case (mean of 3 seeds, 5,915 test articles)</th><th>Improved (gated)</th><th>Concat (M2)</th></tr></thead>
+              <tbody>
+                <tr><td>Support: text wrong → fusion right</td><td><strong>277.0</strong></td><td>268.0</td></tr>
+                <tr><td>Harm: text right → fusion wrong</td><td><strong>279.0</strong></td><td>340.3</td></tr>
+                <tr><td>Conflict, text right / image wrong → fusion keeps text</td><td>2,074 of 2,327 (89.1%)</td><td>2,034 (87.4%)</td></tr>
+                <tr><td>Conflict, image right / text wrong → fusion follows image</td><td>145.3 of 254 (57.2%)</td><td>130.7 (51.4%)</td></tr>
+                <tr><td>Both unimodal right, fusion wrong (new errors)</td><td>26.0</td><td>47.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9rem;">The gated model is now balanced with text (net −2 articles per seed instead of −72): it keeps correct text more often and follows a correct image more often.
+            Against concat directly it is right on 284 articles where concat is wrong, and wrong on 214 where concat is right.</p>
+
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div class="callout callout-info">
+              <div class="callout-title"><i class="fa-solid fa-circle-check" style="color: var(--status-approved);"></i> Support (gated fixes text)</div>
+              <ul style="padding-left: 1.25rem; margin-top: 0.5rem; font-size: 0.875rem;">
+                <li><em>"Voices of Anxiety as Australia Burns"</em>: true Opinion, text → Books, image → Opinion, gated → <strong>Opinion</strong> ✓</li>
+                <li><em>"'TJ Loves Sally 4 Ever' Review: It's No Valentine"</em>: true Theater, text → Movies, image → Theater, gated → <strong>Theater</strong> ✓</li>
+                <li><em>"Where to Go to Watch the Paint Dry"</em>: true Travel, text → Art &amp; Design, image → Television, concat → Art &amp; Design, gated → <strong>Travel</strong> ✓ (neither modality alone)</li>
+              </ul>
+            </div>
+            <div class="callout callout-warning">
+              <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> Harm (gated breaks text)</div>
+              <ul style="padding-left: 1.25rem; margin-top: 0.5rem; font-size: 0.875rem;">
+                <li><em>"It's 'Salome.' But With Puppets."</em>: true Music, text → Music, image → Theater, gated → <strong>Theater</strong> ✗ (gate text weight 0.70)</li>
+                <li><em>"Oyo Scales Back as SoftBank-Funded Companies Retreat"</em>: true Technology, image → Global Business, gated → <strong>Global Business</strong> ✗ (0.72)</li>
+                <li><em>"I Used to Be a Taylor Swift Fan. 'Miss Americana' Reminded Me Why."</em>: true Movies, text and image → Movies, gated → <strong>Television</strong> ✗ (0.69)</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure style="margin: 1.25rem 0 0.5rem;">
+            <img src="./outputs/metrics/m3/figures/gate.png"
+                 alt="Mean gate weight on text by outcome group, all around 0.75 to 0.77"
+                 loading="lazy"
+                 style="display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; border-radius: var(--radius-md);">
+            <figcaption style="text-align: center; font-size: 0.85rem; color: var(--text-muted);">Mean gate weight on text (1 = text only). It is ≈ 0.76 in every group, so the gate acts as a global 3:1 weighting rather than per-article trust.</figcaption>
+          </figure>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Data: <a href="./outputs/metrics/m3/modality_agreement.csv" target="_blank">modality_agreement.csv</a> ·
+            <a href="./outputs/metrics/m3/improved_vs_concat.csv" target="_blank">improved_vs_concat.csv</a> ·
+            <a href="./outputs/metrics/m3/gate.csv" target="_blank">gate.csv</a> ·
+            <a href="./outputs/metrics/m3/fusion_cases.csv" target="_blank">fusion_cases.csv</a> (with headlines and gate values).
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Ablation, Error Analysis, Limitations & Conclusion -->
+    <div class="tab-content" id="tab-analysis">
+      <div class="card">
+        <h2 class="section-title"><i class="fa-solid fa-flask"></i> Ablation Study (A3-M3)</h2>
+        <div class="card-body" style="margin-top: 1rem;">
+          <p>One factor changed at a time from the improved model (test, mean ± std over 3 seeds). Grid of all 9 gated configurations: <a href="./outputs/metrics/m3/grid.md" target="_blank">grid.md</a>.</p>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Configuration</th><th>Test macro-F1</th><th>Δ vs. improved</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Improved: gated, λ = 0, p = 0.3</strong></td><td><strong>81.94 ± 0.25</strong></td><td>—</td></tr>
+                <tr><td>− modality dropout (p = 0, plain gate)</td><td>81.29 ± 0.25</td><td>−0.65</td></tr>
+                <tr><td>+ auxiliary losses (λ = 0.5)</td><td>81.09 ± 0.27</td><td>−0.85</td></tr>
+                <tr><td>+ auxiliary losses (λ = 1)</td><td>81.11 ± 0.26</td><td>−0.83</td></tr>
+                <tr><td>gate → concatenation (M2)</td><td>80.79 ± 0.23</td><td>−1.15</td></tr>
+                <tr><td>joint head → late fusion</td><td>83.10 ± 0.31</td><td>+1.17</td></tr>
+                <tr><td>remove image (text-only head)</td><td>82.04 ± 0.31</td><td>+0.11</td></tr>
+                <tr><td>remove text (image-only head)</td><td>46.26 ± 0.21</td><td>−35.68</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9rem;">Gating beats concatenation (+0.50 without dropout), modality dropout is the most useful component (+0.65), and auxiliary unimodal losses <em>hurt</em> with frozen encoders (−0.8), so that part of the hypothesis is rejected.</p>
+
+          <h3 style="margin-top: 1.5rem; color: var(--secondary-light); font-size: 1.15rem;">Missing modality at test time</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Model</th><th>Both</th><th>Image removed</th><th>Text removed</th></tr></thead>
+              <tbody>
+                <tr><td>Concat (train-mean fill)</td><td>80.79</td><td>73.70</td><td>29.68</td></tr>
+                <tr><td>Gated, p = 0</td><td>81.29</td><td>79.58</td><td>33.21</td></tr>
+                <tr><td><strong>Gated, p = 0.3 (improved)</strong></td><td><strong>81.94</strong></td><td><strong>81.14</strong></td><td><strong>44.87</strong></td></tr>
+                <tr><td>Dedicated unimodal head</td><td>—</td><td>82.04 (text)</td><td>46.26 (image)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9rem;">With modality dropout one model stays within 0.9 (image missing) and 1.4 (text missing) points of the dedicated unimodal heads; concat collapses to 29.7 without text.</p>
+          <div class="grid-2" style="margin-top: 1rem;">
+            <figure style="margin: 0;"><img src="./outputs/metrics/m3/figures/ablation.png" alt="Ablation bar chart" loading="lazy" style="width: 100%; height: auto; border-radius: var(--radius-md);"></figure>
+            <figure style="margin: 0;"><img src="./outputs/metrics/m3/figures/missing_modality.png" alt="Missing modality grouped bars" loading="lazy" style="width: 100%; height: auto; border-radius: var(--radius-md);"></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2 class="section-title"><i class="fa-solid fa-bug"></i> Error Analysis</h2>
+        <div class="card-body" style="margin-top: 1rem;">
+          <p style="font-size: 0.9rem;">Errors per seed on 5,915 test articles: text 967.0, concat 1,038.3, improved 969.0.</p>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Error group</th><th>Frequency (T / C / G)</th><th>Cause and idea</th></tr></thead>
+              <tbody>
+                <tr><td>Style ↔ Fashion &amp; Style</td><td>103.7 / 102.3 / 104.7 (≈ 11% of errors)</td><td>Same topics, label = editorial desk; no model changes it → label ambiguity (merge or hierarchical labels).</td></tr>
+                <tr><td>Movies / Television / Theater</td><td>59.3 / 60.7 / 55.7</td><td>Stills and review vocabulary overlap; the gate reduces it by 6%; token-level cross-attention may help more.</td></tr>
+                <tr><td>Science → Health, Well → Health</td><td>19.0 / 20.0 / 18.0 and 12.3 / 11.3 / 10.0</td><td>Overlapping topics; Well has only 52 test articles, so its F1 is noisy (gated −4.5).</td></tr>
+                <tr><td>Image-induced harm</td><td>— / 340.3 / 279.0</td><td>Weak image overrides correct text; gating + modality dropout cut it by 18%, late fusion is the best remedy found.</td></tr>
+                <tr><td>All models wrong</td><td>≈ 576–581 (9.7–9.8%)</td><td>Neither modality is informative; bounds any fusion of these frozen encoders.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure style="margin: 1rem 0 0.5rem;">
+            <img src="./outputs/metrics/m3/figures/per_class_delta.png" alt="Per-category F1 difference of the improved model vs. text and vs. concat" loading="lazy"
+                 style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border-radius: var(--radius-md);">
+          </figure>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2 class="section-title"><i class="fa-solid fa-gauge-high"></i> Compute Cost</h2>
+        <div class="card-body" style="margin-top: 1rem;">
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Stage (Colab, Tesla T4, 2 CPUs)</th><th>Parameters</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr><td>RoBERTa-base feature extraction, 61,235 articles (fp16)</td><td>125M</td><td>76 s (1.2 ms/article)</td></tr>
+                <tr><td>ViT-B/16 feature extraction (JPEG decoding on CPU)</td><td>86M</td><td>522 s (8.5 ms/article)</td></tr>
+                <tr><td>Head training, one run</td><td>0.4–1.6M</td><td>8–20 s</td></tr>
+                <tr><td>Head inference, 5,915 test articles</td><td>0.4–1.6M</td><td>2.6–6.3 ms</td></tr>
+                <tr><td>Full M3 gated grid (27 runs)</td><td>—</td><td>8.5 min</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Software: Python 3.13.16, PyTorch 2.14.1+cu130, transformers 5.22.1, scikit-learn 1.6.1. Every run stores its full configuration in <code>metrics.json</code>; the M3 results come from code commit <code>824ec1d</code> (<a href="./outputs/metrics/m3/commit.txt" target="_blank">commit.txt</a>).</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2 class="section-title"><i class="fa-solid fa-flag-checkered"></i> Limitations &amp; Conclusion</h2>
+        <div class="card-body" style="margin-top: 1rem;">
+          <ul style="padding-left: 1.25rem; font-size: 0.9rem;">
+            <li><strong>Data:</strong> one newspaper (mostly 2016–2020); overlapping section labels; small sections (Well 52, Your Money 107 test articles) give noisy F1.</li>
+            <li><strong>Method:</strong> frozen encoders cap the image branch at 46 macro-F1 and give the gate only pooled vectors; proposal's token-level cross-attention needed ≈ 30 GB of cached features or fine-tuning and was not run.</li>
+            <li><strong>Experiment:</strong> 3 seeds measure head variance only; all choices use one validation set; text-field and official-split ablations not run.</li>
+          </ul>
+          <div class="callout callout-info" style="margin-top: 1rem;">
+            <div class="callout-title"><i class="fa-solid fa-check-double"></i> Answer to the research question</div>
+            <p style="font-size: 0.9rem;">Yes, the image adds information to headline + abstract, but only a little, and how it is fused decides whether it helps.
+              Plain concatenation loses to text (80.79 vs. 82.04); the gated model with modality dropout removes that loss (81.94) and is robust to a missing modality;
+              late fusion with a validation-chosen weight is best at <strong>83.10</strong> (+1.06 over text). Future work: fine-tune the encoders with the gated head, token-level cross-attention, and the image caption as a third input.</p>
+          </div>
         </div>
       </div>
     </div>

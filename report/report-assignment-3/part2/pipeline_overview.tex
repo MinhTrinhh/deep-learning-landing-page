@@ -1,6 +1,6 @@
 \section{Pipeline Overview}\label{sec:pipeline}
 
-All M2 models share one pipeline (Figure~\ref{fig:pipeline}). The two pretrained encoders are \textbf{frozen}: each one encodes the 61,235 articles once, and the resulting vectors are cached on disk in the row order of \path{splits.csv}. Every baseline then trains only a small classification head on these cached features. Consequently, the three baselines differ in a single factor, namely which features enter the head.
+All models (M2 baselines and the M3 improved model) share one pipeline (Figure~\ref{fig:pipeline}). The two pretrained encoders are \textbf{frozen}: each one encodes the 61,235 articles once, and the resulting vectors are cached on disk in the row order of \path{splits.csv}. Every baseline then trains only a small classification head on these cached features. Consequently, the baselines differ in a single factor, namely which features enter the head, and the improved model differs from concatenation only in the head and its loss.
 
 \begin{figure}[H]
 \centering
@@ -17,8 +17,8 @@ All M2 models share one pipeline (Figure~\ref{fig:pipeline}). The two pretrained
 \node[box=blue!8, right=of tprep] (tenc) {RoBERTa-base\\\footnotesize frozen, mean pool};
 \node[box=orange!10, right=of iprep] (ienc) {ViT-B/16\\\footnotesize frozen, CLS};
 \node[box=gray!10, right=of tenc, yshift=-9mm, minimum height=20mm] (cache) {Cached\\features\\\footnotesize $768$ + $768$};
-\node[box=green!10, right=of cache] (head) {MLP head\\\footnotesize text / image /\\\footnotesize concat};
-\node[box, right=of head] (loss) {CE loss\\\footnotesize AdamW};
+\node[box=green!10, right=of cache] (head) {Head (fusion)\\\footnotesize MLP: text / image /\\\footnotesize concat; gated (M3)};
+\node[box, right=of head] (loss) {CE loss\\\footnotesize (+aux), AdamW};
 \node[box, right=of loss] (pred) {Prediction\\\footnotesize argmax};
 \node[box=gray!10, right=of pred] (eval) {Evaluation\\\footnotesize macro-F1, acc.,\\\footnotesize agreement};
 \draw[arr] (raw) |- (tprep);
@@ -34,19 +34,20 @@ All M2 models share one pipeline (Figure~\ref{fig:pipeline}). The two pretrained
 \node[font=\footnotesize, text=gray, below=1mm of cache] {once (GPU)};
 \node[font=\footnotesize, text=gray, below=1mm of loss] {per run (seconds)};
 \end{tikzpicture}}
-\caption{M2 pipeline: raw data $\rightarrow$ preprocessing $\rightarrow$ frozen encoders $\rightarrow$ cached features $\rightarrow$ classification head (fusion stage) $\rightarrow$ loss and optimization $\rightarrow$ prediction $\rightarrow$ evaluation.}\label{fig:pipeline}
+\caption{Pipeline of all models: raw data $\rightarrow$ preprocessing $\rightarrow$ frozen encoders $\rightarrow$ cached features $\rightarrow$ classification head (fusion stage) $\rightarrow$ loss and optimization $\rightarrow$ prediction $\rightarrow$ evaluation.}\label{fig:pipeline}
 \end{figure}
 
 \subsection{Code Organisation}
 
-The implementation lives in \path{Assignment3/code/}; the Colab notebook \path{Assignment3/notebook/02_colab_runner.ipynb} only prepares the environment and calls these scripts.
+The implementation lives in \path{Assignment3/code/}; the Colab notebooks \path{Assignment3/notebook/02_colab_runner.ipynb} (features, M2) and \path{03_colab_m3.ipynb} (M3) only prepare the environment and call these scripts.
 
 \begin{itemize}
     \item \textbf{\path{config.py}} -- all shared settings: split file, encoder checkpoints, maximum length, image size, feature variants, seeds, and head hyperparameters.
     \item \textbf{\path{dataset.py}} -- loads \path{nytimes.json} in the order of \path{splits.csv}, text cleaning, and image preprocessing.
     \item \textbf{\path{extract_features.py}} -- runs a frozen encoder over all articles and saves \texttt{roberta\_cls}, \texttt{roberta\_mean}, and \texttt{vit} as float16 arrays, together with an index file that pins the row order.
-    \item \textbf{\path{models.py}} -- the shared \texttt{MLPHead}.
-    \item \textbf{\path{train.py}} -- trains one head for one seed, selects the checkpoint on validation macro-F1, and scores the test set once.
+    \item \textbf{\path{models.py}} -- the shared \texttt{MLPHead} and the M3 \texttt{GatedFusion} head (gate, auxiliary heads, modality dropout).
+    \item \textbf{\path{train.py}} -- trains one head for one seed, selects the checkpoint on validation macro-F1, and scores the test set once (fusion runs also with each modality removed); \texttt{--aux-weight} and \texttt{--modality-dropout} configure the gated model.
     \item \textbf{\path{evaluate.py}} -- aggregates runs (mean $\pm$ std over seeds), per-class F1, confusion matrices, text/image/fusion agreement, and fusion case lists; copies the selected checkpoints.
+    \item \textbf{\path{evaluate_m3.py}} -- M3 tables and figures: late fusion, main comparison with cost, gated grid, ablation, missing modality, agreement and gate analysis; copies the improved checkpoint.
     \item \textbf{\path{plot_m2.py}} -- learning curves, model comparison, per-class F1, and agreement figures.
 \end{itemize}

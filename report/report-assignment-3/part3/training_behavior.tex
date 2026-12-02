@@ -16,9 +16,17 @@ Figure~\ref{fig:curves} shows the validation macro-F1 and the train and validati
 
 Because the checkpoint is chosen on validation macro-F1, not on validation loss, the selected epochs lie after the loss minimum for the image and concat heads; this is acceptable because macro-F1 is the target metric, but it confirms that both heads are in an overfitting regime.
 
+\textbf{Improved model (gated, $\lambda=0$, $p=0.3$).} Figure~\ref{fig:curves_improved} shows the three seeds. Validation macro-F1 rises to about 82.4--82.8 by epochs 10--15, and validation cross-entropy is flat between epochs 5 and 13 before rising slowly; training loss keeps decreasing. Compared with concat, the rise of the validation loss is later and smaller, which is consistent with modality dropout acting as a regularizer: without it ($p=0$) the best epochs are spread from 7 to 22 and the selected checkpoints score 0.85 val macro-F1 lower.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\mthree learning_curves_improved.pdf}
+\caption{Improved model: validation macro-F1 per seed (dot = selected epoch) and losses (dashed = training loss, solid = validation fusion cross-entropy).}\label{fig:curves_improved}
+\end{figure}
+
 \begin{table}[H]
 \centering
-\caption{Selected epoch, epochs run, and head training time per seed.}\label{tab:cost}
+\caption{Selected epoch, epochs run, and head training time per seed. M2 rows are the M2 runs; the improved model was trained in M3 on the same T4 runtime type.}\label{tab:cost}
 \begin{tabular}{lccc}
 \toprule
 \textbf{Run} & \textbf{Best epoch (seeds 0/1/2)} & \textbf{Epochs run} & \textbf{Training time (s)}\\
@@ -27,6 +35,7 @@ Text, mean pooling & 19 / 19 / 22 & 27 / 27 / 30 & 10.5 / 10.6 / 11.7\\
 Text, CLS & 26 / 41 / 28 & 34 / 49 / 36 & 13.5 / 19.0 / 13.9\\
 Image (ViT) & 8 / 6 / 15 & 16 / 14 / 23 & 6.3 / 5.3 / 9.3\\
 Concat fusion & 16 / 10 / 11 & 24 / 18 / 19 & 10.1 / 7.7 / 8.2\\
+Improved (gated, $\lambda=0$, $p=0.3$) & 15 / 11 / 10 & 23 / 19 / 18 & 19.8 / 16.7 / 16.1\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -35,7 +35,7 @@ Simple fusion (concat) & headline + abstract and image & 768 + 768 & 802,328\\
 
 \textbf{Strengths and limits.} Frozen features make every run cheap (seconds per head) and fully comparable, since the three baselines see identical representations. The limit is that neither encoder adapts to news categories, which mainly hurts the image branch (Section~\ref{sec:discussion}).
 
-\subsection{Improved Model (M3): Gated Fusion with Auxiliary Losses and Modality Dropout}\label{sec:improved}
+\subsection{Improved Model (M3): Gated Fusion, Auxiliary Losses and Modality Dropout}\label{sec:improved}
 
 \textbf{Motivation from M2.} Concatenation loses on balance against text alone because the head lets weak image evidence override correct text predictions (340 harm vs.\ 268 support cases per seed, Section~\ref{sec:discussion}). The improved model therefore targets three causes: (i) the head has no way to weigh the modalities \emph{per article}; (ii) the image branch receives no direct training signal, so its features are used only through the text-dominated joint loss; (iii) the model never sees an article with an uninformative modality, so it cannot learn to ignore one.
 
@@ -55,9 +55,9 @@ The auxiliary terms force each projection $h_T, h_I$ to be discriminative on its
 
 \textbf{Modality dropout and missing-modality handling.} During training, each article independently has its text representation zeroed with probability $p$ or, otherwise, its image representation zeroed with probability $p$ (never both); the auxiliary heads always see the real features. At test time a missing modality is handled the same way: its hidden vector is set to zero and the gate decides how to use the remaining one. For the concatenation baseline, which has no such mechanism, a missing modality is replaced by its mean training feature.
 
-\textbf{Hyperparameters.} $\lambda \in \{0, 0.5, 1\}$ and $p \in \{0, 0.15, 0.3\}$ (9 configurations $\times$ 3 seeds); the configuration with the best mean validation macro-F1 is the improved model. All other settings are those of the M2 heads (Table~\ref{tab:setup}). The grid also provides the ablations ``without auxiliary losses'' ($\lambda=0$) and ``without modality dropout'' ($p=0$) at no extra cost.
+\textbf{Hyperparameters.} $\lambda \in \{0, 0.5, 1\}$ and $p \in \{0, 0.15, 0.3\}$ (9 configurations $\times$ 3 seeds); the configuration with the best mean validation macro-F1 is the improved model. The selected configuration is $\lambda=0$, $p=0.3$ (Table~\ref{tab:grid}): the final improved model uses the gate and modality dropout, and the auxiliary heads are trained with zero weight, i.e.\ not used. All other settings are those of the M2 heads (Table~\ref{tab:setup}). The grid also provides the ablations ``without auxiliary losses'' ($\lambda=0$) and ``without modality dropout'' ($p=0$) at no extra cost.
 
-\textbf{Parameters.} 1,614,920 trainable parameters: two projections (790,528), the gate (524,800), the classifier (274,968) and two auxiliary heads (24,624); twice the concatenation head (802,328) but still less than 1\% of the frozen encoders (about 211M).
+\textbf{Parameters.} 1,614,920 trainable parameters: two projections (790,528), the gate (524,800), the classifier (274,968) and two auxiliary heads (24,624, which receive no gradient when $\lambda=0$); twice the concatenation head (802,328) but still less than 1\% of the frozen encoders (about 211M).
 
 \textbf{Late fusion (additional baseline).} To separate ``combining the two modalities'' from ``training a joint head'', we also report decision-level fusion of the two selected unimodal heads without any further training: $\log \hat{p} = \alpha \log p_T + (1-\alpha)\log p_I$, with $\alpha \in \{0, 0.05, \dots, 1\}$ chosen on validation macro-F1 for each seed.
 

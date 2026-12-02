@@ -59,4 +59,55 @@ The Fed Wants to Loosen Rules Around Big Banks and Venture Capital & Economy & E
 \end{tabular}
 \end{table}
 
-In the first three support examples the headline alone points to a plausible neighboring section (a restaurant headline read as Travel, a medical-bill story read as Your Money, a TV review read as Movies), while the image model predicts the correct section and fusion follows it. The fourth support case is fixed even though both unimodal models are wrong, which shows that the head combines evidence rather than simply copying one modality. In the harm examples, the text model is right and the image model predicts a related but wrong section; fusion moves to the image's prediction (Books, Global Business) or to a third neighboring section (Health, Global Business). \tbd{inspect the images of these articles and add one sentence on what they show}
+In the first three support examples the headline alone points to a plausible neighboring section (a restaurant headline read as Travel, a medical-bill story read as Your Money, a TV review read as Movies), while the image model predicts the correct section and fusion follows it. The fourth support case is fixed even though both unimodal models are wrong, which shows that the head combines evidence rather than simply copying one modality. In the harm examples, the text model is right and the image model predicts a related but wrong section; fusion moves to the image's prediction (Books, Global Business) or to a third neighboring section (Health, Global Business).
+
+\subsection{Improved Model: Agreement and Examples}
+
+Table~\ref{tab:agreement_m3} repeats the agreement analysis with the improved model in place of concatenation (\path{outputs/metrics/m3/modality_agreement.csv}).
+
+\begin{table}[H]
+\centering
+\caption{Text/image/fusion agreement with the improved (gated) model, compared with concatenation (mean of 3 seeds).}\label{tab:agreement_m3}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Case} & \textbf{Improved} & \textbf{Concat}\\
+\midrule
+All three correct & 2,595.0 & 2,573.7\\
+Text right, image wrong, fusion right & 2,074.0 & 2,034.0\\
+Text right, image wrong, fusion wrong & 253.0 & 293.0\\
+Text right, image right, fusion wrong & 26.0 & 47.3\\
+Image right, text wrong, fusion right & 145.3 & 130.7\\
+Image right, text wrong, fusion wrong & 108.7 & 123.3\\
+Both unimodal wrong, fusion right & 131.7 & 137.3\\
+All three wrong & 581.3 & 575.7\\
+\midrule
+\textbf{Support} (text wrong, fusion right) & \textbf{277.0} & 268.0\\
+\textbf{Harm} (text right, fusion wrong) & \textbf{279.0} & 340.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compared with concatenation, the improved model keeps the correct text prediction more often in text--image conflicts (2,074 of 2,327, 89.1\% vs.\ 87.4\%), follows the correct image more often when only the image is right (145.3 of 254, 57.2\% vs.\ 51.4\%), and creates fewer errors that neither modality makes (26.0 vs.\ 47.3). Harm drops by 18\% (279.0 vs.\ 340.3) while support rises slightly (277.0 vs.\ 268.0), so the model is now on par with text (net $-2$ articles per seed) instead of losing 72 articles per seed. Directly against concatenation, it is right where concat is wrong on 284.3 articles and wrong where concat is right on 214.0.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Improved-model examples from \texttt{outputs/metrics/m3/fusion\_cases.csv} (best validation seed). $g$ = mean gate weight on text for the article (test mean 0.764).}\label{tab:cases_m3}
+\begin{tabular}{p{5.6cm}llllll}
+\toprule
+\textbf{Headline} & \textbf{True} & \textbf{Text} & \textbf{Image} & \textbf{Concat} & \textbf{Improved} & \textbf{$g$}\\
+\midrule
+Voices of Anxiety as Australia Burns & Opinion & Books & Opinion & Opinion & Opinion & 0.77\\
+`TJ Loves Sally 4 Ever' Review: It's No Valentine & Theater & Movies & Theater & Theater & Theater & 0.75\\
+He Mocks Saudi Arabia on YouTube. Yes, He Fears for His Safety. & Media & Technology & Television & Technology & Media & 0.76\\
+Where to Go to Watch the Paint Dry & Travel & Art \& Design & Television & Art \& Design & Travel & 0.73\\
+\midrule
+It's `Salome.' But With Puppets. & Music & Music & Theater & Music & Theater & 0.70\\
+Oyo Scales Back as SoftBank-Funded Companies Retreat & Technology & Technology & Global Bus. & Technology & Global Bus. & 0.72\\
+I Used to Be a Taylor Swift Fan. `Miss Americana' Reminded Me Why. & Movies & Movies & Movies & Movies & Television & 0.69\\
+`Ugly Betty' Executive Producer Silvio Horta Dies at 45 & Television & Television & Movies & Television & Media & 0.74\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two support cases are the intended behavior: a headline that reads like a neighboring section (a climate essay read as Books, a stage review read as Movies) is corrected because the image model predicts the true section. In the next two, neither unimodal model is right and concatenation copies the text error, while the gated model reaches the correct section by combining the two. The harm cases show the remaining failure mode: the gate gives the text a lower weight than average (0.69--0.74 vs.\ 0.764) and the image's section, or a third neighboring section (Media, Television), wins. In the Taylor Swift case both modalities are right and the model is still wrong, one of the 26 such articles per seed.

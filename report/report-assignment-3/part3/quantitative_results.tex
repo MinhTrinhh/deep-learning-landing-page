@@ -1,35 +1,90 @@
 \section{Quantitative Results}
 
-Table~\ref{tab:results} reports the results of all M2 runs on the 5,915 test articles (source: \path{Assignment3/outputs/metrics/m2/results.md}).
+\subsection{Main Comparison}
+
+Table~\ref{tab:results} compares the two unimodal baselines, the two fusion baselines, and the improved model on the 5,915 test articles (source: \path{Assignment3/outputs/metrics/m3/main_results.md}). For M3 all baselines were re-trained with the same code and seeds in a fresh run folder; they reproduce the M2 numbers to the second decimal, so the M2 results are reproducible from the repository.
 
 \begin{table}[H]
 \centering
-\caption{Validation and test results, in \%, mean $\pm$ std over 3 seeds. Selected configurations in bold.}\label{tab:results}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llcccr}
+\caption{Main results, in \%, mean $\pm$ std over 3 seeds. Every configuration choice is made on validation macro-F1. Time columns: head training per run and head inference on the 5,915 test articles from cached features (Tesla T4).}\label{tab:results}
+\small\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccrrr}
 \toprule
-\textbf{Model} & \textbf{Features} & \textbf{Val macro-F1} & \textbf{Test accuracy} & \textbf{Test macro-F1} & \textbf{Params}\\
+\textbf{Model} & \textbf{Val macro-F1} & \textbf{Test acc.} & \textbf{Test macro-F1} & \textbf{Params} & \textbf{Train (s)} & \textbf{Infer. (ms)}\\
 \midrule
-\textbf{Unimodal A (text)} & \textbf{RoBERTa, mean} & \textbf{82.66 $\pm$ 0.32} & \textbf{83.65 $\pm$ 0.24} & \textbf{82.04 $\pm$ 0.31} & 407,576\\
-Unimodal A (text) & RoBERTa, CLS & 82.41 $\pm$ 0.26 & 83.48 $\pm$ 0.32 & 81.62 $\pm$ 0.24 & 407,576\\
-\textbf{Unimodal B (image)} & \textbf{ViT-B/16} & \textbf{46.07 $\pm$ 0.17} & \textbf{48.61 $\pm$ 0.33} & \textbf{46.26 $\pm$ 0.21} & 407,576\\
-\textbf{Simple fusion} & \textbf{mean + ViT} & \textbf{81.06 $\pm$ 0.23} & \textbf{82.45 $\pm$ 0.25} & \textbf{80.79 $\pm$ 0.23} & 802,328\\
+Unimodal A: text (RoBERTa, mean) & 82.66 $\pm$ 0.32 & 83.65 $\pm$ 0.24 & 82.04 $\pm$ 0.31 & 407,576 & 12.2 & 2.6\\
+Unimodal B: image (ViT-B/16) & 46.07 $\pm$ 0.17 & 48.61 $\pm$ 0.33 & 46.26 $\pm$ 0.21 & 407,576 & 8.0 & 2.8\\
+Simple fusion: concatenation & 81.06 $\pm$ 0.23 & 82.45 $\pm$ 0.25 & 80.79 $\pm$ 0.23 & 802,328 & 9.5 & 3.6\\
+Late fusion ($\alpha$ = 0.70 / 0.70 / 0.75) & \textbf{83.52 $\pm$ 0.23} & \textbf{84.82 $\pm$ 0.20} & \textbf{83.10 $\pm$ 0.31} & 0 & 0 & --\\
+Improved: gated, $\lambda=0$, $p=0.3$ & 82.58 $\pm$ 0.21 & 83.62 $\pm$ 0.26 & 81.94 $\pm$ 0.25 & 1,614,920 & 17.5 & 6.3\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\linewidth]{model_comparison.pdf}
-\caption{Test macro-F1 of the selected configurations (mean $\pm$ std over 3 seeds).}\label{fig:comparison}
+\includegraphics[width=0.8\linewidth]{\mthree model_comparison.pdf}
+\caption{Test macro-F1 of the five compared models (mean $\pm$ std over 3 seeds).}\label{fig:comparison}
 \end{figure}
 
-\textbf{Per-category results.} Figure~\ref{fig:perclass} shows the test F1 of each category. The text model ranges from 46.7 (Style) and 53.1 (Well) to 94.4 (Sports); the image model ranges from 16.0 (Well) and 18.1 (Style) to 84.7 (Automobiles). Fusion is below text in 19 of the 24 categories.
+\textbf{Selection of the improved model.} Table~\ref{tab:grid} lists the nine gated configurations. Validation macro-F1 grows with modality dropout for every auxiliary weight, and the auxiliary losses never help; the selected configuration is $\lambda=0$, $p=0.3$. Its per-seed test macro-F1 is 82.21 / 81.86 / 81.73.
+
+\begin{table}[H]
+\centering
+\caption{Gated fusion grid (mean $\pm$ std over 3 seeds, \%). The last two columns are the test macro-F1 with one modality removed (Section~\ref{sec:ablation}).}\label{tab:grid}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{$\lambda$} & \textbf{$p$} & \textbf{Val macro-F1} & \textbf{Test macro-F1} & \textbf{Image removed} & \textbf{Text removed}\\
+\midrule
+0 & 0 & 81.73 $\pm$ 0.30 & 81.29 $\pm$ 0.25 & 79.58 $\pm$ 0.35 & 33.21 $\pm$ 2.01\\
+0 & 0.15 & 82.37 $\pm$ 0.16 & 81.60 $\pm$ 0.41 & 80.95 $\pm$ 0.20 & 44.05 $\pm$ 0.67\\
+\textbf{0} & \textbf{0.3} & \textbf{82.58 $\pm$ 0.21} & \textbf{81.94 $\pm$ 0.25} & 81.14 $\pm$ 0.62 & 44.87 $\pm$ 0.45\\
+0.5 & 0 & 81.99 $\pm$ 0.01 & 81.07 $\pm$ 0.20 & 80.03 $\pm$ 0.54 & 34.87 $\pm$ 2.31\\
+0.5 & 0.15 & 82.28 $\pm$ 0.23 & 81.65 $\pm$ 0.26 & 80.79 $\pm$ 0.05 & 44.36 $\pm$ 0.59\\
+0.5 & 0.3 & 82.29 $\pm$ 0.39 & 81.09 $\pm$ 0.27 & 81.17 $\pm$ 0.49 & 44.90 $\pm$ 1.00\\
+1 & 0 & 81.91 $\pm$ 0.23 & 80.95 $\pm$ 0.30 & 80.13 $\pm$ 0.29 & 35.07 $\pm$ 1.20\\
+1 & 0.15 & 82.00 $\pm$ 0.15 & 81.27 $\pm$ 0.23 & 80.98 $\pm$ 0.17 & 43.99 $\pm$ 0.62\\
+1 & 0.3 & 82.03 $\pm$ 0.25 & 81.11 $\pm$ 0.26 & 80.88 $\pm$ 0.71 & 44.74 $\pm$ 1.03\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-Category Results}
+
+Figure~\ref{fig:perclass} shows the absolute F1 of the M2 models. The text model ranges from 46.7 (Style) and 53.1 (Well) to 94.4 (Sports); the image model from 16.0 (Well) and 18.1 (Style) to 84.7 (Automobiles). Relative to text, concatenation is better in 5 of 24 categories, the improved model in 12, and late fusion in 23 (all except Well). Figure~\ref{fig:perclass_m3} shows the per-category differences of the improved model: its largest gains over text are Dance (+2.8), Style (+1.9) and Books (+1.6), its largest losses Well ($-4.5$), Your Money ($-2.2$) and Science ($-1.8$); against concatenation it gains in 20 categories, by up to +3.8 (Your Money). Late fusion gains most in Style (+3.1), Dance (+2.8), Global Business (+2.4) and Fashion \& Style (+2.3).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{per_class_f1.pdf}
-\caption{Test F1 per category (left) and the difference between fusion and text (right), mean over 3 seeds.}\label{fig:perclass}
+\caption{M2: test F1 per category (left) and the difference between concatenation and text (right), mean over 3 seeds.}\label{fig:perclass}
 \end{figure}
 
-\textbf{Cost.} Training a head takes 5--19 seconds and its parameters (0.4--0.8M) are negligible next to the frozen encoders (about 125M for RoBERTa-base and 86M for ViT-B/16). Inference cost is therefore dominated by the encoder forward passes, which are the same for every model that uses a given modality; fusion costs one text and one image forward pass per article.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\mthree per_class_delta.pdf}
+\caption{M3: per-category test F1 difference of the improved model relative to text (left) and to concatenation (right), mean over 3 seeds.}\label{fig:perclass_m3}
+\end{figure}
+
+\subsection{Compute Cost}
+
+\begin{table}[H]
+\centering
+\caption{Compute cost on Google Colab (Tesla T4 16 GB, 2 CPU cores). Encoder cost is paid once per article and shared by all heads that use the modality.}\label{tab:compute}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Stage} & \textbf{Parameters} & \textbf{Time (61,235 articles)} & \textbf{Per article}\\
+\midrule
+RoBERTa-base feature extraction (fp16) & 125M & 76 s & 1.2 ms\\
+ViT-B/16 feature extraction (fp16, JPEG decoding on CPU) & 86M & 522 s & 8.5 ms\\
+Head training (one run) & 0.4--1.6M & 8--20 s & --\\
+Head inference, 5,915 test articles & 0.4--1.6M & 2.6--6.3 ms & $\le$ 0.001 ms\\
+Full M3 grid (9 gated configurations $\times$ 3 seeds) & -- & 8.5 min (training) & --\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Inference cost is dominated by the encoders: any multimodal model needs one RoBERTa and one ViT forward pass per article (about 9.7 ms on a T4, of which 8.5 ms is the image branch, limited by JPEG decoding on two CPU cores), against 1.2 ms for text only. The fusion heads themselves add less than 0.001 ms per article, and late fusion adds no trainable parameter at all. Head inference times are single wall-clock measurements of a few milliseconds and are reported for completeness, not as a ranking.

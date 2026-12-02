@@ -19,13 +19,67 @@ Mean pooling & \textbf{82.66 $\pm$ 0.32} & \textbf{83.65 $\pm$ 0.24} & \textbf{8
 
 Mean pooling was selected on validation macro-F1 and is also better on test (+0.42 macro-F1), a gap slightly larger than the seed standard deviation and therefore meaningful under our criterion, though small. It also converges in fewer epochs. The hypothesis is supported, and mean pooling is used for the fusion model.
 
-\subsection{Planned for M3}
+\subsection{M3: Components of the Improved Model and the Fusion Operation (E6)}
 
-The following ablations from the proposal each change one factor relative to the main configuration:
-\begin{itemize}
-    \item \textbf{Fusion type:} concatenation vs.\ gated fusion vs.\ cross-attention with gating.
-    \item \textbf{Auxiliary losses:} the improved model with and without auxiliary unimodal heads; this directly tests the modality-imbalance explanation of Section~\ref{sec:discussion}.
-    \item \textbf{Missing modality at test time:} removing the image or the text at inference, with and without modality dropout during training.
-    \item \textbf{Text field and caption:} headline only, abstract only, headline + abstract, body, and headline + abstract + caption.
-    \item \textbf{Split strategy:} duplicate-aware vs.\ official split, to measure score inflation from duplicates and to relate our numbers to the paper.
-\end{itemize}
+\textbf{Hypothesis:} each component of the improved model contributes, and gating is a better fusion operation than concatenation. \textbf{Changed factor:} one component at a time, starting from the selected model. \textbf{Fixed:} features, split, head width, optimizer, schedule, early stopping, seeds.
+
+\begin{table}[H]
+\centering
+\caption{Ablation of the improved model (test, mean $\pm$ std over 3 seeds, \%). $\Delta$ = difference in test macro-F1 to the improved model.}\label{tab:ablation}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccr}
+\toprule
+\textbf{Configuration} & \textbf{Val macro-F1} & \textbf{Test acc.} & \textbf{Test macro-F1} & \textbf{$\Delta$}\\
+\midrule
+\textbf{Improved: gated, $\lambda=0$, $p=0.3$} & \textbf{82.58 $\pm$ 0.21} & \textbf{83.62 $\pm$ 0.26} & \textbf{81.94 $\pm$ 0.25} & --\\
+\quad -- modality dropout ($p=0$; plain gated fusion) & 81.73 $\pm$ 0.30 & 82.98 $\pm$ 0.15 & 81.29 $\pm$ 0.25 & $-0.65$\\
+\quad + auxiliary losses ($\lambda=0.5$) & 82.29 $\pm$ 0.39 & 82.94 $\pm$ 0.45 & 81.09 $\pm$ 0.27 & $-0.85$\\
+\quad + auxiliary losses ($\lambda=1$) & 82.03 $\pm$ 0.25 & 82.83 $\pm$ 0.25 & 81.11 $\pm$ 0.26 & $-0.83$\\
+\quad gate $\rightarrow$ concatenation (M2 simple fusion) & 81.06 $\pm$ 0.23 & 82.45 $\pm$ 0.25 & 80.79 $\pm$ 0.23 & $-1.15$\\
+\quad joint head $\rightarrow$ late fusion (no joint training) & 83.52 $\pm$ 0.23 & 84.82 $\pm$ 0.20 & 83.10 $\pm$ 0.31 & $+1.17$\\
+\quad remove image (text-only head) & 82.66 $\pm$ 0.32 & 83.65 $\pm$ 0.24 & 82.04 $\pm$ 0.31 & $+0.11$\\
+\quad remove text (image-only head) & 46.07 $\pm$ 0.17 & 48.61 $\pm$ 0.33 & 46.26 $\pm$ 0.21 & $-35.68$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{\mthree ablation.pdf}
+\caption{Ablation of the improved model (test macro-F1, mean $\pm$ std over 3 seeds). The \texttt{ablation.md} table behind the figure has no ``+ auxiliary losses'' row because the selected model has $\lambda=0$; those rows come from the grid (Table~\ref{tab:grid}).}\label{fig:ablation}
+\end{figure}
+
+\textbf{Findings.} (i) \emph{Gating vs.\ concatenation}: even without modality dropout, the gate beats concatenation by 0.50 points (81.29 vs.\ 80.79), about two standard deviations, so the fusion operation matters. (ii) \emph{Modality dropout} adds another 0.65 points and is the most useful component. (iii) \emph{Auxiliary losses} hurt by 0.8 points at both weights, so this part of the hypothesis is rejected (discussion in Section~\ref{sec:discussion}). (iv) \emph{Removing the image} gives the text-only head, which is equal to the improved model within noise, while \emph{removing the text} costs 35.7 points: the text carries almost all of the signal, and the improved model uses the image only to break near-ties. (v) Replacing the joint head by \emph{late fusion} is better than every jointly trained head.
+
+\subsection{M3: Missing Modality at Test Time (E7)}
+
+\textbf{Hypothesis:} a model trained with modality dropout degrades gracefully when a modality is missing at test time, while concatenation collapses. \textbf{Changed factor:} test input (both modalities / image removed / text removed). \textbf{Fixed:} the trained models. Removal follows Section~\ref{sec:improved} (zero hidden vector for the gated model, mean training feature for concat).
+
+\begin{table}[H]
+\centering
+\caption{Test macro-F1 (\%) with one modality removed at test time (mean $\pm$ std over 3 seeds).}\label{tab:missing}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Both modalities} & \textbf{Image removed} & \textbf{Text removed}\\
+\midrule
+Concatenation (train-mean fill) & 80.79 $\pm$ 0.23 & 73.70 $\pm$ 0.34 & 29.68 $\pm$ 0.77\\
+Gated, $p=0$ & 81.29 $\pm$ 0.25 & 79.58 $\pm$ 0.35 & 33.21 $\pm$ 2.01\\
+Gated, $p=0.3$ (improved) & \textbf{81.94 $\pm$ 0.25} & \textbf{81.14 $\pm$ 0.62} & \textbf{44.87 $\pm$ 0.45}\\
+\midrule
+Reference: dedicated unimodal head & -- & 82.04 $\pm$ 0.31 (text) & 46.26 $\pm$ 0.21 (image)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{\mthree missing_modality.pdf}
+\caption{Missing modality at test time (test macro-F1, mean of 3 seeds).}\label{fig:missing}
+\end{figure}
+
+The hypothesis is supported. Without the image, concatenation loses 7.1 points, the gated model without modality dropout 1.7, and the improved model only 0.8, ending within 0.9 points of a dedicated text head. Without the text, concatenation falls to 29.7 and the gated model without dropout to 33.2, far below the image-only head (46.3), because both have never seen an article without text; the improved model keeps 44.9, within 1.4 points of the image-only head. One improved model can therefore replace the three separate heads when either modality may be missing at deployment.
+
+\subsection{Not Run}
+
+The proposal also listed ablations of the text fields (headline / abstract / body / caption) and of the split (duplicate-aware vs.\ official). Both need new feature extraction (about 1.5 GPU-minutes per text variant on a T4, plus a new split index and re-running every model) and were not run within the M3 time budget; they are listed as future work.
+

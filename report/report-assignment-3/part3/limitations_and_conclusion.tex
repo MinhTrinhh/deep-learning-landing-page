@@ -4,19 +4,26 @@
 
 \begin{itemize}
     \item \textbf{Image encoder fixed to ViT.} The proposal allowed ViT-B/16 or CLIP, chosen on validation. CLIP was excluded because its vision tower is language-supervised and reads rendered text, so it would not give a purely visual baseline.
-    \item \textbf{Frozen encoders, no augmentation.} The proposal described fine-tuning RoBERTa and light image augmentation. For M2 all encoders are frozen and features are cached, which makes the three baselines exactly comparable and each run take seconds; augmentation has no effect on cached features. Partial fine-tuning of the best configuration remains planned.
+    \item \textbf{Frozen encoders, no augmentation.} The proposal described fine-tuning RoBERTa and light image augmentation. All encoders are frozen and features are cached, which makes every model exactly comparable and each run take seconds; augmentation has no effect on cached features.
     \item \textbf{Text pooling.} The proposal named the CLS token; mean pooling was added as a variant and selected on validation (Table~\ref{tab:pooling}).
-    \item \textbf{Simple fusion.} The proposal described the concatenation baseline as the paper's approach; it is plain concatenation with a single loss, without the paper's auxiliary heads (Section~\ref{sec:discussion}).
+    \item \textbf{Improved model.} The proposal planned token-level cross-attention with gating. The improved model uses gating on pooled features (plus auxiliary losses and modality dropout, both tested); cross-attention needs token and patch features (about 30\,GB) or fine-tuning and was not feasible (Section~\ref{sec:improved}). Late fusion was added as an extra baseline.
+    \item \textbf{Ablations not run.} Text-field and split-strategy ablations need new feature extraction and were not run (Section~\ref{sec:ablation}).
 \end{itemize}
 
 \subsection{Limitations}
 
 \begin{itemize}
-    \item \textbf{Data.} One newspaper, mostly 2016--2020; section labels reflect editorial structure and overlap.
-    \item \textbf{Method.} Frozen encoders cap the image branch at 46 macro-F1; the head hyperparameters were not tuned per model.
-    \item \textbf{Experiment.} Three seeds measure head variance only, not encoder or split variance; results on the official split are not yet available, so comparison with the paper is indicative only.
+    \item \textbf{Data.} One newspaper, mostly 2016--2020; section labels reflect editorial structure and overlap (Style vs.\ Fashion \& Style alone is about 11\% of all errors). Small sections (Well, Your Money, Education) have 52--107 test articles, so their F1 is noisy.
+    \item \textbf{Method.} Frozen encoders cap the image branch at 46 macro-F1 and give the gate only pooled vectors, which limits per-article weighting; the gate learned an almost constant text weight (0.75--0.77 in every outcome group).
+    \item \textbf{Experiment.} Three seeds measure head variance only, not encoder or split variance; all selections use one validation set; results on the official split are not available, so the comparison with the paper is indicative only. Head timings are single measurements.
 \end{itemize}
+
+\subsection{Future Work}
+
+Fine-tune the top layers of both encoders with the gated head and auxiliary losses (the setting in which the paper's auxiliary losses help); cache token and patch features for a subset to test cross-attention; add the image caption as a third input, since it describes the image in words; and run the official-split comparison to quantify duplicate inflation.
 
 \subsection{Conclusion}
 
-Milestone 2 delivers the two unimodal baselines and the simple fusion baseline on a duplicate-free split. Text alone reaches 82.04 $\pm$ 0.31 macro-F1 and the image alone 46.26 $\pm$ 0.21. Plain concatenation of frozen features does \emph{not} improve on text: it reaches 80.79 $\pm$ 0.23, because fusion breaks more correct text predictions (340 per seed) than it fixes (268). The image does contain complementary evidence for a few hundred articles, so the short answer to the research question at this stage is: the image can help, but simple concatenation does not use it. Milestone 3 will test whether gated cross-attention fusion with auxiliary losses and modality dropout turns this evidence into a net gain.
+Assignment 3 built and compared, on a duplicate-free split of N24News (24 sections, 61,235 articles), two unimodal baselines, two fusion baselines, and an improved fusion model, all on the same frozen RoBERTa and ViT features. Text alone reaches 82.04 $\pm$ 0.31 macro-F1 and the image alone 46.26 $\pm$ 0.21. Plain concatenation loses to text (80.79 $\pm$ 0.23) because weak image evidence overrides correct text predictions. The improved gated model with modality dropout removes this loss (81.94 $\pm$ 0.25, +1.15 over concatenation, 18\% fewer harm cases) and stays within 1.4 points of the dedicated unimodal heads when either modality is missing, but it is only on par with text. Auxiliary unimodal losses did not help with frozen encoders.
+
+The short answer to the research question is: \textbf{yes, the image adds information to headline and abstract, but only a small amount, and how it is fused decides whether it helps.} The clearest evidence is late fusion of the two unimodal heads with a validation-chosen weight of about 0.7 on text, which is the best model at 83.10 $\pm$ 0.31 macro-F1 (+1.06 over text, better in 23 of 24 sections) at no extra training cost. With frozen pooled features, jointly trained fusion heads overfit the weak image branch; a gate helps, but closing the gap to late fusion will likely require fine-tuned encoders or token-level interaction.

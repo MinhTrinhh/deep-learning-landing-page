@@ -1,6 +1,6 @@
 \section{Error Analysis}
 
-Errors were grouped from the test confusion matrices, averaged over seeds (Figure~\ref{fig:confusion}). Frequencies are mean article counts per seed.
+Errors were grouped from the test confusion matrices, averaged over seeds (Figures~\ref{fig:confusion} and~\ref{fig:confusion_improved}). Frequencies are mean article counts per seed. The text model makes 967.0 errors per seed, concatenation 1,038.3, and the improved model 969.0.
 
 \begin{figure}[tbp]
 \centering
@@ -10,21 +10,29 @@ Errors were grouped from the test confusion matrices, averaged over seeds (Figur
 \caption{Row-normalized test confusion matrices of the text, image, and concat models (mean of 3 seeds).}\label{fig:confusion}
 \end{figure}
 
-\begin{table}[H]
+\begin{figure}[tbp]
 \centering
-\caption{Main error groups (mean test errors per seed).}\label{tab:errors}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.6cm}}
+\includegraphics[width=0.6\linewidth]{\mthree confusion_improved.pdf}
+\caption{Row-normalized test confusion matrix of the improved model (mean of 3 seeds).}\label{fig:confusion_improved}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Main error groups (mean test errors per seed; T = text, C = concat, G = improved gated model, I = image).}\label{tab:errors}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{7.2cm}}
 \toprule
 \textbf{Group} & \textbf{Frequency} & \textbf{Hypothesized cause and improvement idea}\\
 \midrule
-Style $\leftrightarrow$ Fashion \& Style & Text: 103.7 of 967 errors (10.7\%); concat: 102.3 of 1,038 & The two sections cover the same topics; the label reflects the desk, not the content. Improvement is limited by label noise; the confusion is reported rather than fixed.\\
-Science $\rightarrow$ Health, Well $\rightarrow$ Health & Text: 19.0 and 13.7 (CLS) & Medical science and wellness overlap. Well has only 52 test articles, so a few errors move its F1 strongly; class-weighted loss is a candidate if minority F1 stays low.\\
-Media $\rightarrow$ Technology & Text: 17.7; concat: 19.7 & Stories about platforms and social media fit both desks.\\
-Movies $\leftrightarrow$ Television $\leftrightarrow$ Theater & Text: 29.0 (Theater/Movies); image: 93.3 (Television/Movies) & Screen and stage stills look alike; reviews use the same vocabulary. Cross-attention between title words and the image may help.\\
-Travel $\rightarrow$ Food & Text: 14.3; image: 43.7 & Travel stories often feature restaurants and dishes.\\
-Image-induced fusion errors & 340.3 harm cases per seed; 293.0 with a wrong image & Weak image evidence overrides correct text. Gating, auxiliary losses, and modality dropout (M3).\\
+Style $\leftrightarrow$ Fashion \& Style & T 103.7 (10.7\% of errors); C 102.3; G 104.7 & The two sections cover the same topics; the label reflects the desk, not the content. No model changes it, so it is label ambiguity, not a modelling error; merging the classes or a hierarchical label would be the fix.\\
+Science $\rightarrow$ Health, Well $\rightarrow$ Health & T 19.0 / 12.3; C 20.0 / 11.3; G 18.0 / 10.0 & Medical science and wellness overlap. Well has only 52 test articles, so a few errors move its F1 strongly (G: $-4.5$ F1); class-weighted loss is a candidate.\\
+Media $\rightarrow$ Technology & T 17.7; C 19.7; G 18.7 & Stories about platforms and social media fit both desks.\\
+Movies / Television / Theater (all directions) & T 59.3; C 60.7; G 55.7; I: 93.3 for Television $\leftrightarrow$ Movies alone & Screen and stage stills look alike and reviews share vocabulary. The gated model reduces this group by 6\%; token-level cross-attention between title words and the image may help more.\\
+Travel $\rightarrow$ Food & T 14.3; C 11.7; G 16.0; I 43.7 & Travel stories often feature restaurants and dishes; here the image pulls towards Food, which helps concat but not the gated model.\\
+Image-induced fusion errors (harm) & C 340.3, G 279.0 per seed; with a wrong image: C 293.0, G 253.0 & Weak image evidence overrides correct text. Gating and modality dropout reduce it by 18\%; the gate's text weight is lower on these articles (0.69--0.74 in Table~\ref{tab:cases_m3}) but not systematically (0.755 on all harm cases vs.\ 0.764 overall). Late fusion, which combines calibrated probabilities, is the most effective remedy we found.\\
+Errors of all models & 575.7 (concat) / 581.3 (gated) all-wrong articles, 9.7--9.8\% & Mostly neighbouring sections and ambiguous headlines where neither modality is informative; these bound what any fusion of the two frozen encoders can reach.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The neighboring-section pairs (Style/Fashion \& Style, Well/Health, Economy/Global Business, Economy/Your Money, Your Money/Global Business, Movies/Television, Media/Technology) account for 19.9\% of the text errors but only 9.1\% of the image errors. The image model's errors are spread widely across categories, consistent with features that encode generic scene content rather than news sections. 575.7 articles per seed (9.7\%) are misclassified by all three models.
+The neighboring-section pairs (Style/Fashion \& Style, Well/Health, Economy/Global Business, Economy/Your Money, Your Money/Global Business, Movies/Television, Media/Technology) account for 19.9\% of the text errors but only 9.1\% of the image errors. The image model's errors are spread widely across categories, consistent with features that encode generic scene content rather than news sections. The improved model has almost the same number of errors as text (969.0 vs.\ 967.0) but a different mix: higher F1 in Dance (+2.8), Style (+1.9), Books (+1.6), Opinion (+1.3) and Theater (+1.1), lower in Well ($-4.5$), Your Money ($-2.2$) and Science ($-1.8$). The gains are not limited to sections where the image model is strong (its Style F1 is only 18.1), so the gate also uses the image to separate neighbouring sections; the losses are concentrated in small classes (Well 52, Your Money 107 test articles), where a handful of articles changes the F1 by several points.
